@@ -1303,7 +1303,15 @@ end;
 class procedure TNtBase.SetResourceDllDir(const value: String; localeSelect: TLocaleSelect);
 begin
   ResourceDllDir := value;
-  SetInitialLocale(localeSelect);
+
+  // A resource DLL is already loaded, for example by NtInitialLocale or by the RTL: load the same
+  // language again, now from the directory first. Selecting it again with localeSelect could select
+  // nothing - NtInitialLocale selects by the regional settings, and the UI language may have no
+  // resource DLL - and then the resource DLL loaded before the directory was set would stay in use.
+  if IsLoaded then
+    LoadNew(GetActiveLocale)
+  else
+    SetInitialLocale(localeSelect);
 end;
 
 class procedure TNtBase.SetInitialLocale(

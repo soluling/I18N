@@ -4,6 +4,8 @@ Runtime translation loading, over-the-air (OTA) translation updates, and locale-
 
 Angular's standard localization builds one application per language. This library lets one build load the translations of the user's language at runtime, from the application's own files or over the air from [Soluling Cloud](https://www.soluling.com/Documentation/OTA), so a translation fix or a new language reaches your users without a new build. It works on top of Angular's own localization (`$localize` and `i18n` attributes), not instead of it.
 
+**Over-the-air translations for Angular's own i18n:** keep `$localize`, `ng extract-i18n`, and XLIFF, and publish translation fixes and new languages without a new build. You don't have to replace Angular's localization with a runtime translation library, such as ngx-translate or Transloco, to get translations over the air.
+
 - [Get started](#get-started)
 - [Resource files](#resource-files)
 - [Loading translations](#loading-translations): `getTranslations`, `getTranslationsEx`, `TranslateOptions`
@@ -29,7 +31,7 @@ Load the translations before the application starts - `$localize` translates eac
 import { loadTranslations } from '@angular/localize';
 import { getTranslationsEx } from '@soluling/angular';
 
-getTranslationsEx('assets/i18n', { format: 'arb' }).then(translations =>
+getTranslationsEx('locale').then(translations =>
 {
   if (translations)
     loadTranslations(translations);
@@ -39,7 +41,7 @@ getTranslationsEx('assets/i18n', { format: 'arb' }).then(translations =>
 });
 ```
 
-`@angular/localize/init` must be loaded first, for example as a polyfill in `angular.json`. If no translations are found, the application uses its original texts.
+`locale` is the folder of the application where the localized files are, such as `locale/fi.json` - see [Resource files](#resource-files). `@angular/localize/init` must be loaded first, for example as a polyfill in `angular.json`. If no translations are found, the application uses its original texts.
 
 Then make `LOCALE_ID` the language of the loaded translations, so that Angular's own pipes format in it - see [The active language](#the-active-language):
 
@@ -59,22 +61,26 @@ bootstrapApplication(AppComponent,
 
 ## Resource files
 
-The library loads Angular's own runtime formats. Extract the original texts with Angular's extract tool, localize them, for example with [Soluling](https://www.soluling.com/), and save each language as `<id>.<format>`, where `id` is the language code, such as `fi.arb` or `de-AT.json`.
+The library loads Angular's own runtime formats. Extract the original texts with Angular's extract tool, localize them, for example with [Soluling](https://www.soluling.com/), and save each language as `<id>.<format>`, where `id` is the language code, such as `fi.json` or `de-AT.json`.
 
-| Format | Extract | Content |
-|---|---|---|
-| `json` (default) | `ng extract-i18n --format=json` | `{ "locale": "fi", "translations": { "id": "text" } }` |
-| `arb` | `ng extract-i18n --format=arb` | `{ "@@locale": "fi", "id": "text", "@id": { "description": "..." } }` |
+| Format | Content |
+|---|---|
+| `json` (default) | `{ "locale": "fi", "translations": { "id": "text" } }` |
+| `arb` | `{ "@@locale": "fi", "id": "text", "@id": { "description": "..." } }` |
 
-ARB keeps the descriptions (`i18n="description@@id"`), so translators see them; JSON has only the ids and texts. Make sure your web server serves `.arb` files, for example as `application/json`.
+The extracted file doesn't have to be in the format the application loads. Extract XLIFF, Angular's default (`ng extract-i18n --output-path src/locale`), so translators see the meanings and the descriptions, and set the Soluling source's *Format of localized files* to *JSON file*: Soluling builds `fi.json` and the others from the XLIFF, with the same ids and placeholders as Angular's own JSON format. You can also extract JSON (`--format=json`), which has only the ids and the texts, or ARB (`--format=arb`), which keeps the descriptions; then Soluling builds files of that format. Make sure your web server serves `.arb` files, for example as `application/json`.
 
-Copy the localized files to a folder that the application serves, such as `assets/i18n` or a `locale` folder mapped in `angular.json`:
+Keep the localized files in `src/locale` with the extracted original; Soluling builds them next to it. The application loads them from its `locale` folder, so copy them there in `angular.json`:
 
 ```json
 "assets": [
-  { "glob": "*.arb", "input": "src/locale", "output": "locale", "ignore": ["messages.arb"] }
+  { "glob": "*.json", "input": "src/locale", "output": "locale" }
 ]
 ```
+
+If you extract JSON or ARB, leave the original out, for example `"ignore": ["messages.json"]`.
+
+Older Angular projects keep them in `src/assets/i18n` instead, which is served as `assets/i18n` without a mapping.
 
 ## Loading translations
 
@@ -122,10 +128,10 @@ Requires version 14.2 or later.
 getOtaTranslations(projectGuid: string, options?: OtaOptions): Promise<Translations>
 ```
 
-Loads the translations of the user's language from the files published in Soluling Cloud. Turn on *Publish artifacts* on the *Integrations* tab of the project's *Manage* page, and build the project; the GUID is on its *Overview* tab. The project must be made from the runtime file, such as `messages.arb`, so that the published files are files the application can load.
+Loads the translations of the user's language from the files published in Soluling Cloud. Turn on *Publish artifacts* on the *Integrations* tab of the project's *Manage* page, and build the project; the GUID is on its *Overview* tab. Make the project from the extracted `messages.xlf`: with *Publish artifacts* on, Soluling Cloud builds a runtime JSON file for each language, such as `fi.json`, and publishes only that. A project made from `messages.arb` or `messages.json` publishes files of that format; set `format` to match.
 
 ```typescript
-getOtaTranslations('1b6e2f0a-4c2d-4e9a-9f1a-example-guid', { format: 'arb', fallbackUrl: 'locale', cookieName: 'language' })
+getOtaTranslations('1b6e2f0a-4c2d-4e9a-9f1a-example-guid', { fallbackUrl: 'locale', cookieName: 'language' })
   .then(translations => ...);
 ```
 
@@ -141,7 +147,7 @@ All the [TranslateOptions](#translateoptions), and:
 
 | Option | Default | |
 |---|---|---|
-| `fallbackUrl` | `'assets/i18n'` | The application's own files, used until the first download, or if it fails. `null` for none. |
+| `fallbackUrl` | `'assets/i18n'` | The application's own files, used until the first download, or if it fails, such as `'locale'`. `null` for none. |
 | `timeout` | `3000` | Milliseconds to wait for the first download |
 | `checkInterval` | a day | Milliseconds between the background checks for newer translations. `0` checks on every load. |
 | `cache` | `true` | Save the translations and the languages in the browser |

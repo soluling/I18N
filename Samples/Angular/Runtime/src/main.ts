@@ -9,7 +9,9 @@ if (environment.production) {
   enableProdMode();
 }
 
-getTranslations('assets/i18n').then(translations => 
+// The localized files are in src/locale with the extracted messages.json; angular.json copies them
+// to the locale folder of the application
+getTranslations('locale').then(translations =>
 {
   if (translations)
     loadTranslations(translations);

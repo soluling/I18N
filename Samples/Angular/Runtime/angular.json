@@ -23,7 +23,12 @@
             "tsConfig": "tsconfig.app.json",
             "assets": [
               "src/favicon.ico",
-              "src/assets"
+              {
+                "glob": "*.json",
+                "input": "src/locale",
+                "output": "locale",
+                "ignore": ["messages.json"]
+              }
             ],
             "styles": [
               "src/styles.css"
@@ -92,7 +97,12 @@
             "karmaConfig": "karma.conf.js",
             "assets": [
               "src/favicon.ico",
-              "src/assets"
+              {
+                "glob": "*.json",
+                "input": "src/locale",
+                "output": "locale",
+                "ignore": ["messages.json"]
+              }
             ],
             "styles": [
               "src/styles.css"

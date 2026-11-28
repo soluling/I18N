@@ -20,7 +20,10 @@ export class AppComponent
   // language for a language without locale data in this release (see bootstrap.ts)
   readonly localeId = inject(LocaleService).localeId;
   readonly name = 'John';
-  readonly count = 3;
+  // The number of new messages, selected from counts. Beyond 0, 1, 2, and 3, the list has 5, 21, and
+  // 101: in some languages the one form covers more than 1, such as 21 and 101 in Russian.
+  readonly counts = [0, 1, 2, 3, 5, 21, 101];
+  readonly count = signal(3);
   readonly today = new Date();
 
   // A text in code

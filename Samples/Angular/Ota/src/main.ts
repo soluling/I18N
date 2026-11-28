@@ -9,7 +9,7 @@ function getAppTranslations(): Promise<Translations>
 {
   // The language selected by the user (the cookie), or the browser's languages
   if (!SOLULING_PROJECT_GUID)
-    return getTranslationsEx(LOCALE_URL, { cookieName: LANGUAGE_COOKIE, format: 'arb' });
+    return getTranslationsEx(LOCALE_URL, { cookieName: LANGUAGE_COOKIE });
 
   // Over the air: the translations published in Soluling Cloud. After the first visit they come
   // from the browser's storage at once, and a newer published file is used on the next load. If

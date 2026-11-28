@@ -1,27 +1,21 @@
 # Runtime
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 10.0.1.
+An Angular application that loads its translations at runtime with [@soluling/angular](https://www.npmjs.com/package/@soluling/angular): one build serves every language, and the translations of the browser's language are loaded before the application starts. Learn more from [Load the translations at runtime](https://www.soluling.com/Guides/Angular#runtime) and the [@soluling/angular reference](https://github.com/soluling/I18N/blob/master/Library/Angular/projects/angular/README.md).
 
-## Development server
+| File | Description |
+|---|---|
+| `src/main.ts` | Loads the translations with `getTranslations('locale')`, and then starts the application |
+| `src/locale/messages.json` | The extracted original strings (`npm run i18nj`) |
+| `src/locale/messages.ntp` | The Soluling project. *Home \| Build All* writes `fi.json` and `ja.json` next to `messages.json`. |
+| `src/locale/fi.json`, `ja.json` | The translations. `angular.json` copies them to the `locale` folder of the application. |
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+The `src/locale` folder also has the original strings in the other formats of Angular's extract tool (`messages.xlf`, `messages1.xlf`, `messages.xmb`), for trying them in Soluling.
 
-## Code scaffolding
+## Run
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+```bash
+npm install
+npm start
+```
 
-## Build
-
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory. Use the `--prod` flag for a production build.
-
-## Running unit tests
-
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
-
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via [Protractor](http://www.protractortest.org/).
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI README](https://github.com/angular/angular-cli/blob/master/README.md).
+The application appears in your browser's language if there is a file for it: Finnish or Japanese. Otherwise it shows the original English texts.

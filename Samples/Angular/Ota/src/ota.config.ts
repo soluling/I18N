@@ -11,16 +11,16 @@ export const SOLULING_PROJECT_GUID = '';
 // The cookie that keeps the language the user selected
 export const LANGUAGE_COOKIE = 'language';
 
-// The localized files that Soluling builds next to the extracted src/locale/messages.arb: fi.arb,
-// de.arb, and ja.arb. angular.json copies them to the locale folder of the application, where
-// getTranslationsEx loads <id>.arb.
+// The runtime files that Soluling builds from the extracted src/locale/messages.xlf: fi.json,
+// de.json, and ja.json. angular.json copies them to the locale folder of the application, where
+// getTranslationsEx loads <id>.json.
 export const LOCALE_URL = 'locale';
 
-// The options of getOtaTranslations and getOtaLanguages
+// The options of getOtaTranslations and getOtaLanguages. The format is JSON, the default: the
+// application loads the published fi.json, de.json, and ja.json.
 export const OTA_OPTIONS: OtaOptions =
 {
   cookieName: LANGUAGE_COOKIE,
-  format: 'arb',
   fallbackUrl: LOCALE_URL,
 
   // Check for newer translations and languages on every load, so you see a change at once when you

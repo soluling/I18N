@@ -4,7 +4,16 @@
 
 <p i18n="INTERPOLATION: The name of the user@@greeting">Hello {{ name }}!</p>
 
-<p i18n="The number of new messages@@messages">{count, plural, =0 {No new messages} one {{{ count }} new message} other {{{ count }} new messages}}</p>
+<label>
+  <span i18n="The label of the list that selects the number of new messages@@count">Number of new messages</span>
+  <select (change)="count.set(+$any($event.target).value)">
+    @for (value of counts; track value) {
+      <option [value]="value" [selected]="value === count()">{{ value }}</option>
+    }
+  </select>
+</label>
+
+<p i18n="The number of new messages@@messages">{count(), plural, =0 {No new messages} one {{{ count() }} new message} other {{{ count() }} new messages}}</p>
 
 <p>{{ today | localDate:'fullDate' }}</p>
 

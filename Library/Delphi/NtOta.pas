@@ -103,7 +103,7 @@ type
       @param projectGuid   The GUID of the project in Soluling Cloud.
       @param apiUrl        The address of Soluling's API. Empty for the default.
       @param cacheDir      The folder of the downloaded files. Empty for a folder in the user's local application data.
-      @param localeSelect  How the language is selected when the user hasn't chosen one. }
+      @param localeSelect  How the language is selected when no resource DLL is loaded yet. When one is, for example by NtInitialLocale, the same language is loaded again, from the downloaded files first. }
     class procedure Initialize(
       const projectGuid: String;
       const apiUrl: String = '';

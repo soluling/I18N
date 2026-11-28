@@ -1,9 +1,9 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<project id="C690C182-0A5F-403F-B4E1-F319C39C3F24" created="20261127T195034Z" lastmodified="20261128T052611Z" version="1.0.1124" stringid="5">
+<project id="C690C182-0A5F-403F-B4E1-F319C39C3F24" created="20261127T195034Z" lastmodified="20261128T095502Z" version="1.0.1124" stringid="6">
   <lang id="fi"/>
   <lang id="de"/>
   <lang id="ja"/>
-  <node class="TAngularSource" name="messages.arb" fullpath="D:\NT\Deploy\Samples\Angular\Ota\src\locale\messages.arb" original="en" lastmodified="20261128T052611Z" encoding="windows-1252">
+  <node class="TAngularSource" name="messages.xlf" fullpath="D:\NT\Deploy\Samples\Angular\Ota\src\locale\messages.xlf" original="en" lastmodified="20261128T095502Z" encoding="utf-8">
     <row id="title" si="1" scannedcomment="The page heading">
       <value>Over-the-air translations</value>
       <lang id="fi" rw="0" time="20261127T195035Z">Langattomat käännökset</lang>
@@ -17,10 +17,16 @@
       <lang id="ja" rw="0" time="20261127T195035Z">このアプリケーションは翻訳を Soluling Cloud から取得します。そこで翻訳を変更してファイルを公開すると、新しいビルドなしで、次にページを読み込んだときに表示されます。</lang>
     </row>
     <row id="greeting" si="3" scannedcomment="INTERPOLATION: The name of the user" codep="1">
-      <value>Hello {0}!</value>
-      <lang id="fi" rw="0" time="20261127T195035Z">Hei {0}!</lang>
-      <lang id="de" rw="0" time="20261127T195035Z">Hallo {0}!</lang>
-      <lang id="ja" rw="0" time="20261127T195035Z">こんにちは、{0} さん!</lang>
+      <value>Hello {name}!</value>
+      <lang id="fi" rw="0" time="20261127T195035Z">Hei {name}!</lang>
+      <lang id="de" rw="0" time="20261127T195035Z">Hallo {name}!</lang>
+      <lang id="ja" rw="0" time="20261127T195035Z">こんにちは、{name} さん!</lang>
+    </row>
+    <row id="count" si="6" scannedcomment="The label of the list that selects the number of new messages" created="20261128T095447Z" st="0">
+      <value>Number of new messages</value>
+      <lang id="fi" st="2" or="4" rw="0" time="20261128T095502Z">Uusien viestien määrä</lang>
+      <lang id="de" st="2" or="4" rw="0" time="20261128T095502Z">Anzahl neuer Nachrichten</lang>
+      <lang id="ja" st="2" or="4" rw="0" time="20261128T095502Z">新しいメッセージの数</lang>
     </row>
     <row id="messages" changed="20261128T052610Z" si="4" scannedcomment="The number of new messages" st="2" codep="1">
       <value>{0} new messages</value>
@@ -49,7 +55,7 @@
       <lang id="ja" rw="0" time="20261127T195035Z">言語</lang>
     </row>
     <configurations>
-      <configuration name="Default" localized="&lt;id&gt;.arb"/>
+      <configuration name="Default" format="aoRuntime"/>
     </configurations>
   </node>
   <terminology>

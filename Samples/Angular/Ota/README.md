@@ -6,11 +6,13 @@ An Angular application that gets its translations over the air (OTA) from Soluli
 | ----------------------- | -------------------------------------------------------------------------------------------- |
 | `src/ota.config.ts`     | The GUID of your Soluling Cloud project. Empty: only the application's own files are used.  |
 | `src/main.ts`           | Gets the translations before the application starts: over the air, or from the application's own files. |
-| `src/locale/messages.arb` | The extracted original strings with their descriptions (`npm run extract`).               |
-| `src/locale/messages.ntp` | The Soluling project. *Home \| Build All* writes `fi.arb`, `de.arb`, and `ja.arb` next to `messages.arb`. |
-| `src/locale/fi.arb`, ... | The application's own translations, used until the first download, or if it fails. `angular.json` copies them to the `locale` folder of the application. |
+| `src/locale/messages.xlf` | The extracted original strings with their descriptions, in XLIFF, Angular's default format (`npm run extract`). |
+| `src/locale/messages.ntp` | The Soluling project. Its *Format of localized files* is *JSON file*, so *Home \| Build All* writes `fi.json`, `de.json`, and `ja.json` next to `messages.xlf`. |
+| `src/locale/fi.json`, ... | The application's own translations, used until the first download, or if it fails. `angular.json` copies them to the `locale` folder of the application. |
 
-The localized files are named by the language only, such as `fi.arb`, because the library loads the application's own files from `locale/<language>.arb`. The files published in Soluling Cloud can have any name: the application finds them by language.
+The strings are extracted as XLIFF, but the application loads JSON: Angular's runtime translations (`loadTranslations`) are a JSON object of ids and texts, and an XLIFF file can't be loaded at runtime. Soluling builds the JSON from the XLIFF, with the same ids and placeholders as Angular's own JSON format. Soluling also writes the localized XLIFF files, such as `messages.fi.xlf`; the application doesn't use them, and git ignores them.
+
+The runtime files are named by the language only, such as `fi.json`, because the library loads the application's own files from `locale/<language>.json`. The files published in Soluling Cloud can have any name: the application finds them by language.
 
 ## Run
 
@@ -23,9 +25,9 @@ Without a project GUID, the application works as the Runtime sample: it loads th
 
 ## Get the translations over the air
 
-1. Sign in to [Soluling Cloud](https://www.soluling.com), add a project on the dashboard, and upload `src/locale/messages.arb`. Choose *Angular resource file* as the source type, and Finnish, German, and Japanese as the target languages. The project must be made from the ARB file, so that the published files are ARB files that the application can load. Translators see the descriptions as comments.
+1. Sign in to [Soluling Cloud](https://www.soluling.com), add a project on the dashboard, and upload `src/locale/messages.xlf`. Choose *Angular resource file* as the source type, and Finnish, German, and Japanese as the target languages. Translators see the descriptions as comments.
 2. Translate the project in Translate.
-3. On the project's *Manage* page, turn on *Publish artifacts* on the *Integrations* tab, and build the localized files (*Build localized files*). Copy the project's GUID from the *Overview* tab.
+3. On the project's *Manage* page, turn on *Publish artifacts* on the *Integrations* tab, and build the localized files (*Build localized files*). With *Publish artifacts* on, Soluling Cloud builds the runtime JSON files too, and publishes only them: `fi.json` is the file the application loads. The localized XLIFF files can still be downloaded. Copy the project's GUID from the *Overview* tab.
 4. Set `SOLULING_PROJECT_GUID` in `src/ota.config.ts`, and run the application. To keep the GUID out of git, copy `src/ota.config.ts` to `src/ota.config.local.ts` (git ignores it), set the GUID there, and run `npm run start:local`.
 5. Change a translation in Soluling Cloud, build, and publish again. Load the page again: it shows the new translation.
 
