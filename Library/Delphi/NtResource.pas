@@ -139,6 +139,12 @@ end;
   ...
   [resourceN]    ~
 
+  The resource named NtVersion (NTRES_APP_VERSION_RESOURCE_C) is reserved. Its data is the
+  version of the application that the language data was built for, as UTF-8 text without a
+  terminator, such as 1.0.0.0. Soluling writes it when the Delphi project has a version, and
+  NtResourceOta uses a downloaded language file only when its version is the application's.
+  GetResourceNames doesn't list it.
+
 
   Language data version 1 (not using resource strings)
 
@@ -228,6 +234,11 @@ uses
 
 const
   NTRES_RESOURCE_NAME_C = 'NtLangRes';
+
+  // A resource of the language data that contains the version of the application it was built
+  // for, such as 1.0.0.0, as UTF-8. Soluling writes it when the project has version information. A
+  // plain resource, so the file format is the same and older libraries ignore it.
+  NTRES_APP_VERSION_RESOURCE_C = 'NtVersion';
   NTRES_MAGIC_C: array[0..3] of Byte = ($4e, $54, $52, $45);  // 'NTRE'
   NTLANG1_MAGIC_C: array[0..3] of Byte = ($4e, $54, $4c, $41);  // 'NTLA'
   NTLANG2_MAGIC_C: array[0..3] of Byte = ($4e, $54, $4c, $42);  // 'NTLB'
@@ -376,6 +387,10 @@ type
     function FindResource(const id: String): TStream;
     procedure GetResourceNames(names: TStrings);
 
+    { The version of the application the language data was built for (NTRES_APP_VERSION_RESOURCE_C).
+      @return The version, such as 1.0.0.0, or empty if the data has none. }
+    function GetAppVersion: String;
+
     //class procedure ParseKey(const key: String; var group, id: String);
     class function ParseKey(name: String; var unitName, itemName: String): Boolean;
 
@@ -409,6 +424,9 @@ type
     FLanguageNames: TList<TNtResourceLanguage>;
     FTranslationSource: TTranslationSource;
     FTranslationSourceValue: String;
+    FUpdateDirectory: String;
+    FAppVersion: String;
+    FLoadedAppVersion: String;
 
     function GetLanguages: TList<TNtDelphiResource>;
     function GetCurrent: TNtDelphiResource;
@@ -483,6 +501,28 @@ type
     property TranslationSource: TTranslationSource read FTranslationSource;
     property TranslationSourceValue: String read FTranslationSourceValue;
     property Version: TNtResourceVersion read FVersion;
+
+    { A directory of updated language files (.ntlang), such as the files that NtResourceOta
+      downloads. When the translations are loaded, a language file of the directory replaces the
+      application's own data of that language, or adds the language. A file is used only when it
+      was built for the same version of the application (see AppVersion). Set it before the
+      translations are loaded, or call Load after setting it. }
+    property UpdateDirectory: String read FUpdateDirectory write FUpdateDirectory;
+
+    { The version of the application that the files of UpdateDirectory must have been built for.
+      Empty for the version of the application's own language data, which Soluling writes to it.
+      Set it when the application has no language data of its own. }
+    property AppVersion: String read FAppVersion write FAppVersion;
+
+    { The version of the application that the files of UpdateDirectory are compared with: AppVersion,
+      or the version of the application's own language data. Known after the translations have
+      been loaded. Empty if neither has one: then no file of UpdateDirectory is used. }
+    property LoadedAppVersion: String read FLoadedAppVersion;
+
+    { The version of the application that a language file was built for.
+      @param fileName  A .ntlang file.
+      @return The version, or empty if the file has none or can't be read. }
+    class function GetFileAppVersion(const fileName: String): String;
   end;
 
 {$IFDEF DELPHIDX4}
@@ -1189,7 +1229,10 @@ begin
         len := reader.ReadInt32 div 2;
 
         str := reader.ReadString(data.FOffset + offsetValue, len);
-        names.Add(str);
+
+        // The application's version is Soluling's own data, not a resource of the application
+        if str <> NTRES_APP_VERSION_RESOURCE_C then
+          names.Add(str);
       end;
     end
     else
@@ -1201,7 +1244,9 @@ begin
 
         reader.Position := resourceOffset;
         str := reader.ReadString;
-        names.Add(str);
+
+        if str <> NTRES_APP_VERSION_RESOURCE_C then
+          names.Add(str);
       end;
     end;
   finally
@@ -1289,6 +1334,29 @@ begin //FI:C101
     end;
   finally
     EndRead(data, locked);
+  end;
+end;
+
+function TNtDelphiResource.GetAppVersion: String;
+var
+  stream: TStream;
+  bytes: TBytes;
+begin
+  Result := '';
+  stream := FindResource(NTRES_APP_VERSION_RESOURCE_C);
+
+  if stream = nil then
+    Exit;
+
+  try
+    SetLength(bytes, stream.Size);
+
+    if Length(bytes) > 0 then
+      stream.ReadBuffer(bytes[0], Length(bytes));
+
+    Result := Trim(TEncoding.UTF8.GetString(bytes));
+  finally
+    stream.Free;
   end;
 end;
 
@@ -2086,6 +2154,30 @@ begin
   end;
 end;
 
+class function TNtDelphiResources.GetFileAppVersion(const fileName: String): String;
+{$IFDEF DELPHIXE2}
+var
+  item: TNtDelphiResource;
+{$ENDIF}
+begin
+  Result := '';
+{$IFDEF DELPHIXE2}
+  // A temporary item: freeing it closes the file, so the file isn't kept open
+  item := TNtDelphiResource.Create;
+  try
+    item.FFileName := fileName;
+
+    try
+      Result := item.GetAppVersion;
+    except
+      Result := '';
+    end;
+  finally
+    item.Free;
+  end;
+{$ENDIF}
+end;
+
 procedure TNtDelphiResources.Load(resourceFileName: String);
 begin
   ResourceLock.Enter;
@@ -2208,6 +2300,62 @@ procedure TNtDelphiResources.DoLoad(resourceFileName: String); //FI:O801
   end;
 {$ENDIF}
 
+{$IFDEF DELPHIXE2}
+  // Language files of UpdateDirectory replace the application's own data of the same language,
+  // or add a language. Only files built for the same version of the application: a file built
+  // for another version may have other forms.
+  procedure MergeUpdateFiles(languages: TList<TNtDelphiResource>);
+  var
+    i, j, index: Integer;
+    expected: String;
+    files: TStringDynArray;
+    item: TNtDelphiResource;
+  begin
+    expected := FAppVersion;
+
+    if (expected = '') and (languages.Count > 0) then
+      expected := languages[0].GetAppVersion;
+
+    FLoadedAppVersion := expected;
+
+    if (FUpdateDirectory = '') or not DirectoryExists(FUpdateDirectory) then
+      Exit;
+
+    // Without the application's version a file can't be checked: use none
+    if expected = '' then
+      Exit;
+
+    files := TDirectory.GetFiles(FUpdateDirectory, '*.ntlang');
+
+    for i := 0 to Length(files) - 1 do
+    begin
+      if GetFileAppVersion(files[i]) <> expected then
+        Continue;
+
+      item := TNtDelphiResource.Create;
+      item.FId := TPath.GetFileNameWithoutExtension(files[i]);
+      item.FFileName := files[i];
+
+      index := -1;
+
+      for j := 0 to languages.Count - 1 do
+        if SameText(languages[j].FId, item.FId) then
+        begin
+          index := j;
+          Break;
+        end;
+
+      if index >= 0 then
+      begin
+        languages[index].Free;
+        languages[index] := item;
+      end
+      else
+        languages.Add(item);
+    end;
+  end;
+{$ENDIF}
+
   procedure Publish(languages: TList<TNtDelphiResource>);
   var
     oldLanguages: TList<TNtDelphiResource>;
@@ -2270,6 +2418,10 @@ begin
       if not SameText(FResourceName, NTRES_RESOURCE_NAME_C) then
         raise EReadError.CreateResFmt(@SResNotFound, [FResourceName]);
     end;
+
+{$IFDEF DELPHIXE2}
+    MergeUpdateFiles(languages);
+{$ENDIF}
   except
     // Publish an empty list so that a failed load is not retried on every lookup
     FreeLanguages(languages);

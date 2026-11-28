@@ -723,6 +723,19 @@ begin
     else
       raise Exception.Create('Not implemented');
     end;
+
+    // A language without a name in the resources, such as one added over the air
+    // (NtResourceOta) that the application doesn't know: the system's name of it, or its code,
+    // rather than an empty item in a language list
+    if Result = '' then
+    begin
+{$IFDEF MSWINDOWS}
+      Result := TNtWindows.GetDisplayName(id, locale, languageName, languageNameCase);
+{$ENDIF}
+
+      if Result = '' then
+        Result := id;
+    end;
   end
   else
 {$ENDIF}

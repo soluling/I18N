@@ -12,6 +12,9 @@
         <Projects Include="Binary\Binary.dproj">
             <Dependencies/>
         </Projects>
+        <Projects Include="OTA\Ota.dproj">
+            <Dependencies/>
+        </Projects>
     </ItemGroup>
     <ProjectExtensions>
         <Borland.Personality>Default.Personality.12</Borland.Personality>
@@ -47,14 +50,23 @@
     <Target Name="Binary:Make">
         <MSBuild Projects="Binary\Binary.dproj" Targets="Make"/>
     </Target>
+    <Target Name="Ota">
+        <MSBuild Projects="OTA\Ota.dproj"/>
+    </Target>
+    <Target Name="Ota:Clean">
+        <MSBuild Projects="OTA\Ota.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="Ota:Make">
+        <MSBuild Projects="OTA\Ota.dproj" Targets="Make"/>
+    </Target>
     <Target Name="Build">
-        <CallTarget Targets="Original;Localized;Binary"/>
+        <CallTarget Targets="Original;Localized;Binary;Ota"/>
     </Target>
     <Target Name="Clean">
-        <CallTarget Targets="Original:Clean;Localized:Clean;Binary:Clean"/>
+        <CallTarget Targets="Original:Clean;Localized:Clean;Binary:Clean;Ota:Clean"/>
     </Target>
     <Target Name="Make">
-        <CallTarget Targets="Original:Make;Localized:Make;Binary:Make"/>
+        <CallTarget Targets="Original:Make;Localized:Make;Binary:Make;Ota:Make"/>
     </Target>
     <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
 </Project>
