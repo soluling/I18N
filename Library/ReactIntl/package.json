@@ -1,0 +1,60 @@
+{
+  "name": "@soluling/react-intl",
+  "version": "1.0.0",
+  "description": "Over-the-air translations from Soluling Cloud for React Intl (react-intl, FormatJS): a hook that gives IntlProvider the messages published in Soluling Cloud",
+  "license": "MIT",
+  "author": "Soluling",
+  "homepage": "https://github.com/soluling/I18N/tree/master/Library/ReactIntl#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/soluling/I18N"
+  },
+  "keywords": [
+    "react-intl",
+    "formatjs",
+    "react",
+    "internationalization",
+    "i18n",
+    "localization",
+    "l10n",
+    "over-the-air",
+    "ota"
+  ],
+  "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test \"test/*.test.mjs\"",
+    "prepublishOnly": "npm test",
+    "check": "npm pack --dry-run",
+    "release": "npm publish --access public"
+  },
+  "dependencies": {
+    "@soluling/ota": "^1.0.0"
+  },
+  "peerDependencies": {
+    "react": ">=16.8"
+  },
+  "devDependencies": {
+    "@happy-dom/global-registrator": "^21.0.4",
+    "@types/react": "^19.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-intl": "^12.2.2",
+    "typescript": "~5.9.3"
+  }
+}

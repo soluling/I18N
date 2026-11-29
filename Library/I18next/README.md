@@ -69,7 +69,7 @@ After the first read, the list comes from the browser at once and is read again 
 
 The manifest, the browser cache, and the checks are in [@soluling/ota](https://www.npmjs.com/package/@soluling/ota), the over-the-air core of Soluling's JavaScript libraries, which npm installs with this package.
 
-See the [React OTA sample](https://github.com/soluling/I18N/tree/master/Samples/React/Driving/ota).
+See the [React i18next OTA sample](https://github.com/soluling/I18N/tree/master/Samples/React/Driving/i18next-ota).
 
 ## Build and test
 

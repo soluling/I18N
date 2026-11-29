@@ -7,6 +7,8 @@ You don't usually install it yourself: the package of your localization library 
 | Localization library | Package |
 | --- | --- |
 | i18next (React, Next.js, Vue, Angular) | [@soluling/i18next](https://www.npmjs.com/package/@soluling/i18next) |
+| React Intl (react-intl, FormatJS) | [@soluling/react-intl](https://www.npmjs.com/package/@soluling/react-intl) |
+| Vue I18n (Vue 3) | [@soluling/vue-i18n](https://www.npmjs.com/package/@soluling/vue-i18n) |
 | Angular's own localization (`$localize`) | [@soluling/angular](https://www.npmjs.com/package/@soluling/angular) |
 
 ## For other localization libraries

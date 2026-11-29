@@ -1,0 +1,57 @@
+{
+  "name": "@soluling/vue-i18n",
+  "version": "1.0.0",
+  "description": "Over-the-air translations from Soluling Cloud for vue-i18n: merges the messages published in Soluling Cloud into vue-i18n (Vue 3)",
+  "license": "MIT",
+  "author": "Soluling",
+  "homepage": "https://github.com/soluling/I18N/tree/master/Library/VueI18n#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/soluling/I18N"
+  },
+  "keywords": [
+    "vue-i18n",
+    "vue",
+    "nuxt",
+    "internationalization",
+    "i18n",
+    "localization",
+    "l10n",
+    "over-the-air",
+    "ota"
+  ],
+  "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test \"test/*.test.mjs\"",
+    "prepublishOnly": "npm test",
+    "check": "npm pack --dry-run",
+    "release": "npm publish --access public"
+  },
+  "dependencies": {
+    "@soluling/ota": "^1.0.0"
+  },
+  "peerDependencies": {
+    "vue": ">=3.2"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "vue": "^3.5.46",
+    "vue-i18n": "^11.4.24"
+  }
+}

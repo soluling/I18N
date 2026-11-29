@@ -1,6 +1,6 @@
-# Driving OTA
+# Driving i18next OTA
 
-The React Driving sample with i18next and over-the-air (OTA) translation updates from Soluling Cloud. `SolulingOtaBackend` of [@soluling/i18next](https://www.npmjs.com/package/@soluling/i18next) loads the translations published in Soluling Cloud, so a translation fix or a new language reaches the users without a new build, and the application's own files in `public/locales` when nothing is published or downloaded yet. Learn more from [Over-the-air updates](https://www.soluling.com/Documentation/OTA).
+The React Driving sample with i18next and over-the-air (OTA) translation updates from Soluling Cloud. For React Intl, see [react-intl-ota](../react-intl-ota). `SolulingOtaBackend` of [@soluling/i18next](https://www.npmjs.com/package/@soluling/i18next) loads the translations published in Soluling Cloud, so a translation fix or a new language reaches the users without a new build, and the application's own files in `public/locales` when nothing is published or downloaded yet. Learn more from [Over-the-air updates](https://www.soluling.com/Documentation/OTA).
 
 | File | Description |
 | ---- | ----------- |

@@ -1,21 +1,21 @@
 {
-  "name": "driving-ota",
+  "name": "driving-react-intl-ota",
   "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "start": "vite",
-    "build": "vite build"
+    "build": "vite build",
+    "extract": "formatjs extract \"src/**/*.jsx\" --out-file src/translations/en.json"
   },
   "dependencies": {
-    "@soluling/i18next": "^1.0.0",
-    "i18next": "^27.2.10",
-    "i18next-browser-languagedetector": "^8.3.1",
+    "@soluling/react-intl": "^1.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-i18next": "^18.0.3"
+    "react-intl": "^12.1.6"
   },
   "devDependencies": {
+    "@formatjs/cli": "^6.18.0",
     "@vitejs/plugin-react": "^6.1.2",
     "vite": "^8.3.5"
   }
