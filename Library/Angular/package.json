@@ -11,7 +11,9 @@
     "i18n": "ng extract-i18n --format=xlf2 --outputPath=src/locale",
     "i18n1": "ng extract-i18n --format=xlf --outputPath=src/locale --outFile=messages12.xlf",
     "i18nx": "ng extract-i18n --format=xmb --outputPath=src/locale",
-    "buildlib": "ng build angular --configuration production && cd dist/angular && npm publish"
+    "buildlib": "ng build angular --configuration production && cd dist/angular && npm publish",
+    "check": "ng build angular --configuration production && cd dist/angular && npm pack --dry-run",
+    "release": "ng build angular --configuration production && cd dist/angular && npm publish --access public"
   },
   "private": true,
   "dependencies": {
@@ -33,9 +35,10 @@
     "@angular/cli": "^14.2.10",
     "@angular/compiler-cli": "^14.2.12",
     "@angular/language-service": "^14.2.12",
-    "@types/node": "^12.11.1",
+    "@soluling/ota": "file:../Ota",
     "@types/jasmine": "~3.6.0",
     "@types/jasminewd2": "~2.0.3",
+    "@types/node": "^12.11.1",
     "codelyzer": "^6.0.0",
     "jasmine-core": "~3.6.0",
     "jasmine-spec-reporter": "~5.0.0",

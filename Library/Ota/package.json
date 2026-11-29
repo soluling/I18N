@@ -1,0 +1,47 @@
+{
+  "name": "@soluling/ota",
+  "version": "1.1.0",
+  "description": "The over-the-air core of Soluling's JavaScript libraries: reads the files published in Soluling Cloud, saves them in the browser, and checks for newer ones. Used by @soluling/i18next and @soluling/angular.",
+  "license": "MIT",
+  "author": "Soluling",
+  "homepage": "https://github.com/soluling/I18N/tree/master/Library/Ota#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/soluling/I18N"
+  },
+  "keywords": [
+    "internationalization",
+    "i18n",
+    "localization",
+    "l10n",
+    "over-the-air",
+    "ota",
+    "soluling"
+  ],
+  "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test \"test/*.test.mjs\"",
+    "prepublishOnly": "npm test",
+    "check": "npm pack --dry-run",
+    "release": "npm publish --access public"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3"
+  }
+}

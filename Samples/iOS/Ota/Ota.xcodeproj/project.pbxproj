@@ -1,0 +1,327 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		5D0B00000000000000000101 /* OtaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D0B00000000000000000201 /* OtaApp.swift */; };
+		5D0B00000000000000000102 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D0B00000000000000000202 /* ContentView.swift */; };
+		5D0B00000000000000000103 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 5D0B00000000000000000203 /* Localizable.xcstrings */; };
+		5D0B00000000000000000104 /* car.png in Resources */ = {isa = PBXBuildFile; fileRef = 5D0B00000000000000000301 /* car.png */; };
+		5D0B00000000000000000105 /* flag.png in Resources */ = {isa = PBXBuildFile; fileRef = 5D0B00000000000000000302 /* flag.png */; };
+		5D0B00000000000000000106 /* SolulingOta in Frameworks */ = {isa = PBXBuildFile; productRef = 5D0B00000000000000000A01 /* SolulingOta */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		5D0B00000000000000000200 /* Ota.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Ota.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5D0B00000000000000000201 /* OtaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OtaApp.swift; sourceTree = "<group>"; };
+		5D0B00000000000000000202 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		5D0B00000000000000000203 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		5D0B00000000000000000204 /* en */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = en; path = en.lproj/car.png; sourceTree = "<group>"; };
+		5D0B00000000000000000205 /* fi */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = fi; path = fi.lproj/car.png; sourceTree = "<group>"; };
+		5D0B00000000000000000206 /* en */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = en; path = en.lproj/flag.png; sourceTree = "<group>"; };
+		5D0B00000000000000000207 /* fi */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = fi; path = fi.lproj/flag.png; sourceTree = "<group>"; };
+		5D0B00000000000000000208 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		5D0B00000000000000000209 /* Ota.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Ota.xcconfig; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		5D0B00000000000000000501 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5D0B00000000000000000106 /* SolulingOta in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		5D0B00000000000000000400 = {
+			isa = PBXGroup;
+			children = (
+				5D0B00000000000000000209 /* Ota.xcconfig */,
+				5D0B00000000000000000401 /* Ota */,
+				5D0B00000000000000000402 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		5D0B00000000000000000401 /* Ota */ = {
+			isa = PBXGroup;
+			children = (
+				5D0B00000000000000000201 /* OtaApp.swift */,
+				5D0B00000000000000000202 /* ContentView.swift */,
+				5D0B00000000000000000203 /* Localizable.xcstrings */,
+				5D0B00000000000000000301 /* car.png */,
+				5D0B00000000000000000302 /* flag.png */,
+				5D0B00000000000000000208 /* Info.plist */,
+			);
+			path = Ota;
+			sourceTree = "<group>";
+		};
+		5D0B00000000000000000402 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				5D0B00000000000000000200 /* Ota.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		5D0B00000000000000000601 /* Ota */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5D0B00000000000000000802 /* Build configuration list for PBXNativeTarget "Ota" */;
+			buildPhases = (
+				5D0B00000000000000000502 /* Sources */,
+				5D0B00000000000000000501 /* Frameworks */,
+				5D0B00000000000000000503 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Ota;
+			packageProductDependencies = (
+				5D0B00000000000000000A01 /* SolulingOta */,
+			);
+			productName = Ota;
+			productReference = 5D0B00000000000000000200 /* Ota.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		5D0B00000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					5D0B00000000000000000601 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = 5D0B00000000000000000801 /* Build configuration list for PBXProject "Ota" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				fi,
+				de,
+				ja,
+			);
+			mainGroup = 5D0B00000000000000000400;
+			packageReferences = (
+				5D0B00000000000000000901 /* XCRemoteSwiftPackageReference "I18N" */,
+			);
+			productRefGroup = 5D0B00000000000000000402 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				5D0B00000000000000000601 /* Ota */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		5D0B00000000000000000503 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5D0B00000000000000000103 /* Localizable.xcstrings in Resources */,
+				5D0B00000000000000000104 /* car.png in Resources */,
+				5D0B00000000000000000105 /* flag.png in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		5D0B00000000000000000502 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5D0B00000000000000000101 /* OtaApp.swift in Sources */,
+				5D0B00000000000000000102 /* ContentView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXVariantGroup section */
+		5D0B00000000000000000301 /* car.png */ = {
+			isa = PBXVariantGroup;
+			children = (
+				5D0B00000000000000000204 /* en */,
+				5D0B00000000000000000205 /* fi */,
+			);
+			name = car.png;
+			sourceTree = "<group>";
+		};
+		5D0B00000000000000000302 /* flag.png */ = {
+			isa = PBXVariantGroup;
+			children = (
+				5D0B00000000000000000206 /* en */,
+				5D0B00000000000000000207 /* fi */,
+			);
+			name = flag.png;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		5D0B00000000000000000701 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		5D0B00000000000000000702 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		5D0B00000000000000000703 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5D0B00000000000000000209 /* Ota.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Ota/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Driving OTA";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.soluling.drivingota;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		5D0B00000000000000000704 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5D0B00000000000000000209 /* Ota.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Ota/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Driving OTA";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.soluling.drivingota;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		5D0B00000000000000000801 /* Build configuration list for PBXProject "Ota" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5D0B00000000000000000701 /* Debug */,
+				5D0B00000000000000000702 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5D0B00000000000000000802 /* Build configuration list for PBXNativeTarget "Ota" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5D0B00000000000000000703 /* Debug */,
+				5D0B00000000000000000704 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		5D0B00000000000000000901 /* XCRemoteSwiftPackageReference "I18N" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/soluling/I18N";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		5D0B00000000000000000A01 /* SolulingOta */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5D0B00000000000000000901 /* XCRemoteSwiftPackageReference "I18N" */;
+			productName = SolulingOta;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 5D0B00000000000000000001 /* Project object */;
+}

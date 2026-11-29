@@ -1,5 +1,20 @@
 import { Injectable } from '@angular/core';
 import { MessageId, TargetMessage } from '@angular/localize';
+import
+{
+  getCandidateIds,
+  getCookie,
+  getOtaLanguages as getPublishedLanguages,
+  loadOtaFile,
+  OtaOptions as CoreOtaOptions,
+  setCookie,
+  SOLULING_API_URL,
+  SOLULING_CDN_URL
+} from '@soluling/ota';
+
+// The cookie functions and the default addresses of Soluling Cloud come from @soluling/ota, the
+// over-the-air core shared with the other JavaScript localization libraries
+export { getCookie, setCookie, SOLULING_API_URL, SOLULING_CDN_URL };
 
 // A type that contains the translations
 export type Translations = Record<MessageId, TargetMessage>;
@@ -47,32 +62,6 @@ function getLanguageUrl(baseUrl: string, id: string, format: ResourceFormat = 'j
   return `${baseUrl}/${id}.${format}`;
 }
 
-export function setCookie(name: string, value: string) 
-{
-  // Add language to the cookie
-  // language=fi
-  document.cookie = `${name}=${value}`;
-}
-
-export function getCookie(name: string) 
-{
-  // cookie: language=fi; other=xxx
-  // return: fi
-  let tag = name + "=";
-  let decodedCookie = decodeURIComponent(document.cookie);
-  let values = decodedCookie.split(';');
-
-  for (let value of values) 
-  {
-    value = value.trim();
-
-    if (value.indexOf(tag) == 0) 
-      return value.substring(tag.length, value.length);
-  }
-
-  return "";
-}
-
 // Load resources from the specific URL
 export function getTranslationsByUrl(
   url: string,
@@ -81,14 +70,14 @@ export function getTranslationsByUrl(
   format: ResourceFormat = 'json'): Promise<Translations>
 {
   return fetch(url)
-    .then(response => 
+    .then(response =>
     {
       if (!response.ok)
         return null;
 
       return response.text();
     })
-    .then((data: string) => 
+    .then((data: string) =>
     {
       if (data && setLocaleId)
         resourceLocale = id;
@@ -122,7 +111,7 @@ export function getTranslationsById(
 
         for (let i = 1; i < parts.length - 1; i++)
           parentId = parentId + '-' + parts[i];
-  
+
         return getTranslationsById(baseUrl, parentId, fallbacks, setLocaleId, format);
       }
       else
@@ -142,7 +131,7 @@ export function getTranslationsById(
     });
 }
 
-export interface TranslateOptions 
+export interface TranslateOptions
 {
   ingoreCountry?: boolean;    // Ignore the country part in the locale if. Default false
   tryAllLanguages?: boolean;  // Try all languages in Accept-Language. Default true
@@ -155,8 +144,8 @@ export interface TranslateOptions
 
 // Load resources matching the browser language(s)
 export function getTranslationsEx(
-  baseUrl: string, 
-  options: TranslateOptions = null): Promise<Translations> 
+  baseUrl: string,
+  options: TranslateOptions = null): Promise<Translations>
 {
   let ingoreCountry = false;
   let tryAllLanguages = true;
@@ -182,7 +171,7 @@ export function getTranslationsEx(
 
     if (options.fallbackId)
       fallbackId = options.fallbackId;
-      
+
     if (options.locale)
       locale = options.locale;
 
@@ -229,10 +218,10 @@ export function getTranslationsEx(
 
 // Load resources matching the browser language(s)
 export function getTranslations(
-  baseUrl: string, 
-  ingoreCountry: boolean = false, 
-  tryAllLanguages: boolean = true, 
-  setLocaleId: boolean = true, 
+  baseUrl: string,
+  ingoreCountry: boolean = false,
+  tryAllLanguages: boolean = true,
+  setLocaleId: boolean = true,
   fallbackId: string = 'en',
   locale: string = null,
   cookieName: string = null,
@@ -264,12 +253,9 @@ export function getTranslations(
 // Message ids are made from the original texts, so a published file with texts the application
 // doesn't have is harmless, and a text it lacks shows in the original language. Every version of
 // the application can use the same published files.
-
-// The default address of Soluling's API
-export const SOLULING_API_URL = 'https://www.soluling.com/api';
-
-// The default address of the published files on Soluling's CDN, where the manifest is read first
-export const SOLULING_CDN_URL = 'https://www.soluling.com/artifacts';
+//
+// The manifest, the browser cache, and the checks are in @soluling/ota; this file parses the files
+// into Angular's translations.
 
 export interface OtaOptions extends TranslateOptions
 {
@@ -282,314 +268,16 @@ export interface OtaOptions extends TranslateOptions
   checkInterval?: number;                     // Milliseconds between the background checks for newer translations. Default a day; 0 checks on every load
 }
 
-// One published file in the project's manifest (GET artifacts/{projectGuid}/manifest)
-interface ManifestItem
-{
-  fileName: string;
-  language: string;
-  hash: string;
-  size?: number;
-  url: string;
-}
-
-// The translations of one language saved in the browser
-interface CachedTranslations
-{
-  hash: string;
-  data: string;
-  format: ResourceFormat;
-}
-
-// The languages to try, in order: the chosen ones (cookie, locale option, or the browser's), each
-// followed by its parents (de-DE -> de), and then the fallback language - the same order as
-// getTranslationsEx
-function getCandidateIds(options: TranslateOptions): string[]
-{
-  let languages: string[] = [];
-  let locale = options?.locale;
-
-  if (options?.cookieName)
-    locale = getCookie(options.cookieName) || locale;
-
-  if (locale)
-    languages = locale.split(';').filter(id => !!id);
-  else if (options?.ingoreCountry)
-  {
-    for (let language of navigator.languages)
-    {
-      let id = language.split('-')[0];
-
-      if (languages.indexOf(id) == -1)
-        languages.push(id);
-    }
-  }
-  else
-    languages = [...navigator.languages];
-
-  if (options?.tryAllLanguages === false)
-    languages = languages.slice(0, 1);
-
-  let fallbackId = (options?.fallbackId != null) ? options.fallbackId : 'en';
-
-  if (fallbackId && (languages.indexOf(fallbackId) == -1))
-    languages.push(fallbackId);
-
-  let result: string[] = [];
-
-  for (let language of languages)
-  {
-    let parts = language.split('-');
-
-    for (let i = parts.length; i > 0; i--)
-    {
-      let id = parts.slice(0, i).join('-');
-
-      if (!result.some(existing => existing.toLowerCase() === id.toLowerCase()))
-        result.push(id);
-    }
-  }
-
-  return result;
-}
-
-// Translations change a few times a year: a check on every page load would only cost
-const DEFAULT_CHECK_INTERVAL = 24 * 60 * 60 * 1000;
-
-function getCheckedKey(projectGuid: string): string
-{
-  return `soluling-ota:${projectGuid}:checked`;
-}
-
-// Whether the last successful check was less than interval ago
-function checkedRecently(projectGuid: string, interval: number): boolean
-{
-  try
-  {
-    let last = Number(localStorage.getItem(getCheckedKey(projectGuid)));
-    return (interval > 0) && (last > 0) && (Date.now() - last < interval);
-  }
-  catch
-  {
-    return false;
-  }
-}
-
-function saveChecked(projectGuid: string)
-{
-  try
-  {
-    localStorage.setItem(getCheckedKey(projectGuid), String(Date.now()));
-  }
-  catch
-  {
-    // Not saved: checked again on the next load
-  }
-}
-
-function getCacheKey(projectGuid: string, id: string): string
-{
-  return `soluling-ota:${projectGuid}:${id.toLowerCase()}`;
-}
-
-function readCache(projectGuid: string, id: string): CachedTranslations
-{
-  try
-  {
-    let value = localStorage.getItem(getCacheKey(projectGuid, id));
-    return value ? JSON.parse(value) : null;
-  }
-  catch
-  {
-    return null;
-  }
-}
-
-function writeCache(projectGuid: string, id: string, value: CachedTranslations)
-{
-  try
-  {
-    localStorage.setItem(getCacheKey(projectGuid, id), JSON.stringify(value));
-  }
-  catch
-  {
-    // Storage full or blocked - the translations are only not saved
-  }
-}
-
-// fetch with a timeout; null on failure
-function fetchText(url: string, timeout: number): Promise<string>
-{
-  let controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-  let timer = (controller && (timeout > 0)) ? setTimeout(() => controller.abort(), timeout) : null;
-
-  return fetch(url, controller ? { signal: controller.signal } : undefined)
-    .then(response => response.ok ? response.text() : null)
-    .catch(() => null)
-    .finally(() =>
-    {
-      if (timer)
-        clearTimeout(timer);
-    });
-}
-
-// Which published files are the application's: fileFilter, or the files of the format
-function getFileFilter(options: OtaOptions): (fileName: string) => boolean
+// The options of @soluling/ota: the files of the format, unless fileFilter chooses them
+function getCoreOptions(options: OtaOptions): CoreOtaOptions
 {
   let format: ResourceFormat = options.format || 'json';
-  return options.fileFilter || ((fileName: string) => fileName.toLowerCase().endsWith('.' + format));
-}
 
-// The languages of the application's published files, in the order of the manifest
-function getPublishedLanguages(items: ManifestItem[], options: OtaOptions): string[]
-{
-  let filter = getFileFilter(options);
-  let languages: string[] = [];
-
-  for (let item of items)
-  {
-    if (item.language && filter(item.fileName) && !languages.some(id => id.toLowerCase() === item.language.toLowerCase()))
-      languages.push(item.language);
-  }
-
-  return languages;
-}
-
-// The published languages saved in the browser, and when they were read
-interface CachedLanguages
-{
-  time: number;
-  languages: string[];
-}
-
-function getLanguagesKey(projectGuid: string): string
-{
-  return `soluling-ota:${projectGuid}:languages`;
-}
-
-function readCachedLanguages(projectGuid: string): CachedLanguages
-{
-  try
-  {
-    let value = localStorage.getItem(getLanguagesKey(projectGuid));
-    let cached: CachedLanguages = value ? JSON.parse(value) : null;
-    return (cached && Array.isArray(cached.languages)) ? cached : null;
-  }
-  catch
-  {
-    return null;
-  }
-}
-
-function writeCachedLanguages(projectGuid: string, languages: string[])
-{
-  try
-  {
-    localStorage.setItem(getLanguagesKey(projectGuid), JSON.stringify({ time: Date.now(), languages }));
-  }
-  catch
-  {
-    // Not saved: read again on the next load
-  }
-}
-
-// The manifest of each project read on this page load, so that getOtaTranslations and
-// getOtaLanguages read it only once
-let manifestRequests: Record<string, Promise<ManifestItem[]>> = {};
-
-// Reads the project's manifest: the static one on the CDN first - it costs nothing on Soluling's
-// servers however many visitors the application has - and the API's when the CDN doesn't have one
-// yet. Saves the published languages in the browser. Resolves to null on failure.
-function readManifest(projectGuid: string, options: OtaOptions, timeout: number): Promise<ManifestItem[]>
-{
-  let key = projectGuid.toLowerCase();
-
-  if (manifestRequests[key])
-    return manifestRequests[key];
-
-  let apiUrl = (options.apiUrl || SOLULING_API_URL).replace(/\/+$/, '');
-  let cdnUrl = ((options.cdnUrl !== undefined) ? options.cdnUrl : SOLULING_CDN_URL)?.replace(/\/+$/, '');
-  let manifest = cdnUrl ? fetchText(`${cdnUrl}/${projectGuid}/manifest.json`, timeout) : Promise.resolve<string>(null);
-
-  let request = manifest.then(text => text || fetchText(`${apiUrl}/artifacts/${projectGuid}/manifest`, timeout)).then(text =>
-  {
-    let items: ManifestItem[];
-
-    try
-    {
-      items = text ? JSON.parse(text) : null;
-    }
-    catch
-    {
-      items = null;
-    }
-
-    if (!Array.isArray(items))
-    {
-      // Failed: a later call on this page tries again
-      delete manifestRequests[key];
-      return null;
-    }
-
-    if (options.cache !== false)
-      writeCachedLanguages(projectGuid, getPublishedLanguages(items, options));
-
-    return items;
-  });
-
-  manifestRequests[key] = request;
-  return request;
-}
-
-// Downloads the best published language: the first candidate with a published file, unless the
-// browser already has that file (same hash). Resolves to the language and its file data, or null.
-function downloadTranslations(
-  projectGuid: string,
-  candidates: string[],
-  options: OtaOptions,
-  timeout: number): Promise<{ id: string, data: string }>
-{
-  let format: ResourceFormat = options.format || 'json';
-  let filter = getFileFilter(options);
-  let cache = options.cache !== false;
-
-  return readManifest(projectGuid, options, timeout).then(items =>
-  {
-    if (!items)
-      return null;
-
-    for (let id of candidates)
-    {
-      let item = items.find(i => i.language && (i.language.toLowerCase() === id.toLowerCase()) && filter(i.fileName));
-
-      if (!item)
-        continue;
-
-      let cached = cache ? readCache(projectGuid, id) : null;
-
-      if (cached && (cached.hash === item.hash) && (cached.format === format))
-      {
-        saveChecked(projectGuid);
-        return { id, data: cached.data };
-      }
-
-      return fetchText(item.url, timeout).then(data =>
-      {
-        // A failed download is checked again on the next load
-        if (!data)
-          return null;
-
-        if (cache)
-          writeCache(projectGuid, id, { hash: item.hash, data, format });
-
-        saveChecked(projectGuid);
-        return { id, data };
-      });
-    }
-
-    // Nothing of the user's languages published: checked all the same
-    saveChecked(projectGuid);
-    return null;
-  });
+  return {
+    ...options,
+    format,
+    fileFilter: options.fileFilter || ((fileName: string) => fileName.toLowerCase().endsWith('.' + format))
+  };
 }
 
 // Load the translations of the project published in Soluling Cloud - see the comment above
@@ -599,55 +287,28 @@ export function getOtaTranslations(
 {
   options = options || {};
 
-  let candidates = getCandidateIds(options);
   let format: ResourceFormat = options.format || 'json';
   let setLocaleId = options.setLocaleId !== false;
-  let timeout = (options.timeout != null) ? options.timeout : 3000;
   let fallbackUrl = (options.fallbackUrl !== undefined) ? options.fallbackUrl : 'assets/i18n';
 
-  function use(id: string, data: string): Translations
+  return loadOtaFile(projectGuid, getCandidateIds(options), getCoreOptions(options)).then(file =>
   {
-    let translations = parseTranslations(data, format);
-
-    if (translations && setLocaleId)
-      resourceLocale = id;
-
-    return translations;
-  }
-
-  // Saved before: use it now, and check for a newer one for the next load
-  if (options.cache !== false)
-  {
-    for (let id of candidates)
+    if (file)
     {
-      let cached = readCache(projectGuid, id);
+      let translations = parseTranslations(file.data, format);
 
-      if (cached && (cached.format === format))
-      {
-        // A check for newer ones for the next load - once a checkInterval
-        let interval = (options.checkInterval != null) ? options.checkInterval : DEFAULT_CHECK_INTERVAL;
+      if (translations && setLocaleId)
+        resourceLocale = file.id;
 
-        if (!checkedRecently(projectGuid, interval))
-          downloadTranslations(projectGuid, candidates, options, 0).catch(() => null);
-
-        return Promise.resolve(use(id, cached.data));
-      }
+      return translations;
     }
-  }
 
-  // Nothing saved: download it, or use the application's own files
-  return downloadTranslations(projectGuid, candidates, options, timeout)
-    .catch(() => null)
-    .then(result =>
-    {
-      if (result)
-        return use(result.id, result.data);
+    // Nothing published or downloaded: the application's own files
+    if (fallbackUrl)
+      return getTranslationsEx(fallbackUrl, options);
 
-      if (fallbackUrl)
-        return getTranslationsEx(fallbackUrl, options);
-
-      return null;
-    });
+    return null;
+  });
 }
 
 // The languages published in Soluling Cloud for the project, such as ['de', 'fi', 'ja'] - for a
@@ -661,23 +322,7 @@ export function getOtaLanguages(
   projectGuid: string,
   options: OtaOptions = null): Promise<string[]>
 {
-  options = options || {};
-
-  let timeout = (options.timeout != null) ? options.timeout : 3000;
-  let interval = (options.checkInterval != null) ? options.checkInterval : DEFAULT_CHECK_INTERVAL;
-  let cached = (options.cache !== false) ? readCachedLanguages(projectGuid) : null;
-
-  if (cached)
-  {
-    if ((interval <= 0) || (Date.now() - cached.time >= interval))
-      readManifest(projectGuid, options, 0).catch(() => null);
-
-    return Promise.resolve(cached.languages);
-  }
-
-  return readManifest(projectGuid, options, timeout)
-    .then(items => items ? getPublishedLanguages(items, options) : [])
-    .catch(() => []);
+  return getPublishedLanguages(projectGuid, getCoreOptions(options || {}));
 }
 
 // The language of the loaded translations, such as fi or zh-Hant, or en-US when none were loaded -

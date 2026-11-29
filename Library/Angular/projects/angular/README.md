@@ -382,6 +382,7 @@ An unknown code shows as it is.
 
 | Version | |
 |---|---|
+| 14.6 | The over-the-air code is in [@soluling/ota](https://www.npmjs.com/package/@soluling/ota), shared with the other JavaScript localization libraries. No changes for applications. |
 | 14.5 | The pipes; `getLoadedLocale` |
 | 14.4 | `getOtaLanguages`; the manifest is read once per page load |
 | 14.2 | Over-the-air updates: `getOtaTranslations` |
