@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A comment attribute or an XML comment right before a string gives the translator a note.
+     MaxChars=n or MaxPixels=n in the comment sets the maximum length of the translation. -->
+<resources>
+  <string name="app_name" comment="The name of the application. MaxChars=20">Driving Time</string>
+  <string name="distanceLabel">Driving distance:</string>
+  <string name="speedLabel">Speed:</string>
+  <!-- The caption of the button. MaxChars=15 -->
+  <string name="calculate">Calculate</string>
+  <string name="time" comment="%1$s is the hours and %2$s is the minutes, such as &quot;2 hours&quot; and &quot;30 minutes&quot;">Driving time is %1$s and %2$s</string>
+
+  <plurals name="hours">
+    <item quantity="one">%d hour</item>
+    <item quantity="other">%d hours</item>
+  </plurals>
+
+  <plurals name="minutes">
+    <item quantity="one">%d minute</item>
+    <item quantity="other">%d minutes</item>
+  </plurals>
+</resources>

@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>soluling-razor-ota-sample</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Ota.nds" />
+    <None Remove="Ota.ntp" />
+    <None Remove="Ota.ntr" />
+    <None Remove="Ota.~ntp" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Soluling.AspNet: the NuGet package (dotnet add package Soluling.AspNet) in your application -->
+    <ProjectReference Include="..\..\..\..\..\Library\NET\ASP.NET\SolulingAspNet.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -33,7 +33,8 @@ namespace Soluling.AspNet
     }
 
     /// <summary>
-    /// Configure request localization to use those languages that has an existing satellite assembly.
+    /// Configure request localization to use those languages that has an existing satellite assembly,
+    /// and with over-the-air updates (AddSolulingOta), the languages published in Soluling Cloud.
     /// </summary>
     /// <param name="app">Application builder to configure.</param>
     /// <param name="assemblyFileName">Full path name of the main assembly file name.</param>
@@ -53,7 +54,7 @@ namespace Soluling.AspNet
         SupportedUICultures = supportedCultures
       };
 
-      app.UseRequestLocalization(options);
+      app.UseRequestLocalization(options.AddSolulingOtaLanguages(app.ApplicationServices));
     }
 
     /// <summary>
@@ -79,13 +80,14 @@ namespace Soluling.AspNet
     }
 
     /// <summary>
-    /// Configure request localization to use request localization options.
+    /// Configure request localization to use request localization options, and with over-the-air
+    /// updates (AddSolulingOta), the languages published in Soluling Cloud.
     /// </summary>
     /// <param name="app">Application builder to configure.</param>
     public static void UseRequestLocalizationWithConfiguredLanguages(this IApplicationBuilder app)
     {
       var options = app.ApplicationServices.GetService<IOptions<RequestLocalizationOptions>>();
-      app.UseRequestLocalization(options.Value);
+      app.UseRequestLocalization(options.Value.AddSolulingOtaLanguages(app.ApplicationServices));
     }
   }
 }

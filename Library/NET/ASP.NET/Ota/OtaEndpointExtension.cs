@@ -79,7 +79,8 @@ namespace Soluling.AspNet
           {
             try
             {
-              if (await service.UpdateAsync())
+              // The API's manifest: the CDN's copy may not list the build that was just published yet
+              if (await service.UpdateAsync(true))
                 logger.LogInformation("Soluling OTA: translations updated by a webhook call");
             }
             catch (Exception ex)

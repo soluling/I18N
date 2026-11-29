@@ -1,0 +1,85 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<project id="9AD5F8F6-B2A5-4C08-BF52-F9F58F02932A" created="20261129T041709Z" lastmodified="20261129T053517Z" version="1.0.1124" stringid="7">
+  <lang id="fi"/>
+  <lang id="de"/>
+  <node class="TResXSource" name="Resources\Pages.Index.resx" fullpath="D:\NT\Deploy\Samples\ASP.NET\Core\RazorPages\Ota\Resources\Pages.Index.resx" original="en" lastmodified="20261129T053517Z" encoding="utf-8" bom="1" windowsforms="wfCore">
+    <row id="Driving Time Calculator" si="1">
+      <value>Driving Time Calculator</value>
+      <lang id="fi" rw="0" ex="1" time="20261129T041710Z">Ajoaikalaskin</lang>
+      <lang id="de" rw="0" ex="1" time="20261129T041710Z">Fahrzeitrechner</lang>
+    </row>
+    <row id="Driving Time" si="2">
+      <value>Driving Time</value>
+      <lang id="fi" rw="0" ex="1" time="20261129T041710Z">Ajoaika</lang>
+      <lang id="de" rw="0" ex="1" time="20261129T041710Z">Fahrzeit</lang>
+    </row>
+    <row id="Driving distance:" si="3">
+      <value>Driving distance:</value>
+      <lang id="fi" rw="0" ex="1" time="20261129T041710Z">Ajomatka:</lang>
+      <lang id="de" rw="0" ex="1" time="20261129T041710Z">Fahrstrecke:</lang>
+    </row>
+    <row id="Speed:" si="4">
+      <value>Speed:</value>
+      <lang id="fi" rw="0" ex="1" time="20261129T041710Z">Nopeus:</lang>
+      <lang id="de" rw="0" ex="1" time="20261129T041710Z">Geschwindigkeit:</lang>
+    </row>
+    <row id="Calculate" si="5">
+      <value>Calculate</value>
+      <lang id="fi" rw="0" ex="1" time="20261129T041710Z">Laske</lang>
+      <lang id="de" rw="0" ex="1" time="20261129T041710Z">Berechnen</lang>
+    </row>
+    <netproperties version="net481"/>
+  </node>
+  <node class="TResXSource" name="Resources\Pages.IndexModel.resx" fullpath="D:\NT\Deploy\Samples\ASP.NET\Core\RazorPages\Ota\Resources\Pages.IndexModel.resx" original="en" lastmodified="20261129T053517Z" encoding="utf-8" bom="1" windowsforms="wfCore">
+    <row id="Enter values and click Calculate." si="6" scannedcomment="This is a comment" created="20261129T041710Z">
+      <value>Enter values and click Calculate.</value>
+      <lang id="fi" rw="0" ex="1" time="20261129T041710Z">Anna arvot ja paina Laske.</lang>
+      <lang id="de" rw="0" ex="1" time="20261129T041710Z">Geben Sie Werte ein und klicken Sie auf Berechnung.</lang>
+    </row>
+    <row id="Driving time is{plural, zero { } one { {0} hour } other { {0} hours }}{plural, one {{0} minute} other {{0} minutes}}" si="7" scannedcomment="0: Hours or minutes" created="20261129T041710Z" codep="1">
+      <value startpattern="1">Driving time is{0}{1}</value>
+      <pattern plural="pfZero" index="0"> </pattern>
+      <pattern plural="pfOne" index="0"> {0} hour </pattern>
+      <pattern plural="pfOther" index="0"> {0} hours </pattern>
+      <pattern plural="pfOne" index="1">{0} minute</pattern>
+      <pattern plural="pfOther" index="1">{0} minutes</pattern>
+      <lang id="fi" rw="0" ex="1" time="20261129T041710Z">
+        <value startpattern="1">Ajoaika on{0}{1}</value>
+        <pattern plural="pfZero" index="0"> </pattern>
+        <pattern plural="pfOne" index="0"> {0} tunti </pattern>
+        <pattern plural="pfOther" index="0"> {0} tuntia </pattern>
+        <pattern plural="pfOne" index="1">{0} minuutti</pattern>
+        <pattern plural="pfOther" index="1">{0} minuuttia</pattern>
+      </lang>
+      <lang id="de" rw="0" ex="1" time="20261129T041710Z">
+        <value startpattern="1">Fahrzeit is{0}{1}</value>
+        <pattern plural="pfZero" index="0"> </pattern>
+        <pattern plural="pfOne" index="0"> {0} Stunde </pattern>
+        <pattern plural="pfOther" index="0"> {0} Stunden </pattern>
+        <pattern plural="pfOne" index="1">{0} Minute</pattern>
+        <pattern plural="pfOther" index="1">{0} Minuten</pattern>
+      </lang>
+    </row>
+    <netproperties version="net481"/>
+  </node>
+  <terminology>
+    <shared>
+      <item name="Local" type="TSqliteTermbase"/>
+    </shared>
+  </terminology>
+  <tm>
+    <shared>
+      <item name="Local" type="TSqliteTranslationMemory"/>
+      <item name="Shadow translation memory" type="TCacheTranslationMemory"/>
+    </shared>
+  </tm>
+  <mt>
+    <shared>
+      <item name="DeepL" type="TDeepLTranslator"/>
+      <item name="Azure" type="TMicrosoftTranslator"/>
+      <item name="Claude" type="TClaudeTranslator"/>
+      <item name="Google" type="TGoogleTranslate"/>
+    </shared>
+  </mt>
+  <cloudsettings username="jaska" artifacts="1"/>
+</project>

@@ -33,6 +33,12 @@ Downloaded files are used from the next start, so the translations of a running 
 
 The sample checks on every start (`TNtResourceOta.CheckInterval := 0`). Leave that out in your application, and it checks once a day.
 
+## How fast a change arrives
+
+After you upload, Soluling Cloud builds and publishes the language files, which takes from a few seconds to a minute. The manifest on the CDN, which lists the published files, can then be up to a minute old. The application downloads a changed file when it starts, or when you choose *Help \| Check for new translations*, and uses it from the next start.
+
+The application runs on each user's computer or phone, so Soluling can't tell it about a new build, the way a webhook tells a server application. It checks for itself - in your application once a day, when you leave `CheckInterval` out.
+
 ## Versions
 
 A language file contains the forms of the application it was built for, so a downloaded file is used only when it was built for the same version as the application's own translations. Soluling writes the version of the Delphi project (*Project \| Options \| Version Info*, `FileVersion`; on Android `versionName`) to the language files and to `NtLangRes.ntres`. When you change the forms, increase the version, build the Soluling project and the application, and upload the project again: users of the older version keep their translations, and the new version gets its own.

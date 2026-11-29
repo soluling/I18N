@@ -36,6 +36,12 @@ A new translation of the language in use is used from the next start: Windows ke
 
 The sample checks on every start (`TNtOta.CheckInterval := 0`). Leave that out in your application, and it checks once a day.
 
+## How fast a change arrives
+
+After you upload, Soluling Cloud builds and publishes the resource DLLs, which takes from a few seconds to a minute. The manifest on the CDN, which lists the published files, can then be up to a minute old. The application downloads a changed file when it starts, or when you choose *Help \| Check for new translations*, and uses a new translation of the language in use from the next start.
+
+The application runs on each user's computer, so Soluling can't tell it about a new build, the way a webhook tells a server application. It checks for itself - in your application once a day, when you leave `CheckInterval` out.
+
 ## Versions
 
 A resource DLL contains the forms of the application it was built for, so a downloaded resource DLL is used only when its version is the same as the application's. The project includes version information (1.0.0.0). When you change the forms, increase the version, build, and upload the project again: users of the older version keep their resource DLLs, and the new version gets its own.

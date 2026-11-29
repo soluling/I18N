@@ -80,7 +80,17 @@ namespace Soluling.AspNet
     /// translations changed. Called by the timer, and by the webhook endpoint
     /// (<see cref="OtaEndpointExtension.MapSolulingOta"/>).
     /// </summary>
-    public async Task<bool> UpdateAsync(CancellationToken cancellationToken = default)
+    public Task<bool> UpdateAsync(CancellationToken cancellationToken = default)
+    {
+      return UpdateAsync(false, cancellationToken);
+    }
+
+    /// <summary>
+    /// Checks once, like <see cref="UpdateAsync(CancellationToken)"/>. With fromApi, reads the
+    /// manifest from the API instead of the CDN: the CDN's copy can be up to a minute old, so right
+    /// after a build - when the webhook calls - it usually still lists the previous files.
+    /// </summary>
+    public async Task<bool> UpdateAsync(bool fromApi, CancellationToken cancellationToken = default)
     {
       if (string.IsNullOrEmpty(options.ProjectGuid))
         throw new InvalidOperationException("OtaOptions.ProjectGuid is not set");
@@ -89,7 +99,7 @@ namespace Soluling.AspNet
 
       try
       {
-        return await DoUpdateAsync(cancellationToken);
+        return await DoUpdateAsync(fromApi, cancellationToken);
       }
       finally
       {
@@ -99,9 +109,9 @@ namespace Soluling.AspNet
 
     // The manifest: the static file on the CDN, or the API's when the CDN doesn't have one yet. Null
     // when neither answered.
-    private async Task<string> GetManifestAsync(HttpClient client, CancellationToken cancellationToken)
+    private async Task<string> GetManifestAsync(HttpClient client, bool fromApi, CancellationToken cancellationToken)
     {
-      if (!string.IsNullOrEmpty(options.CdnUrl))
+      if (!fromApi && !string.IsNullOrEmpty(options.CdnUrl))
       {
         using var response = await client.GetAsync($"{options.CdnUrl.TrimEnd('/')}/{options.ProjectGuid}/manifest.json", cancellationToken);
 
@@ -119,10 +129,10 @@ namespace Soluling.AspNet
       return null;
     }
 
-    private async Task<bool> DoUpdateAsync(CancellationToken cancellationToken)
+    private async Task<bool> DoUpdateAsync(bool fromApi, CancellationToken cancellationToken)
     {
       var client = options.HttpClient ?? SharedClient;
-      var json = await GetManifestAsync(client, cancellationToken);
+      var json = await GetManifestAsync(client, fromApi, cancellationToken);
 
       if (json == null)
         return false;

@@ -1,0 +1,59 @@
+@page
+@model IndexModel
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>@Localizer["Driving Time Calculator"]</title>
+</head>
+
+<body>
+  <h1><img align="top" src="images/flag.png" /> @Localizer["Driving Time"]</h1>
+
+  <form method="post">
+    <table border="0">
+      <tr>
+        <td>
+          @Localizer["Driving distance:"]<br/>
+          <input type="text" asp-for="Distance">
+        </td>
+        <td>
+          @Localizer["Speed:"]<br/>
+          <input type="text" asp-for="Speed">
+        </td>
+        <td valign="bottom">
+          <input type="submit" value="@Localizer["Calculate"]" />
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <img src="images/car.png" />
+        </td>
+        <td colspan="2">
+          @Model.Message
+        </td>
+      </tr>
+    </table>
+  </form>
+
+  @* The language is a query parameter for the sample; the culture cookie or the browser works too.
+     A language published in Soluling Cloud after this deployment is in the list too. *@
+  <p>
+    @foreach (var language in Model.Languages)
+    {
+      <a href="?culture=@language.Name">@language.NativeName</a>
+      @(language != Model.Languages.Last() ? " | " : "")
+    }
+  </p>
+
+  @if (Model.ProjectGuid != null)
+  {
+    <p><small>Over the air from the Soluling Cloud project @Model.ProjectGuid. Reload the page to see a changed translation once it has been published.</small></p>
+  }
+  else
+  {
+    <p><small>Set Soluling:ProjectGuid to get the translations over the air. Until then, they come from the application's own resources.</small></p>
+  }
+</body>
+</html>

@@ -45,6 +45,38 @@ namespace Soluling.AspNet
     public bool IsEmpty => translations.Count == 0;
 
     /// <summary>
+    /// The languages of the downloaded translations, such as a language added in Soluling Cloud after
+    /// the application was deployed. See <see cref="OtaLanguagesExtension.AddSolulingOtaLanguages"/>.
+    /// </summary>
+    public IReadOnlyList<CultureInfo> Languages
+    {
+      get
+      {
+        var result = new List<CultureInfo>();
+
+        foreach (var name in translations.Values.SelectMany(cultures => cultures.Keys).Distinct(StringComparer.OrdinalIgnoreCase))
+        {
+          try
+          {
+            result.Add(CultureInfo.GetCultureInfo(name));
+          }
+          catch (CultureNotFoundException)
+          {
+            // A language .NET doesn't know can't be a request culture
+          }
+        }
+
+        return result;
+      }
+    }
+
+    /// <summary>
+    /// Raised when the downloaded translations have been replaced, on the thread that replaced them -
+    /// for example, to add a newly published language to the supported cultures.
+    /// </summary>
+    public event Action Changed;
+
+    /// <summary>
     /// The downloaded text of a string, looking at the culture and then its parents (fi-FI, fi), or
     /// null when there is none.
     /// </summary>
@@ -148,6 +180,15 @@ namespace Soluling.AspNet
         matches = new Dictionary<string, string[]>(StringComparer.OrdinalIgnoreCase);
         Files = files;
         SaveIndex();
+      }
+
+      try
+      {
+        Changed?.Invoke();
+      }
+      catch
+      {
+        // A failing handler must not stop the update - the translations are already in use
       }
     }
 

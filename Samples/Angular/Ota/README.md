@@ -29,11 +29,17 @@ Without a project GUID, the application works as the Runtime sample: it loads th
 2. Translate the project in Translate.
 3. On the project's *Manage* page, turn on *Publish artifacts* on the *Integrations* tab, and build the localized files (*Build localized files*). With *Publish artifacts* on, Soluling Cloud builds the runtime JSON files too, and publishes only them: `fi.json` is the file the application loads. The localized XLIFF files can still be downloaded. Copy the project's GUID from the *Overview* tab.
 4. Set `SOLULING_PROJECT_GUID` in `src/ota.config.ts`, and run the application. To keep the GUID out of git, copy `src/ota.config.ts` to `src/ota.config.local.ts` (git ignores it), set the GUID there, and run `npm run start:local`.
-5. Change a translation in Soluling Cloud, build, and publish again. Load the page again: it shows the new translation.
+5. Change a translation in Soluling Cloud, build, and publish again. After a minute, load the page twice: the first load downloads the new translation, and the second shows it. See [How fast a change arrives](#how-fast-a-change-arrives).
 
 The first visit downloads the translations. After that, the application starts with the translations saved in the browser and checks for newer ones in the background, so a newer file is used on the next load. The sample checks on every load (`checkInterval: 0`); leave that out in your application, and it checks once a day.
 
 A language that isn't published yet, and a text that a published file doesn't have, use the application's own files and the original texts.
+
+## How fast a change arrives
+
+After you build and publish in Soluling Cloud, a change can take up to a minute to reach the application: the manifest on the CDN, which lists the published files, can be up to a minute old. A page load that finds a newer file downloads it in the background and keeps showing the translations it started with, as `$localize` translates the texts once, when the application starts. So load the page once to download the change, and once more to see it.
+
+The application runs in each user's browser, so Soluling can't tell it about a new build, the way a webhook tells a server application. Each page load checks for itself - in your application once a day, when you leave `checkInterval` out.
 
 ## Add a language over the air
 

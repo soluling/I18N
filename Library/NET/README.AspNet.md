@@ -22,7 +22,13 @@ builder.Services.AddSolulingOta("1b6e2f0a-4c2d-4e9a-9f1a-example-guid",
 app.MapSolulingOta();  // POST /soluling/ota
 ```
 
-See the [ASP.NET Core guide](https://www.soluling.com/Guides/AspNetCore#ota).
+A language added in Soluling Cloud after the deployment can be selected too: `UseRequestLocalizationWithAvailableLanguages` and `UseRequestLocalizationWithConfiguredLanguages` add the published languages to the supported cultures. If you set up `RequestLocalizationOptions` yourself, call `AddSolulingOtaLanguages`:
+
+```csharp
+app.UseRequestLocalization(options.AddSolulingOtaLanguages(app.Services));
+```
+
+See the [ASP.NET Core guide](https://www.soluling.com/Guides/AspNetCore#ota) and the [Razor Pages OTA sample](https://github.com/soluling/I18N/tree/master/Samples/ASP.NET/Core/RazorPages/Ota).
 
 ## Request localization with the deployed languages
 
