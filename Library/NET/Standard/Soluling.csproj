@@ -6,14 +6,15 @@
     <RootNamespace>Soluling</RootNamespace>
     <GeneratePackageOnBuild>False</GeneratePackageOnBuild>
     <GenerateResourceMSBuildArchitecture>CurrentArchitecture</GenerateResourceMSBuildArchitecture>
+    <!-- Soluling.xml next to Soluling.dll of each target framework: the package ships it for IntelliSense -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
 
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
-    <DocumentationFile>bin\Debug\net48\Soluling.xml</DocumentationFile>
-  </PropertyGroup>
-
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
-    <DocumentationFile>bin\Release\net48\Soluling.xml</DocumentationFile>
+  <!-- net20 makes its satellite assemblies with the old al.exe, which warns (AL1053) about a product
+       version that isn't four numbers. The SDK adds the git commit to it (1.0.88+0437625f...), so
+       leave the commit out for net20 only. -->
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net20'">
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
   </PropertyGroup>
 
   <ItemGroup>

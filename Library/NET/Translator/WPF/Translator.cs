@@ -34,6 +34,9 @@ namespace Soluling.WPF
   /// </summary>
   public class Translator
   {
+    /// <summary>
+    /// The type name of <see cref="System.Windows.Documents.Run"/>, an inline text element whose text is translated.
+    /// </summary>
     public static string RUN = "System.Windows.Documents.Run";
 
     private Assembly assembly = null;

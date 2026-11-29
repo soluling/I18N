@@ -8,5 +8,5 @@ Windows forms [samples](https://github.com/soluling/I18N/tree/master/Samples/Win
 
 WPF [samples](https://github.com/soluling/I18N/tree/master/Samples/WPF).
 
-Detailed API reference in lib\NET.chm file in the package.
+The API reference is in the package's XML documentation: Visual Studio shows it in IntelliSense and in the tooltips of the classes and methods.
 

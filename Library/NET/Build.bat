@@ -3,19 +3,18 @@ set MSBUILD=C:\Program Files\Microsoft Visual Studio\18\Insiders\MSBuild\Current
 
 rem https://docs.microsoft.com/en-us/nuget/schema/target-frameworks#supported-frameworks
 
-rem Build assemblies and XML document
-rem C:\Windows\Microsoft.NET\Framework\v4.0.30319\msbuild.exe NET.sln /t:Rebuild /p:Configuration=Release
+rem Build the assemblies and their XML documentation (Soluling.xml and the others), which the
+rem package ships next to each assembly for IntelliSense
 "%MSBUILD%" NET.sln /t:Rebuild /p:Configuration=Release
-
-rem Build help file
-rme C:\Windows\Microsoft.NET\Framework\v4.0.30319\msbuild.exe NET.shfbproj
-"%MSBUILD%" NET.shfbproj
-copy /Y Help\NET.chm .
+if errorlevel 1 (
+  echo BUILD FAILED
+  exit /b 1
+)
 
 rem Make zip
 del /S Tempo*.cs
 del Net.zip
-zip -R Net *.chm *.sln *.csproj *.cs *.resx *.xaml
+zip -R Net *.sln *.csproj *.cs *.resx *.xaml
 
 rem Inc the NuGet package version
 ..\..\..\Desktop\Tools\IncXmlVer\IncXmlVer Soluling.nuspec Upload.bat

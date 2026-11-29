@@ -22,6 +22,12 @@ using System.Runtime.InteropServices;
 // The following GUID is for the ID of the typelib if this project is exposed to COM
 [assembly: Guid("1ca21292-667d-4765-a2d4-10f7037f8966")]
 
+// Windows Forms runs only on Windows. The SDK generates this for a -windows target framework, but
+// not when GenerateAssemblyInfo is false, and without it every Windows Forms call is warning CA1416.
+#if NET5_0_OR_GREATER
+[assembly: System.Runtime.Versioning.SupportedOSPlatform("windows")]
+#endif
+
 // Version information for an assembly consists of the following four values:
 //
 //      Major Version
