@@ -9,6 +9,7 @@ import static org.junit.Assert.assertTrue;
 import android.content.Context;
 import android.content.res.Configuration;
 import android.content.res.Resources;
+import android.os.LocaleList;
 import android.util.AttributeSet;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -29,6 +30,7 @@ import org.junit.runner.RunWith;
 
 import java.io.File;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
@@ -198,6 +200,52 @@ public class OtaTest
     assertEquals(1, server.count(FI_FILE));
     assertEquals(0, server.count(LAYOUT_FILE));
     assertEquals(0, server.count(DE_FILE));
+  }
+
+  @Test
+  public void missingStrings_ComeFromTheBuiltInLanguageThatAndroidChose() throws Exception
+  {
+    initialize(options());
+
+    // The user's languages are Finnish, Swedish. The application has Swedish built in but not
+    // Finnish, so Android puts Swedish first.
+    Configuration configuration = new Configuration(context.getResources().getConfiguration());
+    configuration.setLocales(new LocaleList(Locale.forLanguageTag("sv"), Locale.forLanguageTag("fi")));
+    Context adjusted = SolulingOta.wrap(context.createConfigurationContext(configuration));
+    Resources resources = adjusted.getResources();
+
+    // The downloaded Finnish, as the user prefers Finnish
+    assertEquals("Moi maailma", resources.getString(R.string.hello));
+
+    // Not in the Finnish file: the built-in string that Android chose, as for images
+    assertEquals("Orörd", resources.getString(R.string.untouched));
+
+    View root = LayoutInflater.from(adjusted).inflate(R.layout.ota_test, null);
+    assertEquals("Moi maailma", ((TextView) root.findViewById(R.id.text)).getText().toString());
+    assertEquals("Orörd", ((TextView) root.findViewById(R.id.text)).getHint().toString());
+  }
+
+  @Test
+  public void parentLanguage_FillsInTheCountrysStrings() throws Exception
+  {
+    String germanyFile = "/artifacts/12/h6/values-de-rDE/strings.xml";
+    String germanFile = "/artifacts/12/h7/values-de/strings.xml";
+
+    server.put(CDN_MANIFEST, 200, "[" +
+      item("values-de/strings.xml", "de", "h7", germanFile) + "," +
+      item("values-de-rDE/strings.xml", "de-DE", "h6", germanyFile) + "]");
+    server.put(germanyFile, 200, "<resources><string name=\"hello\">Hallo Deutschland</string></resources>");
+    server.put(germanFile, 200, "<resources><string name=\"hello\">Hallo Welt</string><string name=\"untouched\">Unberührt</string></resources>");
+
+    initialize(options().setLanguage("de-DE"));
+    assertEquals("de-DE", SolulingOta.getLanguage());
+
+    Resources resources = localized("de-DE").getResources();
+
+    // de-DE first, then de, then the built-in strings
+    assertEquals("Hallo Deutschland", resources.getString(R.string.hello));
+    assertEquals("Unberührt", resources.getString(R.string.untouched));
+    assertEquals("Driving time is 1 and 2", resources.getString(R.string.time, "1", "2"));
   }
 
   @Test
@@ -440,6 +488,59 @@ public class OtaTest
     assertEquals(Arrays.asList("zh-hant-tw", "zh-hant", "zh-tw", "zh"), OtaStore.candidates("zh-Hant-TW"));
     assertEquals(Arrays.asList("fi-fi", "fi"), OtaStore.candidates("fi_FI"));
     assertEquals(Arrays.asList("fi"), OtaStore.candidates("fi"));
+  }
+
+  private static OtaStore.ManifestItem published(String language)
+  {
+    OtaStore.ManifestItem item = new OtaStore.ManifestItem();
+    item.fileName = "app/src/main/res/values-" + language + "/strings.xml";
+    item.language = language;
+    item.hash = "h-" + language;
+    item.url = "https://cdn/" + language;
+    return item;
+  }
+
+  private static String chosen(List<OtaStore.ManifestItem> manifest, String builtIn, String... preferred)
+  {
+    List<OtaStore.ManifestItem> result = OtaStore.choose(manifest, Arrays.asList(preferred), builtIn, OtaStore::isValuesFile);
+    return result.isEmpty() ? null : result.get(0).language;
+  }
+
+  @Test
+  public void choose_TakesTheUsersFirstPublishedLanguage()
+  {
+    List<OtaStore.ManifestItem> manifest = Arrays.asList(published("fi"), published("sv"));
+
+    // Svenska, Suomi: Android moves the built-in Finnish first, but the user prefers the published Swedish
+    assertEquals("sv", chosen(manifest, "fi", "sv-SE", "fi-FI"));
+    // Suomi, Svenska: Finnish
+    assertEquals("fi", chosen(manifest, "fi", "fi-FI", "sv-SE"));
+    // A language that is neither published nor built in is skipped
+    assertEquals("sv", chosen(manifest, "en", "pt-BR", "sv-SE", "en-US"));
+    // The language of the options
+    assertEquals("fi", chosen(manifest, "fi", "fi"));
+  }
+
+  @Test
+  public void choose_TakesTheParentLanguageToo()
+  {
+    List<OtaStore.ManifestItem> manifest = Arrays.asList(published("de"), published("de-DE"), published("fi"));
+    List<OtaStore.ManifestItem> result = OtaStore.choose(manifest, Arrays.asList("de-DE", "fi"), "en", OtaStore::isValuesFile);
+
+    assertEquals(2, result.size());
+    assertEquals("de-DE", result.get(0).language);
+    assertEquals("de", result.get(1).language);
+  }
+
+  @Test
+  public void choose_KeepsABuiltInLanguageThatTheUserPrefers()
+  {
+    List<OtaStore.ManifestItem> manifest = Arrays.asList(published("sv"));
+
+    // Suomi, Svenska: the built-in Finnish comes before the published Swedish
+    assertEquals(null, chosen(manifest, "fi", "fi-FI", "sv-SE"));
+    // Nothing published for the user's languages
+    assertEquals(null, chosen(manifest, "en", "de-DE", "en-US"));
   }
 
   @Test

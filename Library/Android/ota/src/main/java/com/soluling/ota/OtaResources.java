@@ -14,6 +14,9 @@ import java.util.concurrent.ConcurrentHashMap;
  * ones for everything else. A downloaded string is used only if its placeholders are the built-in
  * string's, so an older application never gets a translation that its code would format wrongly.
  * Only the application's own resources are replaced, not Android's (android.R).
+ *
+ * <p>A string that the downloaded files don't have comes from the built-in resources that Android
+ * chose for the user's languages, as images and other resources do.
  */
 @SuppressWarnings("deprecation")
 final class OtaResources extends Resources
@@ -31,9 +34,15 @@ final class OtaResources extends Resources
     super(base.getAssets(), base.getDisplayMetrics(), base.getConfiguration());
   }
 
+  // The locale of the downloaded strings, which may be one that the user prefers to the
+  // configuration's first language (see OtaStore.preferredLanguages): its plural rules and number
+  // formats go with the strings
   private Locale locale()
   {
-    return getConfiguration().getLocales().get(0);
+    OtaStore store = SolulingOta.store();
+    Locale locale = (store != null) ? store.getStringsLocale() : null;
+
+    return (locale != null) ? locale : getConfiguration().getLocales().get(0);
   }
 
   private OtaStrings strings(int id)
@@ -42,7 +51,7 @@ final class OtaResources extends Resources
       return null;
 
     OtaStore store = SolulingOta.store();
-    return (store != null) ? store.getStrings(locale()) : null;
+    return (store != null) ? store.getStrings(getConfiguration().getLocales()) : null;
   }
 
   private String name(int id)

@@ -134,7 +134,7 @@ When you translate in [Soluling Cloud](https://www.soluling.com/Documentation/Cl
 | Delphi VCL (resource DLLs, XE8 or later) | `NtOta` unit in `Library\Delphi` | `TNtOta.Initialize('project-guid')` and `TNtOta.UpdateAsync` in the project file - see the [guide](https://www.soluling.com/Guides/DelphiVCL#ota) |
 | Angular | `getOtaTranslations` of `@soluling/angular` | `npm install @soluling/angular` - see the [guide](https://www.soluling.com/Guides/Angular#ota) |
 | ASP.NET Core | `AddSolulingOta` of `Soluling.AspNet` | `dotnet add package Soluling.AspNet` - see the [guide](https://www.soluling.com/Guides/AspNetCore#ota) |
-| Android (`strings.xml`) | `SolulingOta` of `com.soluling:ota` | `implementation("com.soluling:ota:1.0.0")` - see the [guide](https://www.soluling.com/Guides/Android#ota) |
+| Android (`strings.xml`) | `SolulingOta` of `com.soluling:ota` | `implementation("com.soluling:ota:1.0.1")` - see the [guide](https://www.soluling.com/Guides/Android#ota) |
 | iOS and macOS (`.strings`, `.stringsdict`, String Catalogs) | Swift package `SolulingOta` in `Library\iOS` | Add `https://github.com/soluling/I18N` in Xcode - see its [README](Library/iOS/README.md) and the [guide](https://www.soluling.com/Guides/iOS#ota) |
 
 On other platforms, read the manifest and download the files yourself. See [over-the-air updates](https://www.soluling.com/Documentation/OTA).
@@ -205,7 +205,7 @@ C++Builder is not officially supported. All these codes should work with C++Buil
 
 ```kotlin
 dependencies {
-  implementation("com.soluling:ota:1.0.0")
+  implementation("com.soluling:ota:1.0.1")
 }
 ```
 

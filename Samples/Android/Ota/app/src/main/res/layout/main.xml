@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The texts come from strings.xml (@string/...), so the translations downloaded over the air
+     replace them. The images are built into the application: the Finnish flag is in drawable-fi -->
+<ScrollView
+  xmlns:android="http://schemas.android.com/apk/res/android"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent"
+  android:fitsSystemWindows="true">
+
+  <LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <ImageView
+      android:id="@+id/carImage"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_margin="8dp"
+      android:contentDescription="@null"
+      android:src="@drawable/car" />
+
+    <TextView
+      android:id="@+id/distanceText"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:labelFor="@+id/distanceEdit"
+      android:text="@string/distanceLabel" />
+
+    <EditText
+      android:id="@+id/distanceEdit"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:importantForAutofill="no"
+      android:inputType="numberDecimal" />
+
+    <TextView
+      android:id="@+id/speedText"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:labelFor="@+id/speedEdit"
+      android:text="@string/speedLabel" />
+
+    <EditText
+      android:id="@+id/speedEdit"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:importantForAutofill="no"
+      android:inputType="numberDecimal" />
+
+    <Button
+      android:id="@+id/calculateButton"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:layout_gravity="center_horizontal"
+      android:layout_margin="8dp"
+      android:enabled="false"
+      android:text="@string/calculate" />
+
+    <TextView
+      android:id="@+id/timeText"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:visibility="invisible" />
+
+    <ImageView
+      android:id="@+id/flagImage"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_margin="8dp"
+      android:contentDescription="@null"
+      android:src="@drawable/flag" />
+
+    <Button
+      android:id="@+id/checkButton"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:layout_gravity="center_horizontal"
+      android:layout_margin="8dp"
+      android:text="@string/checkTranslations" />
+  </LinearLayout>
+</ScrollView>

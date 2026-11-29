@@ -4,7 +4,7 @@ Over-the-air translation updates from Soluling Cloud (`com.soluling:ota` on Mave
 
 ```kotlin
 dependencies {
-  implementation("com.soluling:ota:1.0.0")
+  implementation("com.soluling:ota:1.0.1")
 }
 ```
 

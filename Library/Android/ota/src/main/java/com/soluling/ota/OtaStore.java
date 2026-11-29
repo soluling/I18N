@@ -2,6 +2,7 @@ package com.soluling.ota;
 
 import android.content.Context;
 import android.os.Handler;
+import android.os.LocaleList;
 import android.os.Looper;
 import android.util.Log;
 
@@ -62,7 +63,7 @@ final class OtaStore
   static final class State
   {
     long lastCheck;     // Milliseconds since the epoch, 0 if never
-    String locale;      // The language that was checked: a language tag
+    String locale;      // The languages that were checked: the user's language tags, separated by commas
     String language;    // The published language of the files, null if none
     final List<FileEntry> files = new ArrayList<>();
   }
@@ -74,7 +75,7 @@ final class OtaStore
   }
 
   // One published file of the manifest
-  private static final class ManifestItem
+  static final class ManifestItem
   {
     String fileName;
     String language;
@@ -159,14 +160,54 @@ final class OtaStore
   }
 
   /**
-   * The downloaded strings to use for the locale: null if no file has been downloaded for its
-   * language, a parent language of it (fi for fi-FI), or for another language.
+   * The languages to look for, most preferred first: the language of the options, or the user's
+   * languages (the device's, or the per-app language). Not the configuration's: when the user's
+   * first language is not built into the application, Android moves the best built-in one first
+   * (Svenska, Suomi becomes fi, sv for an application that has values-fi only), and a language
+   * published only in Soluling Cloud would never be used.
    */
-  OtaStrings getStrings(Locale locale)
+  List<String> preferredLanguages()
+  {
+    List<String> result = new ArrayList<>();
+
+    if (options.language != null)
+    {
+      result.add(options.language);
+      return result;
+    }
+
+    LocaleList locales = LocaleList.getDefault();
+
+    for (int i = 0; i < locales.size(); i++)
+      result.add(locales.get(i).toLanguageTag());
+
+    if (result.isEmpty())
+      result.add(builtInLanguage());
+
+    return result;
+  }
+
+  // The best language that the application has built in for the user's languages
+  private String builtInLanguage()
+  {
+    return context.getResources().getConfiguration().getLocales().get(0).toLanguageTag();
+  }
+
+  private String preferenceKey()
+  {
+    return String.join(",", preferredLanguages());
+  }
+
+  /**
+   * The downloaded strings to use for a configuration's languages: null if no file has been
+   * downloaded for its first language or a parent of it (fi for fi-FI), or for a language that the
+   * user prefers to it, as the last check chose.
+   */
+  OtaStrings getStrings(LocaleList locales)
   {
     State current = state;
 
-    if ((current.language == null) || !candidates(locale.toLanguageTag()).contains(normalize(current.language)))
+    if ((current.language == null) || (locales.size() == 0) || !isFor(current, locales))
       return null;
 
     OtaStrings result = strings;
@@ -185,12 +226,72 @@ final class OtaStore
     return result;
   }
 
+  private boolean isFor(State current, LocaleList locales)
+  {
+    String language = normalize(current.language);
+
+    // The configuration's own language, such as a per-app language or a context made for a language
+    if (candidates(locales.get(0).toLanguageTag()).contains(language))
+      return true;
+
+    // A language that the user prefers to the built-in one that Android moved first: Svenska, English
+    // becomes en-US, sv-SE. Android keeps the user's languages after the built-in one, so a context
+    // made for one language (fi only) never gets the strings of another.
+    boolean listed = false;
+
+    for (int i = 1; i < locales.size(); i++)
+      listed = listed || candidates(locales.get(i).toLanguageTag()).contains(language);
+
+    if (!listed)
+      return false;
+
+    // The downloaded language is used if the user lists it before the built-in one. This doesn't
+    // depend on the order at the last check, so reordering the languages takes effect at once.
+    String builtIn = locales.get(0).getLanguage();
+
+    for (String preferred : preferredLanguages())
+    {
+      if (candidates(preferred).contains(language))
+        return true;
+
+      if (Locale.forLanguageTag(preferred.replace('_', '-')).getLanguage().equals(builtIn))
+        return false;
+    }
+
+    return false;
+  }
+
+  /**
+   * The locale that the downloaded strings were chosen for: the user's language that they are of,
+   * such as de-AT for downloaded de, or null if nothing is downloaded. Its plural rules and number
+   * formats go with the strings.
+   */
+  Locale getStringsLocale()
+  {
+    String language = state.language;
+
+    if (language == null)
+      return null;
+
+    String normalized = normalize(language);
+
+    for (String preferred : preferredLanguages())
+      if (candidates(preferred).contains(normalized))
+        return Locale.forLanguageTag(preferred.replace('_', '-'));
+
+    return Locale.forLanguageTag(language.replace('_', '-'));
+  }
+
   private OtaStrings parse(State current)
   {
     OtaStrings result = new OtaStrings();
 
-    for (FileEntry entry : current.files)
+    // The files are most specific first (de-DE, de). A later file overrides the strings of an
+    // earlier one, so the least specific is parsed first.
+    for (int i = current.files.size() - 1; i >= 0; i--)
     {
+      FileEntry entry = current.files.get(i);
+
       try (InputStream stream = new FileInputStream(file(entry.hash)))
       {
         result.parse(stream);
@@ -218,7 +319,7 @@ final class OtaStore
   // Runs on the background thread
   private SolulingOta.Result check(boolean force)
   {
-    String locale = (options.language != null) ? options.language : context.getResources().getConfiguration().getLocales().get(0).toLanguageTag();
+    String locale = preferenceKey();
     State current = state;
     long now = System.currentTimeMillis();
 
@@ -248,26 +349,13 @@ final class OtaStore
     return result;
   }
 
-  // Downloads the changed files of the best published language for the locale. True if the files in
-  // use changed.
+  // Downloads the changed files of the best published language for the user's languages. True if
+  // the files in use changed.
   private boolean download(String locale, long now) throws IOException, JSONException
   {
     List<ManifestItem> manifest = readManifest();
-    List<ManifestItem> chosen = new ArrayList<>();
-    String language = null;
-
-    for (String candidate : candidates(locale))
-    {
-      for (ManifestItem item : manifest)
-        if ((item.language != null) && normalize(item.language).equals(candidate) && options.fileFilter.accept(item.fileName))
-          chosen.add(item);
-
-      if (!chosen.isEmpty())
-      {
-        language = chosen.get(0).language;
-        break;
-      }
-    }
+    List<ManifestItem> chosen = choose(manifest, preferredLanguages(), builtInLanguage(), options.fileFilter);
+    String language = chosen.isEmpty() ? null : chosen.get(0).language;
 
     if (!folder.exists() && !folder.mkdirs())
       throw new IOException("Cannot create " + folder);
@@ -305,6 +393,44 @@ final class OtaStore
 
     deleteUnused(updated);
     return changed;
+  }
+
+  /**
+   * The published files of the language to use: the first of the user's languages that is
+   * published, unless the application has a language built in that the user prefers to it. For
+   * Svenska, Suomi it is sv if Swedish is published, even if only Finnish is built in; for Suomi,
+   * Svenska it is fi, or nothing if Finnish isn't published, as the built-in Finnish comes first.
+   * The files of the language's parents come too, most specific first: de-DE, de.
+   */
+  static List<ManifestItem> choose(List<ManifestItem> manifest, List<String> preferred, String builtIn, SolulingOta.FileFilter filter)
+  {
+    String builtInLanguage = Locale.forLanguageTag(builtIn.replace('_', '-')).getLanguage();
+
+    for (String language : preferred)
+    {
+      List<ManifestItem> published = published(manifest, language, filter);
+
+      if (!published.isEmpty())
+        return published;
+
+      if (Locale.forLanguageTag(language.replace('_', '-')).getLanguage().equals(builtInLanguage))
+        return published;
+    }
+
+    return published(manifest, builtIn, filter);
+  }
+
+  // The published files of the language and its parents (de-DE, de), most specific first
+  private static List<ManifestItem> published(List<ManifestItem> manifest, String language, SolulingOta.FileFilter filter)
+  {
+    List<ManifestItem> result = new ArrayList<>();
+
+    for (String candidate : candidates(language))
+      for (ManifestItem item : manifest)
+        if ((item.language != null) && normalize(item.language).equals(candidate) && filter.accept(item.fileName))
+          result.add(item);
+
+    return result;
   }
 
   private static Set<String> hashes(State value)

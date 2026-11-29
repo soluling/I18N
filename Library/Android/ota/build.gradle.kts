@@ -6,7 +6,7 @@ plugins {
 // The Maven coordinates: implementation("com.soluling:ota:<version>")
 val otaGroup = "com.soluling"
 val otaArtifact = "ota"
-val otaVersion = "1.0.0"
+val otaVersion = "1.0.1"
 
 android {
   namespace = "com.soluling.ota"

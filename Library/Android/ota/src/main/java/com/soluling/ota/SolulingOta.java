@@ -8,10 +8,12 @@ import android.content.Context;
  * <p>When you translate in Soluling Cloud and publish the project's files, the application gets the
  * new translations without a new release. Once a day, the library reads the project's manifest from
  * Soluling's CDN, downloads the changed resource files ({@code values-fi/strings.xml}) of the
- * device's language, and keeps them in the application's files folder. The strings of the
- * downloaded files are used instead of the strings built into the application; a string that the
- * files don't have, or whose placeholders differ from the built-in one, comes from the application
- * as before. Without a connection, or before the first download, the built-in strings are used.
+ * device's language, and of its parent (de-DE and de), and keeps them in the application's files
+ * folder. The strings of the downloaded files are used instead of the strings built into the
+ * application; a string that the files don't have, or whose placeholders differ from the built-in
+ * one, comes from the application as before, in the built-in language that Android chose for the
+ * user's languages. Without a connection, or before the first download, the built-in strings are
+ * used.
  *
  * <p>Initialize once in {@code Application.onCreate}, and wrap the context of each activity:
  *

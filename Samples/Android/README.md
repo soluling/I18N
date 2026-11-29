@@ -5,3 +5,4 @@ This directory contains Soluling's Android samples. Learn more from the [Android
 | Directory | Description |
 | --------- | ----------- |
 | [Driving](Driving) | A driving time calculator in Kotlin with an XML layout: strings, plurals, comments, and images, translated into Finnish, German, and Japanese. Try this first. |
+| [Ota](Ota) | The Driving sample with over-the-air translation updates from Soluling Cloud. |

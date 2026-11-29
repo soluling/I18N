@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- These strings are translated in Soluling Cloud and updated over the air: the application gets
+     the published values-fi/strings.xml and the other languages without a new release. -->
+<resources>
+  <string name="app_name" comment="The name of the application. MaxChars=20">Driving Time OTA</string>
+  <string name="distanceLabel">Driving distance:</string>
+  <string name="speedLabel">Speed:</string>
+  <!-- The caption of the button. MaxChars=15 -->
+  <string name="calculate">Calculate</string>
+  <string name="time" comment="%1$s is the hours and %2$s is the minutes, such as &quot;2 hours&quot; and &quot;30 minutes&quot;">Driving time is %1$s and %2$s</string>
+
+  <plurals name="hours">
+    <item quantity="one">%d hour</item>
+    <item quantity="other">%d hours</item>
+  </plurals>
+
+  <plurals name="minutes">
+    <item quantity="one">%d minute</item>
+    <item quantity="other">%d minutes</item>
+  </plurals>
+
+  <!-- The button that checks Soluling Cloud for new translations -->
+  <string name="checkTranslations">Check for new translations</string>
+  <string name="translationsUpdated">New translations downloaded</string>
+  <string name="translationsUpToDate">The translations are up to date</string>
+  <string name="translationsFailed">Cannot connect to Soluling Cloud</string>
+  <string name="otaNotSet" translatable="false">Set soluling.projectGuid in local.properties to get the translations over the air</string>
+</resources>
