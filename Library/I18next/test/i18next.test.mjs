@@ -1,7 +1,7 @@
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import i18next from 'i18next';
-import { GUID, server, publish, item, options, resetBrowser } from './setup.mjs';
+import { GUID, CDN, server, publish, item, options, resetBrowser } from './setup.mjs';
 import { resetOta } from '@soluling/ota';
 import { SolulingOtaBackend, updateOtaTranslations } from '../dist/index.js';
 
@@ -111,4 +111,49 @@ test('updateOtaTranslations applies a newer published file at once', async () =>
 
   assert.equal(await updateOtaTranslations(instance), true);
   assert.equal(instance.t('hello'), 'Moi (fixed)');
+});
+
+// Several versions of the application: the original that the published files were built from
+function publishOriginal(fileName, data, files)
+{
+  let url = `${CDN}/12/original/o1/${fileName}`;
+  server.put(`${CDN}/${GUID}/originals.json`, [{ fileName, language: 'en', hash: 'o1', url, files }]);
+  server.put(url, data);
+}
+
+// Version 2 changed the text of "hello" but kept the key; this application is version 1, whose own
+// en.json has "Hello"
+const ORIGINAL_V2 = { hello: 'Hello there', bye: 'Bye', hours_one: '{{count}} hour', hours_other: '{{count}} hours' };
+const FI_V2 = '{"hello":"Moi siellä","bye":"Näkemiin","hours_one":"{{count}} tunti (OTA)","hours_other":"{{count}} tuntia (OTA)"}';
+
+test('a translation of a text changed in a later version is not used', async () =>
+{
+  publish([{ item: item('locales/fi.json', 'fi', 'h1'), data: FI_V2 }]);
+  publishOriginal('locales/en.json', ORIGINAL_V2, ['locales/fi.json']);
+
+  let instance = i18next.createInstance();
+
+  await instance.use(SolulingOtaBackend).init({
+    lng: 'fi',
+    fallbackLng: 'en',
+    backend: { ...options, projectGuid: GUID, loadPath: `${OWN}/{{lng}}.json` },
+  });
+
+  // hello changed: the application's own Finnish
+  assert.equal(instance.t('hello'), 'Moi (own)');
+
+  // The same texts: the published translations, the plural too
+  assert.equal(instance.t('bye'), 'Näkemiin');
+  assert.equal(instance.t('hours', { count: 3 }), '3 tuntia (OTA)');
+});
+
+test('the guard can be turned off', async () =>
+{
+  publish([{ item: item('locales/fi.json', 'fi', 'h1'), data: FI_V2 }]);
+  publishOriginal('locales/en.json', ORIGINAL_V2, ['locales/fi.json']);
+
+  let data = await read(createBackend({ guard: false }), 'fi');
+
+  assert.equal(data.hello, 'Moi siellä');
+  assert.equal(server.requests.filter(r => r.endsWith('originals.json')).length, 0);
 });

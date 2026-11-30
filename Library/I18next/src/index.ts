@@ -14,7 +14,7 @@
 // cache, and the checks are in @soluling/ota, the over-the-air core of Soluling's JavaScript
 // libraries.
 
-import { loadOtaFile, OtaOptions, withParents } from '@soluling/ota';
+import { guardMessages, loadOtaFile, OtaOptions, parseJson, withParents } from '@soluling/ota';
 
 // The published languages, for the application's language list, so that an application needs only
 // this package
@@ -32,6 +32,50 @@ export interface SolulingOtaBackendOptions extends OtaOptions
   // Which published files are the namespace's. Default: a .json file named by the namespace
   // (fi/translation.json), or, for the default namespace, a .json file named by its language (fi.json)
   namespaceFilter?: (fileName: string, namespace: string) => boolean;
+
+  // Use a published translation only when its original text is the same as in this version of the
+  // application, so that a text changed in a later version but kept in the same key doesn't get
+  // the translation of the new text. The original texts of the application come from its own file of
+  // originalLanguage (loadPath). Default true
+  guard?: boolean;
+
+  // The language of the application's original texts. Default i18next's fallbackLng, or en
+  originalLanguage?: string;
+}
+
+function isObject(value: unknown): value is Record<string, unknown>
+{
+  return !!value && (typeof value === 'object') && !Array.isArray(value);
+}
+
+// The messages of over merged over those of base: a namespace of both is merged, so that a key that
+// over doesn't have keeps base's message
+function mergeMessages(base: Record<string, unknown> | null, over: Record<string, unknown>): Record<string, unknown>
+{
+  let result: Record<string, unknown> = { ...(base || {}) };
+
+  for (let [key, value] of Object.entries(over))
+  {
+    let current = result[key];
+    result[key] = (isObject(current) && isObject(value)) ? mergeMessages(current, value) : value;
+  }
+
+  return result;
+}
+
+// The first language of i18next's fallbackLng: 'en', ['en'], or { default: ['en'] }
+function getFallbackLanguage(value: unknown): string | undefined
+{
+  if (typeof value === 'string')
+    return value;
+
+  if (Array.isArray(value))
+    return (typeof value[0] === 'string') ? value[0] : undefined;
+
+  if (isObject(value))
+    return getFallbackLanguage(value.default);
+
+  return undefined;
 }
 
 // The callback of i18next's read
@@ -71,6 +115,10 @@ export class SolulingOtaBackend
 
   private options: SolulingOtaBackendOptions = {};
   private defaultNamespace = 'translation';
+  private originalLanguage = 'en';
+
+  // The application's own original file of each namespace, read once
+  private originals: Record<string, Promise<Record<string, unknown> | null>> = {};
 
   // Set by updateOtaTranslations: the reads download the newest files now
   refresh = false;
@@ -92,6 +140,25 @@ export class SolulingOtaBackend
 
     if (typeof defaultNamespace === 'string')
       this.defaultNamespace = defaultNamespace;
+
+    this.originalLanguage = this.options.originalLanguage || getFallbackLanguage(i18nextOptions?.fallbackLng) || 'en';
+    this.originals = {};
+  }
+
+  // Whether the published translations are compared with the application's original texts: that
+  // needs the application's own files
+  private get guarding(): boolean
+  {
+    let loadPath = (this.options.loadPath !== undefined) ? this.options.loadPath : '/locales/{{lng}}/{{ns}}.json';
+    return (this.options.guard !== false) && !!loadPath;
+  }
+
+  private loadOriginal(namespace: string): Promise<Record<string, unknown> | null>
+  {
+    if (!(namespace in this.originals))
+      this.originals[namespace] = this.loadOwn(this.originalLanguage, namespace);
+
+    return this.originals[namespace];
   }
 
   read(language: string, namespace: string, callback: ReadCallback)
@@ -113,23 +180,31 @@ export class SolulingOtaBackend
 
       // i18next asks for each language of its fallback chain itself, so only this language is
       // tried here, and the parent (de for de-DE) when the language has no file of its own
+      let guarding = this.guarding;
+
       let file = await loadOtaFile(guid, withParents([language]), {
         ...options,
         refresh: this.refresh || options.refresh,
         cacheName: namespace,
+        originals: guarding,
         fileFilter: fileName => fileName.toLowerCase().endsWith('.json') && filter(fileName, namespace),
       });
 
-      if (file)
+      // An invalid file: use the application's own one
+      let published = file ? parseJson(file.data) : null;
+
+      if (published)
       {
-        try
-        {
-          return JSON.parse(file.data);
-        }
-        catch
-        {
-          // An invalid file: use the application's own one
-        }
+        let publishedOriginal = guarding ? parseJson(file!.original) : null;
+        let appOriginal = publishedOriginal ? await this.loadOriginal(namespace) : null;
+
+        if (!publishedOriginal || !appOriginal)
+          return published;
+
+        // The translations of this version's texts, over the application's own translations, which
+        // it has for the texts whose published translation is left out
+        let guarded = guardMessages(published, publishedOriginal, appOriginal, { pluralKeys: true });
+        return mergeMessages(await this.loadOwn(language, namespace), guarded);
       }
     }
 

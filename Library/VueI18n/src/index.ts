@@ -16,7 +16,7 @@
 // Soluling's JavaScript libraries.
 
 import { watch } from 'vue';
-import { loadOtaFile, OtaOptions, withParents } from '@soluling/ota';
+import { guardMessages, loadOtaFile, OtaFile, OtaOptions, parseJson, withParents } from '@soluling/ota';
 
 // The published languages, for the application's language list, so that an application needs only
 // this package
@@ -26,15 +26,32 @@ export type { OtaOptions } from '@soluling/ota';
 // The messages of a language, nested by key, as vue-i18n takes them
 export type Messages = Record<string, unknown>;
 
-// The options of loadOtaMessages and installOta: those of @soluling/ota. By default the published
-// .json files are used.
-export type OtaMessagesOptions = OtaOptions;
+// The options of loadOtaMessages and installOta: those of @soluling/ota, and the guard. By default
+// the published .json files are used.
+export interface OtaMessagesOptions extends OtaOptions
+{
+  // The original messages of this version of the application. With them, a published translation is
+  // used only when its original text is the same, so that a text changed in a later version but kept
+  // in the same key doesn't get the translation of the new text. installOta takes the messages of
+  // originalLanguage from vue-i18n. Default none for loadOtaMessages
+  original?: Messages | null;
 
-// The part of vue-i18n's composer (or legacy VueI18n) that this package uses. The locale is a ref in
-// the Composition API mode (legacy: false) and a string in the legacy mode.
+  // The language of the application's original messages, for installOta. Default vue-i18n's
+  // fallbackLocale, or en
+  originalLanguage?: string;
+
+  // Compare the original texts. Default true
+  guard?: boolean;
+}
+
+// The part of vue-i18n's composer (or legacy VueI18n) that this package uses. The locale and the
+// fallback locale are refs in the Composition API mode (legacy: false) and values in the legacy mode.
 interface Composer
 {
   locale: string | { value: string };
+  fallbackLocale?: unknown;
+  getLocaleMessage?(locale: string): Messages;
+  setLocaleMessage?(locale: string, message: Messages): void;
   mergeLocaleMessage(locale: string, message: Messages): void;
 }
 
@@ -50,17 +67,61 @@ function getLocale(composer: Composer): string
   return (typeof locale === 'string') ? locale : locale.value;
 }
 
-function parseMessages(data: string): Messages | null
+function isObject(value: unknown): value is Record<string, unknown>
 {
-  try
+  return !!value && (typeof value === 'object') && !Array.isArray(value);
+}
+
+// The first language of vue-i18n's fallbackLocale: 'en', ['en'], { default: ['en'] }, or a ref of one
+function getFallbackLanguage(value: unknown): string | undefined
+{
+  if (typeof value === 'string')
+    return value;
+
+  if (Array.isArray(value))
+    return (typeof value[0] === 'string') ? value[0] : undefined;
+
+  if (isObject(value))
+    return ('value' in value) ? getFallbackLanguage(value.value) : getFallbackLanguage(value.default);
+
+  return undefined;
+}
+
+// A copy of the plain objects of messages; other values, such as compiled messages, are shared
+function copyMessages(messages: Messages): Messages
+{
+  let result: Messages = {};
+
+  for (let [key, value] of Object.entries(messages))
+    result[key] = isObject(value) && (Object.getPrototypeOf(value) === Object.prototype) ? copyMessages(value) : value;
+
+  return result;
+}
+
+// The messages of over merged over those of base: an object of both is merged, so that a key that
+// over doesn't have keeps base's message
+function mergeMessages(base: Messages, over: Messages): Messages
+{
+  let result: Messages = { ...base };
+
+  for (let [key, value] of Object.entries(over))
   {
-    let json = JSON.parse(data);
-    return (json && (typeof json === 'object') && !Array.isArray(json)) ? json : null;
+    let current = result[key];
+    result[key] = (isObject(current) && isObject(value)) ? mergeMessages(current, value) : value;
   }
-  catch
-  {
-    return null;
-  }
+
+  return result;
+}
+
+// The published messages of a file, guarded with the application's original messages when given
+function getMessages(file: OtaFile | null, original: Messages | null | undefined): Messages | null
+{
+  let published = file ? parseJson(file.data) : null;
+
+  if (!published || !original)
+    return published;
+
+  return guardMessages(published, parseJson(file!.original), original);
 }
 
 /**
@@ -83,12 +144,16 @@ export async function loadOtaMessages(
   if (!guid || !language)
     return null;
 
+  let original = ((options?.guard !== false) && options?.original) || null;
+
   let file = await loadOtaFile(guid, withParents([language]), {
     fileFilter: fileName => fileName.toLowerCase().endsWith('.json'),
     ...(options || {}),
+    originals: !!original,
   });
 
-  return file ? parseMessages(file.data) : null;
+  // With the original messages: a key whose original text changed is left out
+  return getMessages(file, original);
 }
 
 export interface OtaController
@@ -122,13 +187,37 @@ export function installOta(
   options?: OtaMessagesOptions | null): OtaController
 {
   let composer = i18n.global;
+  let canSet = !!composer.getLocaleMessage && !!composer.setLocaleMessage;
+
+  // The application's original messages, copied before anything is merged: the messages of the
+  // original language, which has no published file
+  let originalLanguage = options?.originalLanguage || getFallbackLanguage(composer.fallbackLocale) || 'en';
+  let originalMessages = canSet ? composer.getLocaleMessage!(originalLanguage) : null;
+  let original = (options?.guard !== false) && isObject(originalMessages) && (Object.keys(originalMessages).length > 0) ?
+    copyMessages(originalMessages) : null;
+
+  // The application's own messages of each language, copied before the published ones are merged
+  // into them, so that a newer published file replaces the older one: a key that the guard leaves out
+  // now must not keep the message that an older file had
+  let own: Record<string, Messages> = {};
 
   async function load(language: string, refresh = false): Promise<void>
   {
-    let messages = await loadOtaMessages(projectGuid, language, { ...(options || {}), refresh });
+    let messages = await loadOtaMessages(projectGuid, language, { ...(options || {}), original, refresh });
 
-    if (messages)
+    if (!messages)
+      return;
+
+    if (!canSet)
+    {
       composer.mergeLocaleMessage(language, messages);
+      return;
+    }
+
+    if (!(language in own))
+      own[language] = copyMessages(composer.getLocaleMessage!(language) || {});
+
+    composer.setLocaleMessage!(language, mergeMessages(own[language], messages));
   }
 
   let ready = load(getLocale(composer));

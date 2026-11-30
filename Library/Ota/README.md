@@ -6,10 +6,11 @@ You don't usually install it yourself: the package of your localization library 
 
 | Localization library | Package |
 | --- | --- |
+| Angular's own localization (`$localize`) | [@soluling/angular](https://www.npmjs.com/package/@soluling/angular) |
 | i18next (React, Next.js, Vue, Angular) | [@soluling/i18next](https://www.npmjs.com/package/@soluling/i18next) |
 | React Intl (react-intl, FormatJS) | [@soluling/react-intl](https://www.npmjs.com/package/@soluling/react-intl) |
 | Vue I18n (Vue 3) | [@soluling/vue-i18n](https://www.npmjs.com/package/@soluling/vue-i18n) |
-| Angular's own localization (`$localize`) | [@soluling/angular](https://www.npmjs.com/package/@soluling/angular) |
+| next-intl (Next.js) | [@soluling/next-intl](https://www.npmjs.com/package/@soluling/next-intl) |
 
 ## For other localization libraries
 
@@ -41,11 +42,37 @@ After the first visit, `loadOtaFile` returns the file saved in the browser at on
 | `format` | `json` | The format of the files; a saved file of another format is not used |
 | `cdnUrl` | `https://www.soluling.com/artifacts` | The published files on Soluling's CDN, where the manifest is read first |
 | `apiUrl` | `https://www.soluling.com/api` | Soluling's API, for the manifest when the CDN doesn't have it |
+| `originals` | `false` | Also load the original file that the published file was built from, as `file.original`. See below. |
+
+## Several versions of the application
+
+Soluling Cloud has one translation for each key, made for the text that the project has now. When the developers change the text of a key but keep the key, such as *Save* to *Save and close*, a version of the application built before the change still has *Save*, but the published translation is for *Save and close*.
+
+With the `originals` option, `loadOtaFile` also returns the original file that the published file was built from, such as `en.json`. `guardMessages` compares its texts with the original that the application was built with, and keeps only the translations whose original text is the same, the translations of this version of the application:
+
+```js
+import { loadOtaFile, guardMessages, parseJson } from '@soluling/ota';
+import en from './locales/en.json';    // the application's own original
+
+const file = await loadOtaFile('<project GUID>', ['fi'], { originals: true });
+
+if (file)
+{
+  const messages = guardMessages(JSON.parse(file.data), parseJson(file.original), en);
+  library.addMessages(file.id, messages);    // over the application's own translations
+}
+```
+
+A translation of a changed text, or of a key that the application doesn't have, is left out, so the application's own translation shows for it. Every other translation, such as a fix made in Soluling Cloud, reaches all the versions. The messages are nested objects; a message is a string, or a message descriptor such as React Intl's `{ defaultMessage }`. With `{ pluralKeys: true }`, i18next's plural keys (`hours_one`, `hours_few`) are compared with all the original forms of their plural.
+
+Soluling Cloud publishes the originals of the i18next, React Intl, Vue I18n, and next-intl files in `originals.json` next to the manifest, when it builds the project. Until it does, such as before the project is built again, `file.original` is null and `guardMessages` returns the translations as they are.
 
 ## Versions
 
 | Version | |
 | --- | --- |
+| 1.3 | The `originals` option and `guardMessages`: a translation of a text that has changed since this version of the application is not used. |
+| 1.2 | `readManifest` reads the manifest again with `refresh`, for servers, where a process lives longer than a page; `getPublishedLanguages`. |
 | 1.1 | The i18next backend moved to its own package, [@soluling/i18next](https://www.npmjs.com/package/@soluling/i18next). |
 | 1.0 | The first version, with the i18next backend as `@soluling/ota/i18next`. |
 

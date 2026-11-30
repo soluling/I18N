@@ -1,7 +1,7 @@
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { GUID, CDN, API, server, publish, item, options, resetBrowser, setLanguages, settle } from './setup.mjs';
-import { loadOtaFile, getOtaLanguages, getCandidateIds, withParents, resetOta } from '../dist/index.js';
+import { loadOtaFile, getOtaLanguages, getCandidateIds, withParents, resetOta, readManifest } from '../dist/index.js';
 
 const FI = { item: item('locales/fi.json', 'fi', 'h1'), data: '{"hello":"Moi"}' };
 const DE = { item: item('locales/de.json', 'de', 'h2'), data: '{"hello":"Hallo"}' };
@@ -112,6 +112,16 @@ test('the published languages of the filtered files', async () =>
   let languages = await getOtaLanguages(GUID, { ...options, fileFilter: f => f.endsWith('.json') });
 
   assert.deepEqual(languages, ['fi', 'de']);
+});
+
+test('the manifest is read once, and again with refresh', async () =>
+{
+  publish([FI]);
+  await readManifest(GUID, options, 1000);
+  publish([FI, DE]);
+
+  assert.equal((await readManifest(GUID, options, 1000)).length, 1);
+  assert.equal((await readManifest(GUID, { ...options, refresh: true }, 1000)).length, 2);
 });
 
 test('the candidates follow the browser, with the parents and the fallback', () =>

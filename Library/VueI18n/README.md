@@ -55,6 +55,11 @@ const published = await getOtaLanguages('<project GUID>', { fileFilter: fileName
 
 `loadOtaMessages(projectGuid, language, options)` resolves to the published messages of a language, or null, for code that gives them to Vue I18n itself.
 
+## Several versions of the application
+
+When the developers change the text of a key but keep the key, such as *Save* to *Save and close*, Soluling Cloud's translation is for the new text, and a version of the application built before the change still has *Save*. `installOta` compares the original texts: it uses a published translation only when its original text is the same as in the application's messages of the original language (`originalLanguage`, by default vue-i18n's `fallbackLocale`), and the application's own message for the others. A fix made in Soluling Cloud reaches all the versions whose text it is.
+
+It needs nothing from you. Soluling Cloud publishes the originals when it builds the project; until then the published translations are used as they are. Set `guard: false` to use them always. `loadOtaMessages` compares only when you give it the `original` messages.
 ## Options
 
 The last parameter of `installOta` and `loadOtaMessages`:
@@ -63,6 +68,8 @@ The last parameter of `installOta` and `loadOtaMessages`:
 | --- | --- | --- |
 | `fileFilter` | the `.json` files | Which published files are the application's: `(fileName) => boolean` |
 | `timeout` | `3000` | Milliseconds to wait for the first download |
+| `guard` | `true` | Use a published translation only when its original text is the same as in this version of the application |
+| `originalLanguage` | vue-i18n's `fallbackLocale` | The language of the application's original messages |
 | `checkInterval` | a day | Milliseconds between the background checks for newer files; 0 checks on every load |
 | `cache` | `true` | Save the files in the browser (localStorage) |
 | `cdnUrl` | `https://www.soluling.com/artifacts` | The published files on Soluling's CDN, where the manifest is read first |

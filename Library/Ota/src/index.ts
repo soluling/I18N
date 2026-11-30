@@ -38,6 +38,7 @@ export interface OtaOptions extends LanguageOptions
   format?: string;                            // The format of the files, such as json. A saved file of another format is not used. Default json
   checkInterval?: number;                     // Milliseconds between the background checks for newer files. Default a day; 0 checks on every load
   refresh?: boolean;                          // Download now, even if a file is saved, such as for a "Check for new translations" command. The saved file when the download fails. Default false
+  originals?: boolean;                        // Also load the original file that the published file was built from (OtaFile.original), to compare the original texts with guardMessages. Default false
 }
 
 // One published file in the project's manifest (GET artifacts/{projectGuid}/manifest)
@@ -50,19 +51,43 @@ export interface ManifestItem
   url: string;
 }
 
+// The original file of published files, in the project's originals list
+// (artifacts/{projectGuid}/originals.json). Soluling Cloud publishes the originals of the JSON
+// formats of the JavaScript libraries.
+export interface OriginalItem
+{
+  fileName: string;
+  language: string | null;
+  hash: string;
+  url: string;
+  files: string[];  // The published files built from it, as their fileName in the manifest
+}
+
 // A downloaded or saved file: its language and its text
 export interface OtaFile
 {
   id: string;
   data: string;
+
+  // With the originals option: the text of the original file that the file was built from, or null
+  // when there is none to compare with, such as when Soluling Cloud hasn't published one
+  original?: string | null;
 }
 
-// A file saved in the browser
+// The original of a saved file: null when Soluling Cloud has none for it
+interface CachedOriginal
+{
+  hash: string;
+  data: string;
+}
+
+// A file saved in the browser. original is undefined when it was saved without the originals option.
 interface CachedFile
 {
   hash: string;
   data: string;
   format: string;
+  original?: CachedOriginal | null;
 }
 
 export function setCookie(name: string, value: string)
@@ -259,7 +284,7 @@ function getFileFilter(options: OtaOptions): (fileName: string) => boolean
 }
 
 // The languages of the published files that the filter accepts, in the order of the manifest
-function getPublishedLanguages(items: ManifestItem[], options: OtaOptions): string[]
+export function getPublishedLanguages(items: ManifestItem[], options: OtaOptions): string[]
 {
   let filter = getFileFilter(options);
   let languages: string[] = [];
@@ -316,26 +341,119 @@ function writeCachedLanguages(projectGuid: string, languages: string[])
 // The manifest of each project read on this page load, so that it is read only once
 let manifestRequests: Record<string, Promise<ManifestItem[] | null>> = {};
 
-// For the tests: forget the manifests read on this page load
+// The originals list of each project read on this page load, so that it is read only once
+let originalsRequests: Record<string, Promise<OriginalItem[] | null>> = {};
+
+// For the tests: forget the manifests and the originals lists read on this page load
 export function resetOta()
 {
   manifestRequests = {};
+  originalsRequests = {};
+}
+
+function getCdnUrl(options: OtaOptions): string | null | undefined
+{
+  return ((options.cdnUrl !== undefined) ? options.cdnUrl : SOLULING_CDN_URL)?.replace(/\/+$/, '');
+}
+
+// Reads the project's originals list from the CDN. Resolves to an empty list when the project has
+// none - Soluling Cloud hasn't published originals for it yet - and to null when the read fails, so
+// that a failure is not taken for "no originals". Read once per page load; refresh reads it again.
+export function readOriginals(projectGuid: string, options: OtaOptions | null, timeout: number): Promise<OriginalItem[] | null>
+{
+  options = options || {};
+
+  let key = projectGuid.toLowerCase();
+
+  if (options.refresh)
+    delete originalsRequests[key];
+
+  if (key in originalsRequests)
+    return originalsRequests[key];
+
+  let cdnUrl = getCdnUrl(options);
+
+  if (!cdnUrl)
+    return Promise.resolve([]);
+
+  let controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  let timer = (controller && (timeout > 0)) ? setTimeout(() => controller!.abort(), timeout) : null;
+
+  let request = fetch(`${cdnUrl}/${projectGuid}/originals.json`, controller ? { signal: controller.signal } : undefined)
+    .then(response =>
+    {
+      if (response.status === 404)
+        return [];
+
+      return response.ok ? response.text().then(text => JSON.parse(text)) : null;
+    })
+    .catch(() => null)
+    .then(items => Array.isArray(items) ? items as OriginalItem[] : null)
+    .finally(() =>
+    {
+      if (timer)
+        clearTimeout(timer);
+    })
+    .then(items =>
+    {
+      // Failed: a later call on this page tries again
+      if (!items)
+        delete originalsRequests[key];
+
+      return items;
+    });
+
+  originalsRequests[key] = request;
+  return request;
+}
+
+// The original of a published file: the saved one when it is still the published one, or downloaded.
+// Resolves to null when Soluling Cloud has none for the file, and to undefined when reading it fails.
+function loadOriginal(
+  projectGuid: string,
+  fileName: string,
+  saved: CachedOriginal | null | undefined,
+  options: OtaOptions,
+  timeout: number): Promise<CachedOriginal | null | undefined>
+{
+  return readOriginals(projectGuid, options, timeout).then(items =>
+  {
+    if (!items)
+      return undefined;
+
+    let name = fileName.toLowerCase();
+    let entry = items.find(i => Array.isArray(i.files) && i.files.some(f => f.toLowerCase() === name));
+
+    if (!entry)
+      return null;
+
+    if (saved && (saved.hash === entry.hash))
+      return saved;
+
+    let found = entry;
+
+    return fetchText(found.url, timeout).then(data => data ? { hash: found.hash, data } : undefined);
+  });
 }
 
 // Reads the project's manifest: the static one on the CDN first - it costs nothing on Soluling's
 // servers however many visitors the application has - and the API's when the CDN doesn't have one
-// yet. Saves the published languages in the browser. Resolves to null on failure.
+// yet. Saves the published languages in the browser. Resolves to null on failure. The manifest is
+// read once per page load, or, on a server, once per process; refresh reads it again.
 export function readManifest(projectGuid: string, options: OtaOptions | null, timeout: number): Promise<ManifestItem[] | null>
 {
   options = options || {};
 
   let key = projectGuid.toLowerCase();
 
+  if (options.refresh)
+    delete manifestRequests[key];
+
   if (key in manifestRequests)
     return manifestRequests[key];
 
   let apiUrl = (options.apiUrl || SOLULING_API_URL).replace(/\/+$/, '');
-  let cdnUrl = ((options.cdnUrl !== undefined) ? options.cdnUrl : SOLULING_CDN_URL)?.replace(/\/+$/, '');
+  let cdnUrl = getCdnUrl(options);
   let manifest = cdnUrl ? fetchText(`${cdnUrl}/${projectGuid}/manifest.json`, timeout) : Promise.resolve<string | null>(null);
   let cache = options.cache !== false;
   let languageOptions = options;
@@ -396,26 +514,45 @@ function downloadFile(
         continue;
 
       let cached = cache ? readCache(projectGuid, id, options.cacheName) : null;
+      let saved = cached && (cached.hash === item.hash) && (cached.format === format) ? cached : null;
 
-      if (cached && (cached.hash === item.hash) && (cached.format === format))
+      if (saved && !options.originals)
       {
         saveChecked(projectGuid);
-        return { id, data: cached.data };
+        return { id, data: saved.data };
       }
 
       let found = item;
+      let file = saved ? Promise.resolve<string | null>(saved.data) : fetchText(found.url, timeout);
 
-      return fetchText(found.url, timeout).then(data =>
+      // The original of the file, which can change without the file: a changed text whose translation
+      // was not changed yet
+      let original = options.originals ?
+        loadOriginal(projectGuid, found.fileName, saved ? saved.original : undefined, options, timeout) :
+        Promise.resolve<CachedOriginal | null | undefined>(undefined);
+
+      return Promise.all([file, original]).then(([data, originalFile]) =>
       {
-        // A failed download is checked again on the next load
-        if (!data)
+        // A failed download is checked again on the next load. With the originals option, also a
+        // failed download of the original: a file saved without it would not be guarded.
+        if (!data || (options.originals && (originalFile === undefined)))
           return null;
 
         if (cache)
-          writeCache(projectGuid, id, options.cacheName, { hash: found.hash, data, format });
+        {
+          let value: CachedFile = { hash: found.hash, data, format };
+
+          if (options.originals)
+            value.original = originalFile;
+          else if (cached && (cached.hash === found.hash))
+            value.original = cached.original;
+
+          writeCache(projectGuid, id, options.cacheName, value);
+        }
 
         saveChecked(projectGuid);
-        return { id, data };
+
+        return options.originals ? { id, data, original: originalFile ? originalFile.data : null } : { id, data };
       });
     }
 
@@ -443,6 +580,7 @@ export function loadOtaFile(
   if (opts.refresh)
   {
     delete manifestRequests[projectGuid.toLowerCase()];
+    delete originalsRequests[projectGuid.toLowerCase()];
 
     return downloadFile(projectGuid, candidates, opts, timeout).catch(() => null).then(file =>
       file || loadOtaFile(projectGuid, candidates, { ...opts, refresh: false, checkInterval: DEFAULT_CHECK_INTERVAL }));
@@ -459,8 +597,15 @@ export function loadOtaFile(
       {
         let interval = (opts.checkInterval != null) ? opts.checkInterval : DEFAULT_CHECK_INTERVAL;
 
-        if (!checkedRecently(projectGuid, interval))
+        // A file saved without its original, such as by an older version of this package, gets it in
+        // the background at once: until then it is not guarded
+        let needsOriginal = !!opts.originals && (cached.original === undefined);
+
+        if (needsOriginal || !checkedRecently(projectGuid, interval))
           downloadFile(projectGuid, candidates, opts, 0).catch(() => null);
+
+        if (opts.originals)
+          return Promise.resolve({ id, data: cached.data, original: cached.original ? cached.original.data : null });
 
         return Promise.resolve({ id, data: cached.data });
       }
@@ -497,4 +642,179 @@ export function getOtaLanguages(
   return readManifest(projectGuid, opts, timeout)
     .then(items => items ? getPublishedLanguages(items, opts) : [])
     .catch(() => []);
+}
+
+// Guarding the published translations
+//
+// Soluling Cloud has one translation for each key, made for the original text that the project has
+// now. When the developers change the text of a key but keep the key, a version of the application
+// built before the change has the old text, and the published translation is for the new one. The
+// published original file (OtaFile.original) has the original text that the published translations
+// were made for: comparing it with the original that the application was built with tells which
+// translations belong to this version of the application.
+
+export interface GuardOptions
+{
+  // The keys of a plural have the plural category as a suffix, as in i18next: hours_one and
+  // hours_other. A translation of one of them is compared with all the original forms of the plural,
+  // so that a language with other forms, such as hours_few in Polish, is guarded too. Default false
+  pluralKeys?: boolean;
+}
+
+const PLURAL_KEY = /^(.+)_(zero|one|two|few|many|other)$/;
+
+function isObject(value: unknown): value is Record<string, unknown>
+{
+  return !!value && (typeof value === 'object') && !Array.isArray(value);
+}
+
+// The text of a message: a string, or the text of a message descriptor, such as the
+// { defaultMessage, description } of React Intl's extracted file. Undefined for anything else.
+function getText(value: unknown): string | undefined
+{
+  if (typeof value === 'string')
+    return value;
+
+  if (isObject(value))
+  {
+    if (typeof value.defaultMessage === 'string')
+      return value.defaultMessage;
+
+    if (typeof value.message === 'string')
+      return value.message;
+  }
+
+  return undefined;
+}
+
+// An object of messages, not a message
+function isContainer(value: unknown): value is Record<string, unknown>
+{
+  return isObject(value) && (getText(value) === undefined);
+}
+
+// A value with its messages as their text, to compare the texts of two originals
+function normalize(value: unknown): unknown
+{
+  let text = getText(value);
+
+  if (text !== undefined)
+    return text;
+
+  if (Array.isArray(value))
+    return value.map(normalize);
+
+  if (isObject(value))
+  {
+    let result: Record<string, unknown> = {};
+
+    for (let key of Object.keys(value).sort())
+      result[key] = normalize(value[key]);
+
+    return result;
+  }
+
+  return value;
+}
+
+function sameOriginal(a: unknown, b: unknown): boolean
+{
+  return (a !== undefined) && (b !== undefined) && (JSON.stringify(normalize(a)) === JSON.stringify(normalize(b)));
+}
+
+// The forms of the plural base of an object: base_one, base_other, ...
+function getPluralForms(value: unknown, base: string): Record<string, unknown> | undefined
+{
+  if (!isObject(value))
+    return undefined;
+
+  let forms: Record<string, unknown> = {};
+  let found = false;
+
+  for (let key of Object.keys(value))
+  {
+    let match = PLURAL_KEY.exec(key);
+
+    if (match && (match[1] === base))
+    {
+      forms[match[2]] = value[key];
+      found = true;
+    }
+  }
+
+  return found ? forms : undefined;
+}
+
+function guardObject(
+  published: Record<string, unknown>,
+  publishedOriginal: unknown,
+  appOriginal: unknown,
+  options: GuardOptions): Record<string, unknown> | undefined
+{
+  let result: Record<string, unknown> = {};
+  let po = isObject(publishedOriginal) ? publishedOriginal : undefined;
+  let ao = isObject(appOriginal) ? appOriginal : undefined;
+
+  for (let key of Object.keys(published))
+  {
+    let value = published[key];
+    let poValue = po ? po[key] : undefined;
+    let aoValue = ao ? ao[key] : undefined;
+
+    if (isContainer(value))
+    {
+      let guarded = guardObject(value, poValue, aoValue, options);
+
+      if (guarded)
+        result[key] = guarded;
+
+      continue;
+    }
+
+    let match = options.pluralKeys ? PLURAL_KEY.exec(key) : null;
+    let same = match ?
+      sameOriginal(getPluralForms(po, match[1]), getPluralForms(ao, match[1])) :
+      sameOriginal(poValue, aoValue);
+
+    if (same)
+      result[key] = value;
+  }
+
+  return (Object.keys(result).length > 0) ? result : undefined;
+}
+
+// The published translations whose original text is the same in the published original and in
+// the original that the application was built with: the translations of this version of the
+// application. A translation of a text that has changed, or of a key that the application doesn't
+// have, is left out, so the application's own translation is used for it. The messages are nested
+// objects, as in a JSON resource file; a message is a string or a message descriptor
+// ({ defaultMessage }). Without a published original (null), there is nothing to compare with, and
+// the published translations are returned as they are.
+export function guardMessages<T extends Record<string, unknown>>(
+  published: T,
+  publishedOriginal: Record<string, unknown> | null | undefined,
+  appOriginal: Record<string, unknown> | null | undefined,
+  options?: GuardOptions | null): T
+{
+  if (!publishedOriginal || !appOriginal || !isObject(published))
+    return published;
+
+  return (guardObject(published, publishedOriginal, appOriginal, options || {}) || {}) as T;
+}
+
+// The text of a file as JSON, or null if it isn't JSON
+export function parseJson(text: string | null | undefined): Record<string, unknown> | null
+{
+  if (!text)
+    return null;
+
+  try
+  {
+    let value = JSON.parse(text);
+    return isObject(value) ? value : null;
+  }
+  catch
+  {
+    return null;
+  }
 }

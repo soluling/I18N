@@ -1,0 +1,55 @@
+{
+  "name": "@soluling/next-intl",
+  "version": "1.1.0",
+  "description": "Over-the-air translations from Soluling Cloud for next-intl (Next.js): the messages published in Soluling Cloud for getRequestConfig, kept in the server's memory",
+  "license": "MIT",
+  "author": "Soluling",
+  "homepage": "https://github.com/soluling/I18N/tree/master/Library/NextIntl#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/soluling/I18N"
+  },
+  "keywords": [
+    "next-intl",
+    "next.js",
+    "nextjs",
+    "react",
+    "internationalization",
+    "i18n",
+    "localization",
+    "l10n",
+    "over-the-air",
+    "ota"
+  ],
+  "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test \"test/*.test.mjs\"",
+    "checkdeps": "node -e \"const d = require('./package.json').dependencies || {}; const local = Object.entries(d).filter(([, v]) => v.startsWith('file:')); if (local.length) { console.error('Dependencies on local folders: ' + local.map(([k, v]) => k + ' ' + v).join(', ') + '. Publish them and use their npm version.'); process.exit(1); }\"",
+    "prepublishOnly": "npm run checkdeps && npm test",
+    "check": "npm pack --dry-run",
+    "release": "npm publish --access public"
+  },
+  "dependencies": {
+    "@soluling/ota": "^1.3.0"
+  },
+  "devDependencies": {
+    "next-intl": "^4.16.2",
+    "typescript": "~5.9.3"
+  }
+}

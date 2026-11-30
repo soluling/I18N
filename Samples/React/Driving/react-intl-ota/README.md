@@ -6,7 +6,7 @@ The React Driving sample with React Intl and over-the-air (OTA) translation upda
 | ---- | ----------- |
 | `src/main.jsx` | `IntlProvider` with the messages of `useOtaMessages`, rendered when they are loaded. |
 | `src/App.jsx` | The application. Its language list has the built-in languages and the languages published in Soluling Cloud (`getOtaLanguages`). *Check for new translations* calls the hook's `update`. |
-| `src/ota.js` | The project GUID, the options, and the built-in languages. |
+| `src/ota.js` | The project GUID, the options, and the built-in languages. The `original` option, the extracted `en.json`, makes the hook use a published translation only when its English text is the same as in this version of the application. See [Several versions of your app](https://www.soluling.com/Documentation/OTA#versions). |
 | `src/translations/en.json` | The messages extracted with `npm run extract`, in FormatJS's format. |
 | `src/translations/fi.json`, `de.json`, `ja.json` | The application's own translations. |
 | `Ota.ntp` | The Soluling project, made from `en.json`. *Home \| Build All* writes `fi.json` and the others next to it. |

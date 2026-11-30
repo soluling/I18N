@@ -1,9 +1,9 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<project id="F4F697A5-54A1-4C90-B204-89B255062D64" created="20261129T151002Z" lastmodified="20261129T151002Z" version="1.0.1124" stringid="16">
+<project id="F4F697A5-54A1-4C90-B204-89B255062D64" created="20261129T151002Z" lastmodified="20261130T035448Z" version="1.0.1124" stringid="18">
   <lang id="fi"/>
   <lang id="de"/>
   <lang id="ja"/>
-  <node class="Ti18nextSource" name="public\locales\en.json" fullpath="D:\NT\Deploy\Samples\React\Driving\ota\public\locales\en.json" original="en" lastmodified="20261129T151002Z" encoding="utf-8">
+  <node class="Ti18nextSource" name="public\locales\en.json" fullpath="D:\NT\Deploy\Samples\React\Driving\i18next-ota\public\locales\en.json" original="en" lastmodified="20261130T035448Z" encoding="utf-8">
     <row id="pageTitle" si="1">
       <value>Driving Time Calculator</value>
       <lang id="fi" st="4" or="4" rw="0" time="20261129T151002Z">Ajoaikalaskin</lang>
@@ -58,27 +58,31 @@
       <lang id="de" st="4" or="4" rw="0" time="20261129T151002Z">Die Fahrzeit beträgt {{minutes}}</lang>
       <lang id="ja" st="4" or="4" rw="0" time="20261129T151002Z">運転時間は {{minutes}} です</lang>
     </row>
-    <row id="hours_one" si="10" codep="1">
-      <value>{{count}} hour</value>
-      <lang id="fi" st="4" or="4" rw="0" time="20261129T151002Z">{{count}} tunti</lang>
-      <lang id="de" st="4" or="4" rw="0" time="20261129T151002Z">{{count}} Stunde</lang>
-    </row>
-    <row id="hours_other" si="11" codep="1">
+    <row id="hours" si="17" created="20261130T035434Z" codep="1" formatitemsclass="TAngularFormatItems">
       <value>{{count}} hours</value>
-      <lang id="fi" st="4" or="4" rw="0" time="20261129T151002Z">{{count}} tuntia</lang>
-      <lang id="de" st="4" or="4" rw="0" time="20261129T151002Z">{{count}} Stunden</lang>
-      <lang id="ja" st="4" or="4" rw="0" time="20261129T151002Z">{{count}} 時間</lang>
+      <pattern plural="pfOne">{{count}} hour</pattern>
+      <lang id="fi" st="4" rw="0">
+        <value>{{count}} tuntia</value>
+        <pattern plural="pfOne">{{count}} tunti</pattern>
+      </lang>
+      <lang id="de" st="4" rw="0">
+        <value>{{count}} Stunden</value>
+        <pattern plural="pfOne">{{count}} Stunde</pattern>
+      </lang>
+      <lang id="ja" st="4" rw="0">{{count}} 時間</lang>
     </row>
-    <row id="minutes_one" si="12" codep="1">
-      <value>{{count}} minute</value>
-      <lang id="fi" st="4" or="4" rw="0" time="20261129T151002Z">{{count}} minuutti</lang>
-      <lang id="de" st="4" or="4" rw="0" time="20261129T151002Z">{{count}} Minute</lang>
-    </row>
-    <row id="minutes_other" si="13" codep="1">
+    <row id="minutes" si="18" created="20261130T035434Z" codep="1" formatitemsclass="TAngularFormatItems">
       <value>{{count}} minutes</value>
-      <lang id="fi" st="4" or="4" rw="0" time="20261129T151002Z">{{count}} minuuttia</lang>
-      <lang id="de" st="4" or="4" rw="0" time="20261129T151002Z">{{count}} Minuten</lang>
-      <lang id="ja" st="4" or="4" rw="0" time="20261129T151002Z">{{count}} 分</lang>
+      <pattern plural="pfOne">{{count}} minute</pattern>
+      <lang id="fi" st="4" rw="0">
+        <value>{{count}} minuuttia</value>
+        <pattern plural="pfOne">{{count}} minuutti</pattern>
+      </lang>
+      <lang id="de" st="4" rw="0">
+        <value>{{count}} Minuten</value>
+        <pattern plural="pfOne">{{count}} Minute</pattern>
+      </lang>
+      <lang id="ja" st="4" rw="0">{{count}} 分</lang>
     </row>
     <row id="language" si="14">
       <value>Language</value>

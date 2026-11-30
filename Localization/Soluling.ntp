@@ -1,10 +1,10 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<project id="CE4346A2-803E-4198-BC3C-BB340F25B152" created="20160410T141506Z" lastmodified="20261129T170513Z" version="1.0.1124" stringid="42991" cloudid="4">
+<project id="CE4346A2-803E-4198-BC3C-BB340F25B152" created="20160410T141506Z" lastmodified="20261130T062033Z" version="1.0.1124" stringid="42992" cloudid="4">
   <lang id="fi"/>
   <lang id="cs"/>
   <lang id="ja"/>
   <excludedcharacters usechars="1"/>
-  <node class="TDelphiSource" name="Soluling.exe" fullpath="D:\NT\Deploy\Localization\Soluling.exe" original="en" lastmodified="20261129T170513Z" platforms="[ptWin32,ptWin64]" hassignatureread="1" projectfile="..\..\Desktop\Bin\Soluling.dpr" fullprojectfile="D:\NT\Desktop\Bin\Soluling.dpr" resourcestringprefixes="S;Str;Rs;Res;OExportRS" drcscanmode="drcSmart" version="dvXE2">
+  <node class="TDelphiSource" name="Soluling.exe" fullpath="D:\NT\Deploy\Localization\Soluling.exe" original="en" lastmodified="20261130T062033Z" platforms="[ptWin32,ptWin64]" hassignatureread="1" projectfile="..\..\Desktop\Bin\Soluling.dpr" fullprojectfile="D:\NT\Desktop\Bin\Soluling.dpr" resourcestringprefixes="S;Str;Rs;Res;OExportRS" drcscanmode="drcSmart" version="dvXE2">
     <node class="TWindowsBinaryFolder" name="&quot;COLOR&quot;" resname="COLOR" excluded="1"/>
     <node class="TWindowsBinaryFolder" name="&quot;FLAG&quot;" resname="FLAG" excluded="1"/>
     <node class="TWindowsBinaryFolder" name="&quot;SOLULING&quot;" resname="SOLULING" excluded="1"/>
@@ -63807,6 +63807,11 @@ Chcete zapnout odstranění zdrojových prvků?</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="BackTranslateDlg" created="20210110T150954Z">
+        <row id="SNoMtEngineConfigured" si="22961" created="20210310T050825Z">
+          <value>No machine translation engine configured. Configure at least one machine translation engine.</value>
+          <lang id="fi" rw="0" ex="1" time="20251104T125755Z">Konekäännösmoottoria ei ole määritetty. Määritä vähintään yksi konekäännösmoottori.</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175314Z">Není nakonfigurován žádný strojový překladatelský engine. Nakonfigurujte alespoň jeden strojový překladatelský engine.</lang>
+        </row>
         <row id="STranslation" changed="20250106T095608Z" si="22629" created="20250106T095608Z" codep="1">
           <value>%s translation: %s</value>
           <lang id="fi" rw="0" ex="1" time="20251104T125755Z">%s-käännös: %s</lang>
@@ -63846,11 +63851,6 @@ Chcete zapnout odstranění zdrojových prvků?</lang>
           <value>Original value and back-translated value are not the same</value>
           <lang id="fi" rw="0" ex="1" time="20251105T153515Z">Alkuperäinen arvo ja takaisinkäännetty arvo eivät ole samat</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175313Z">Původní hodnota a zpětně přeložená hodnota nejsou stejné</lang>
-        </row>
-        <row id="SNoMtEngineConfigured" si="22961" created="20210310T050825Z">
-          <value>No machine translation engine configured. Configure at least one machine translation engine.</value>
-          <lang id="fi" rw="0" ex="1" time="20251104T125755Z">Konekäännösmoottoria ei ole määritetty. Määritä vähintään yksi konekäännösmoottori.</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175314Z">Není nakonfigurován žádný strojový překladatelský engine. Nakonfigurujte alespoň jeden strojový překladatelský engine.</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="BaseDatabaseGlossaryWiz" created="20200102T060958Z">
@@ -64294,6 +64294,11 @@ Chcete zapnout odstranění zdrojových prvků?</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="BinaryDefinition" created="20200102T060958Z">
+        <row id="SComment" si="17122">
+          <value>Comment</value>
+          <lang id="fi" rw="0" ex="1" time="20221108T212918Z">Kommentti</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175325Z">Komentář</lang>
+        </row>
         <row id="SCodePage" changed="20250106T095608Z" si="17123" created="20250106T095608Z" codep="1">
           <value>%s code page</value>
           <lang id="fi" rw="0" ex="1" time="20251104T141940Z" fuzzy="99.5">%s-koodisivu</lang>
@@ -64323,6 +64328,11 @@ Chcete zapnout odstranění zdrojových prvků?</lang>
           <value>binary definition</value>
           <lang id="fi" rw="0" ex="1" time="20251104T142831Z" fuzzy="100">Binäärinen määritelmä</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175314Z">Binární definice</lang>
+        </row>
+        <row id="SAnsiString" si="17138">
+          <value>Null terminated Ansi string</value>
+          <lang id="fi" rw="0" ex="1" time="20251104T142834Z" fuzzy="99.5">Null-päätteinen Ansi-merkkijono</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175314Z">Řetězec Ansi ukončený nulou</lang>
         </row>
         <row id="SUtf8String" si="17139">
           <value>Null terminated UTF-8 string</value>
@@ -64399,11 +64409,6 @@ Chcete zapnout odstranění zdrojových prvků?</lang>
           <lang id="fi" rw="0" ex="1" time="20230319T172547Z">Muu</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175243Z">Další</lang>
         </row>
-        <row id="SComment" si="17122">
-          <value>Comment</value>
-          <lang id="fi" rw="0" ex="1" time="20221108T212918Z">Kommentti</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175325Z">Komentář</lang>
-        </row>
         <row id="SSignatureDoesNotMatch" changed="20250106T095608Z" si="17156" created="20250106T095608Z" codep="1">
           <value>"%0:s" signature does not match the definition signature: %1:s</value>
           <lang id="fi" rw="0" ex="1" time="20251104T142900Z" fuzzy="99.5">Allekirjoitus "%0:s" ei vastaa määritelmän allekirjoitusta: %1:s</lang>
@@ -64473,11 +64478,6 @@ Chcete zapnout odstranění zdrojových prvků?</lang>
           <value>Record size longword</value>
           <lang id="fi" rw="0" ex="1" time="20251104T142954Z">Tietueen koko pitkä sana</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175314Z">Velikost záznamu dlouhé slovo</lang>
-        </row>
-        <row id="SAnsiString" si="17138">
-          <value>Null terminated Ansi string</value>
-          <lang id="fi" rw="0" ex="1" time="20251104T142834Z" fuzzy="99.5">Null-päätteinen Ansi-merkkijono</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175314Z">Řetězec Ansi ukončený nulou</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="BinaryDefinitionFra" created="20200102T060958Z">
@@ -64852,6 +64852,11 @@ Mitä enemmän lähetät, sitä enemmän kiintiösi kasvaa.</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="CloudService" created="20211119T123929Z">
+        <row id="SCouldNotUpload" si="42896" created="20261019T134855Z" st="0" codep="1">
+          <value>Could not upload "%s". The server returned HTTP status %d.</value>
+          <lang id="fi" rw="0" time="20261019T152231Z" fuzzy="99.5">"%s":ää ei voitu ladata. Palvelin palautti HTTP-tilakoodin %d.</lang>
+          <lang id="cs" st="4" rw="0" time="20261025T072937Z">Nelze nahrát „%s“. Server vrátil stav HTTP %d.</lang>
+        </row>
         <row id="SCouldNotImport" si="42897" created="20261019T134855Z" st="0" codep="1">
           <value>Could not import "%s". The server returned HTTP status %d.</value>
           <lang id="fi" rw="0" time="20261019T152233Z" fuzzy="99.5">"%s":ää ei voitu tuoda. Palvelin palautti HTTP-tilakoodin %d.</lang>
@@ -64965,11 +64970,7 @@ Mitä enemmän lähetät, sitä enemmän kiintiösi kasvaa.</lang>
           <lang id="cs" st="4" rw="0" time="20261118T070557Z">V Soluling Cloud se nepodařilo vytvořit projekt „%s“, protože již existuje projekt se stejným ID, ale nemáte k němu přístup.</lang>
         </row>
         <row id="SProjectGotNewId" si="42991" created="20261129T050330Z" st="0" codep="1">Another user's project in Soluling Cloud has the ID of the "%s" project, so the project got a new ID: %s. The project file has been changed to use it.</row>
-        <row id="SCouldNotUpload" si="42896" created="20261019T134855Z" st="0" codep="1">
-          <value>Could not upload "%s". The server returned HTTP status %d.</value>
-          <lang id="fi" rw="0" time="20261019T152231Z" fuzzy="99.5">"%s":ää ei voitu ladata. Palvelin palautti HTTP-tilakoodin %d.</lang>
-          <lang id="cs" st="4" rw="0" time="20261025T072937Z">Nelze nahrát „%s“. Server vrátil stav HTTP %d.</lang>
-        </row>
+        <row id="SCouldNotCreateProjectIdTaken" si="42992" created="20261130T061928Z" st="0" codep="1">Could not create the "%s" project in Soluling Cloud because another project already has its ID %s. Use another ID.</row>
       </node>
       <node class="TWindowsStringNode" name="CloudTranslationMemory" created="20200102T060958Z">
         <row id="SName" si="16847">
@@ -67417,6 +67418,11 @@ Chcete pokračovat?</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="Definition" created="20200102T060958Z">
+        <row id="SStringSize" si="17154">
+          <value>String size</value>
+          <lang id="fi" rw="0" ex="1" time="20251104T164724Z" fuzzy="99.5">Merkkijonon koko</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175325Z">Velikost řetězce</lang>
+        </row>
         <row id="SUpdateDefinition" changed="20250106T095608Z" si="17155" created="20250106T095608Z" codep="1">
           <value>"%0:s" definition in "%1:s" source and application settings do not match.
 Do you want to update the definition in the source?</value>
@@ -67424,6 +67430,11 @@ Do you want to update the definition in the source?</value>
 Haluatko päivittää määritelmän lähteessä?</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T193104Z">definice „%0:s“ v nastavení zdroje „%1:s“ a aplikace se neshodují.
 Chcete aktualizovat definici ve zdroji?</lang>
+        </row>
+        <row id="SOrigin" si="17170">
+          <value>Translation origin</value>
+          <lang id="fi" rw="0" ex="1" time="20251104T164740Z" fuzzy="100">Käännöksen alkuperä</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175325Z">Původ překladu</lang>
         </row>
         <row id="SLanguageComment" changed="20250106T095608Z" si="17171" created="20250106T095608Z" codep="1">
           <value>%s comment</value>
@@ -67502,11 +67513,6 @@ Chcete aktualizovat definici ve zdroji?</lang>
           <lang id="fi" rw="0" ex="1" time="20251104T164800Z" fuzzy="99.5">Merkkijonon pituus</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175325Z">Délka řetězce</lang>
         </row>
-        <row id="SStringSize" si="17154">
-          <value>String size</value>
-          <lang id="fi" rw="0" ex="1" time="20251104T164724Z" fuzzy="99.5">Merkkijonon koko</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175325Z">Velikost řetězce</lang>
-        </row>
         <row id="SDefinition" si="17191">
           <value>Definition</value>
           <lang id="fi" rw="0" ex="1" time="20230316T184731Z">Määritelmä</lang>
@@ -67567,11 +67573,6 @@ Chcete aktualizovat definici ve zdroji?</lang>
           <value>Translation review status</value>
           <lang id="fi" rw="0" ex="1" time="20251104T164815Z" fuzzy="100">Käännöksen tarkistuksen tila</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175325Z">Stav přezkoumání překladu</lang>
-        </row>
-        <row id="SOrigin" si="17170">
-          <value>Translation origin</value>
-          <lang id="fi" rw="0" ex="1" time="20251104T164740Z" fuzzy="100">Käännöksen alkuperä</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175325Z">Původ překladu</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="DefinitionFieldDlg" created="20200102T060958Z">
@@ -67639,6 +67640,11 @@ Chcete aktualizovat definici ve zdroji?</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="DefinitionGlossary" created="20200102T060958Z">
+        <row id="SCsvDescription" si="17729">
+          <value>Csv glossary</value>
+          <lang id="fi" rw="0" ex="1" time="20251104T164857Z">CSV-sanasto</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175326Z">Slovník Csv</lang>
+        </row>
         <row id="SMicrosoftDescription" si="17730">
           <value>Microsoft glossary</value>
           <lang id="fi" rw="0" ex="1" time="20251104T164857Z">Microsoftin sanasto</lang>
@@ -67658,11 +67664,6 @@ Chcete aktualizovat definici ve zdroji?</lang>
           <value>Excel glossary</value>
           <lang id="fi" rw="0" ex="1" time="20251104T164857Z">Excel-sanasto</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175326Z">Slovník v Excel</lang>
-        </row>
-        <row id="SCsvDescription" si="17729">
-          <value>Csv glossary</value>
-          <lang id="fi" rw="0" ex="1" time="20251104T164857Z">CSV-sanasto</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175326Z">Slovník Csv</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="DefinitionImport" created="20200102T060958Z">
@@ -68490,15 +68491,15 @@ Chcete i nadále používat lokalizaci projektového souboru?</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="DitaSource" created="20200102T060958Z">
-        <row id="SDita" si="16466">
-          <value>Darwin Information Typing Architecture (DITA) files</value>
-          <lang id="fi" rw="0" ex="1" time="20251104T173327Z" fuzzy="99.5">Darwin Information Typing Architecture (DITA) -tiedostot</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175332Z">Soubory architektury Darwin Information Typing Architecture (DITA)</lang>
-        </row>
         <row id="SDitaDescription" si="16465">
           <value>Darwin Information Typing Architecture (DITA) file</value>
           <lang id="fi" rw="0" ex="1" time="20251104T173326Z" fuzzy="99.5">Darwin Information Typing Architecture (DITA) -tiedosto</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175332Z">Soubor architektury Darwin Information Typing Architecture (DITA)</lang>
+        </row>
+        <row id="SDita" si="16466">
+          <value>Darwin Information Typing Architecture (DITA) files</value>
+          <lang id="fi" rw="0" ex="1" time="20251104T173327Z" fuzzy="99.5">Darwin Information Typing Architecture (DITA) -tiedostot</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175332Z">Soubory architektury Darwin Information Typing Architecture (DITA)</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="DitaView" created="20200102T060958Z">
@@ -68891,13 +68892,13 @@ Chcete i nadále používat lokalizaci projektového souboru?</lang>
           <lang id="fi" rw="0" ex="1" time="20251105T041905Z" fuzzy="99.5">Ei taulukoita löytynyt</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175335Z">Nebyly nalezeny žádné listy</lang>
         </row>
-        <row id="SNoSheetsFound" changed="20261129T170429Z" si="17752">
+        <row id="SNoSheetsFound" changed="20261130T061928Z" si="17752">
           <value>No sheets found</value>
           <prev>No sheets found in "%s"</prev>
           <lang id="fi" rw="0" ex="1" time="20261016T155728Z">"%s":stä ei löytynyt tuloksia</lang>
           <lang id="cs" st="4" rw="0" ex="1" time="20261118T070703Z">Nebyly nalezeny žádné listy</lang>
         </row>
-        <row id="SSheetNotFound" changed="20261129T170429Z" si="17751" created="20250106T095608Z" codep="1">
+        <row id="SSheetNotFound" changed="20261130T061928Z" si="17751" created="20250106T095608Z" codep="1">
           <value>"%s" sheet not found</value>
           <prev>"%s" sheet not found in "%s"</prev>
           <lang id="fi" rw="0" ex="1" time="20261016T082837Z" fuzzy="99.5">"%s"-taulukkoa ei löydy</lang>
@@ -68915,18 +68916,23 @@ Chcete i nadále používat lokalizaci projektového souboru?</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="ExcelDefinitionFra" created="20200102T060958Z">
-        <row id="SInvalidRange" si="17188">
-          <value>Invalid range</value>
-          <lang id="fi" rw="0" ex="1" time="20251105T041939Z" fuzzy="99.5">Virheellinen alue</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175335Z">Nesprávný rozsah</lang>
-        </row>
         <row id="SLastRow" si="17187">
           <value>Last row</value>
           <lang id="fi" rw="0" ex="1" time="20251105T041937Z" fuzzy="99.5">Viimeinen rivi</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175335Z">Poslední řádek</lang>
         </row>
+        <row id="SInvalidRange" si="17188">
+          <value>Invalid range</value>
+          <lang id="fi" rw="0" ex="1" time="20251105T041939Z" fuzzy="99.5">Virheellinen alue</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175335Z">Nesprávný rozsah</lang>
+        </row>
       </node>
       <node class="TWindowsStringNode" name="ExcelDefinitionsFra" created="20200102T060958Z">
+        <row id="SExcelDefinitions" si="16966">
+          <value>Excel definitions</value>
+          <lang id="fi" rw="0" ex="1" time="20251105T042145Z" fuzzy="99.5">Excel-määritelmät</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175335Z">Definice aplikace Excel</lang>
+        </row>
         <row id="SDefaultFileName" si="16967">
           <value>ExcelDefinitions</value>
           <lang id="fi" rw="0" ex="1" time="20251105T042155Z" fuzzy="99.5">ExcelMääritelmät</lang>
@@ -68936,11 +68942,6 @@ Chcete i nadále používat lokalizaci projektového souboru?</lang>
           <value>Excel Definitions File</value>
           <lang id="fi" rw="0" ex="1" time="20251105T042200Z" fuzzy="99.5">Excel-määritystiedosto</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175335Z">Soubor definic Excelu</lang>
-        </row>
-        <row id="SExcelDefinitions" si="16966">
-          <value>Excel definitions</value>
-          <lang id="fi" rw="0" ex="1" time="20251105T042145Z" fuzzy="99.5">Excel-määritelmät</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175335Z">Definice aplikace Excel</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="ExcelGlossaryFra" created="20200102T060958Z">
@@ -69066,6 +69067,11 @@ Chybu nahlaste podpoře Soluling.</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="ExcludedIdDlg" created="20241108T094818Z">
+        <row id="SPlainCaption" si="25074">
+          <value>&amp;Plain string that excludes the matching rows:</value>
+          <lang id="fi" rw="0" ex="1" time="20251105T050738Z" fuzzy="99.5">&amp;Pelkkä merkkijono, joka sulkee pois vastaavat rivit:</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175336Z">&amp;Plain řetězec, který vylučuje odpovídající řádky:</lang>
+        </row>
         <row id="SWildCardCaption" si="25075">
           <value>String with &amp;wild card that excludes the matching the rows:</value>
           <lang id="fi" rw="0" ex="1" time="20230318T124142Z" fuzzy="99.5">Jokerimerkillinen merkkijono, joka sulkee pois vastaavat rivit:</lang>
@@ -69094,11 +69100,6 @@ Jos haluat sulkea pois vain merkkijonoliteraalin "*", napsauta Ei ja valitse sit
           <lang id="cs" st="3" invalidated="1" rw="0" ex="1" time="20260511T184159Z">Aktuální hodnota („*“ a označené zástupné znaky) vyloučí všechna ID.
 Pokud je to to, co chcete udělat, klikněte na Ano.
 Pokud chcete vyloučit pouze řetězec „*“, klikněte na Ne a poté označte přepínač Obyčejný text.</lang>
-        </row>
-        <row id="SPlainCaption" si="25074">
-          <value>&amp;Plain string that excludes the matching rows:</value>
-          <lang id="fi" rw="0" ex="1" time="20251105T050738Z" fuzzy="99.5">&amp;Pelkkä merkkijono, joka sulkee pois vastaavat rivit:</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175336Z">&amp;Plain řetězec, který vylučuje odpovídající řádky:</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="ExcludedIdsFra" created="20241108T094818Z">
@@ -69213,6 +69214,11 @@ Pokud chcete vyloučit pouze řetězec „*“, klikněte na Ne a poté označte
         </row>
       </node>
       <node class="TWindowsStringNode" name="ExcludedStringDlg" created="20200102T060958Z">
+        <row id="SRegExCaption" si="24032" created="20221013T165528Z">
+          <value>&amp;Regular expression that excludes matching rows:</value>
+          <lang id="fi" rw="0" ex="1" time="20251105T053236Z">&amp;Säännöllinen lauseke, joka poissulkee vastaavat rivit:</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175337Z">&amp;Regulární výraz, který vylučuje shodné řádky:</lang>
+        </row>
         <row id="SStringAlreadyExists" changed="20250106T095608Z" si="16989" created="20250106T095608Z" codep="1">
           <value>String "%s" already exists</value>
           <lang id="fi" rw="0" ex="1" time="20251105T050634Z">Merkkijono "%s" on jo olemassa</lang>
@@ -69241,11 +69247,6 @@ Pokud chcete vyloučit pouze řetězec „*“, klikněte na Ne a poté označte
           <value>String with &amp;wild card that excludes the matching the rows:</value>
           <lang id="fi" rw="0" ex="1" time="20251105T053245Z">Jokerimerkillinen merkkijono, joka poissulkee vastaavat rivit:</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175337Z">Řetězec s divokou kartou, která vylučuje odpovídající řádky:</lang>
-        </row>
-        <row id="SRegExCaption" si="24032" created="20221013T165528Z">
-          <value>&amp;Regular expression that excludes matching rows:</value>
-          <lang id="fi" rw="0" ex="1" time="20251105T053236Z">&amp;Säännöllinen lauseke, joka poissulkee vastaavat rivit:</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175337Z">&amp;Regulární výraz, který vylučuje shodné řádky:</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="ExcludeOriginalsDlg" created="20200102T060958Z">
@@ -69816,15 +69817,15 @@ Pokud chcete vyloučit pouze řetězec „*“, klikněte na Ne a poté označte
         </row>
       </node>
       <node class="TWindowsStringNode" name="FirebirdDatabaseFra" created="20200102T060958Z">
-        <row id="SFirebirdFiles" si="15917">
-          <value>Firebird files</value>
-          <lang id="fi" rw="0" ex="1" time="20251106T044720Z" fuzzy="99.5">Firebird-tiedostot</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175348Z">Soubory Firebird</lang>
-        </row>
         <row id="SSelectIFirebirdDatabaseFile" si="15918">
           <value>Select Firebird Database File</value>
           <lang id="fi" rw="0" ex="1" time="20251106T044725Z" fuzzy="99.5">Valitse Firebird-tietokantatiedosto</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175339Z">Vyberte soubor databáze Firebird</lang>
+        </row>
+        <row id="SFirebirdFiles" si="15917">
+          <value>Firebird files</value>
+          <lang id="fi" rw="0" ex="1" time="20251106T044720Z" fuzzy="99.5">Firebird-tiedostot</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175348Z">Soubory Firebird</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="FireDAC" excluded="1"/>
@@ -69870,6 +69871,11 @@ Pokud chcete vyloučit pouze řetězec „*“, klikněte na Ne a poté označte
         </row>
       </node>
       <node class="TWindowsStringNode" name="FmxSettings" created="20220321T230915Z">
+        <row id="SFmx" si="23828">
+          <value>FMX</value>
+          <lang id="fi" rw="0" ex="1" time="20251106T044830Z" fuzzy="99.5">FMX</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175339Z">FMX</lang>
+        </row>
         <row id="SFmxHint" si="23829">
           <value>FMX (Delphi) options.</value>
           <lang id="fi" rw="0" ex="1" time="20251106T044842Z" fuzzy="99.5">FMX (Delphi) -asetukset.</lang>
@@ -69895,11 +69901,6 @@ Pokud chcete vyloučit pouze řetězec „*“, klikněte na Ne a poté označte
           <lang id="fi" rw="0" ex="1" time="20251105T173405Z" fuzzy="99.5">FMX (Delphi) -komponenttien kartoitukset lomake-editorille.</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175339Z">Mapování komponent FMX (Delphi) pro editor formulářů.</lang>
         </row>
-        <row id="SFmx" si="23828">
-          <value>FMX</value>
-          <lang id="fi" rw="0" ex="1" time="20251106T044830Z" fuzzy="99.5">FMX</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175339Z">FMX</lang>
-        </row>
       </node>
       <node class="TWindowsStringNode" name="FontDataDlg" created="20200102T060958Z">
         <row id="SNoName" si="16704">
@@ -69914,6 +69915,11 @@ Pokud chcete vyloučit pouze řetězec „*“, klikněte na Ne a poté označte
         </row>
       </node>
       <node class="TWindowsStringNode" name="FormatItemsSourceFra" created="20200102T060958Z">
+        <row id="SPlaceholder1" si="16710">
+          <value>Name of a person</value>
+          <lang id="fi" rw="0" ex="1" time="20251106T045046Z" fuzzy="99.5">Henkilön nimi</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175339Z">Jméno osoby</lang>
+        </row>
         <row id="SPlaceholder2" si="16711">
           <value>Name of a place</value>
           <lang id="fi" rw="0" ex="1" time="20251106T045048Z" fuzzy="99.5">Paikan nimi</lang>
@@ -69948,11 +69954,6 @@ Pokud chcete vyloučit pouze řetězec „*“, klikněte na Ne a poté označte
           <value>There must be a comment but the value is not checked.</value>
           <lang id="fi" rw="0" ex="1" time="20251106T045044Z" fuzzy="99.5">Kommentti on oltava, mutta arvoa ei tarkisteta.</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175339Z">Musí existovat komentář ale hodnota se nekontroluje.</lang>
-        </row>
-        <row id="SPlaceholder1" si="16710">
-          <value>Name of a person</value>
-          <lang id="fi" rw="0" ex="1" time="20251106T045046Z" fuzzy="99.5">Henkilön nimi</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175339Z">Jméno osoby</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="FormView" created="20200102T060958Z">
@@ -70014,6 +70015,11 @@ Pokud chcete vyloučit pouze řetězec „*“, klikněte na Ne a poté označte
         </row>
       </node>
       <node class="TWindowsStringNode" name="GlossariesFra" created="20200102T060958Z">
+        <row id="SDefaultFileName" si="16880">
+          <value>Termbases</value>
+          <lang id="fi" rw="0" ex="1" time="20251106T045452Z" fuzzy="99.5">Termikannat</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175340Z">Termbáze</lang>
+        </row>
         <row id="SDatabaseTermbase" si="16881">
           <value>Add a new local or server database termbase...</value>
           <lang id="fi" rw="0" ex="1" time="20251106T045457Z" fuzzy="99.5">Lisää uusi paikallisen tai palvelintietokannan termitietokanta...</lang>
@@ -70038,11 +70044,6 @@ Pokud chcete vyloučit pouze řetězec „*“, klikněte na Ne a poté označte
           <value>Termbases File</value>
           <lang id="fi" rw="0" ex="1" time="20251106T045449Z" fuzzy="99.5">Termitietokannat-tiedosto</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175340Z">Soubor termbases</lang>
-        </row>
-        <row id="SDefaultFileName" si="16880">
-          <value>Termbases</value>
-          <lang id="fi" rw="0" ex="1" time="20251106T045452Z" fuzzy="99.5">Termikannat</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175340Z">Termbáze</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="Glossary" created="20200102T060958Z">
@@ -70985,6 +70986,11 @@ Pokud chcete vyloučit pouze řetězec „*“, klikněte na Ne a poté označte
         </row>
       </node>
       <node class="TWindowsStringNode" name="GridFilter" created="20200102T060958Z">
+        <row id="SNoNotTranslated" si="18331">
+          <value>No not trans.</value>
+          <lang id="fi" rw="0" ex="1" time="20251106T052630Z">Ei ei kään.</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175341Z">Ne není překladové.</lang>
+        </row>
         <row id="SNoBestGuess" si="18332">
           <value>No best guess</value>
           <lang id="fi" rw="0" ex="1" time="20251106T052531Z" fuzzy="99.5">Ei parasta arvausta</lang>
@@ -71019,11 +71025,6 @@ Pokud chcete vyloučit pouze řetězec „*“, klikněte na Ne a poté označte
           <value>Delete Filter Desktop</value>
           <lang id="fi" rw="0" ex="1" time="20251106T052655Z" fuzzy="99.5">Poista suodatin työpöydältä</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175341Z">Smazat filtr plochy</lang>
-        </row>
-        <row id="SNoNotTranslated" si="18331">
-          <value>No not trans.</value>
-          <lang id="fi" rw="0" ex="1" time="20251106T052630Z">Ei ei kään.</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175341Z">Ne není překladové.</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="GridFilterDataTypesFra" created="20200102T060958Z">
@@ -72548,6 +72549,11 @@ Chcete pokračovat?</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="IntroductionFra" created="20200102T060958Z">
+        <row id="SSolulingCreatesProject" si="16722">
+          <value>Soluling stores the extracted strings and other necessary data into a Soluling project file (.ntp).</value>
+          <lang id="fi" rw="0" ex="1" time="20251106T164908Z" fuzzy="99.5">Soluling tallentaa poimitut merkkijonot ja muut tarvittavat tiedot Soluling-projektitiedostoon (.ntp).</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175349Z">Soluling ukládá vyjmuté řetězce a další potřebné údaje do souboru projektu Soluling (.ntp).</lang>
+        </row>
         <row id="SProjectFile" si="16723">
           <value>This project file contains all information needed: original strings, translations and visual information.</value>
           <lang id="fi" rw="0" ex="1" time="20251106T164910Z" fuzzy="99.5">Tämä projektitiedosto sisältää kaikki tarvittavat tiedot: alkuperäiset merkkijonot, käännökset ja visuaaliset tiedot.</lang>
@@ -72613,11 +72619,6 @@ Chcete pokračovat?</lang>
           <value>Select the files and/or databases you want to localize. Soluling scans them.</value>
           <lang id="fi" rw="0" ex="1" time="20251106T164907Z" fuzzy="99.5">Valitse lokalisoitavat tiedostot ja/tai tietokannat. Soluling tarkistaa ne.</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175349Z">Vyberte soubory a/nebo databáze, které chcete lokalizovat. Soluling je prohledá.</lang>
-        </row>
-        <row id="SSolulingCreatesProject" si="16722">
-          <value>Soluling stores the extracted strings and other necessary data into a Soluling project file (.ntp).</value>
-          <lang id="fi" rw="0" ex="1" time="20251106T164908Z" fuzzy="99.5">Soluling tallentaa poimitut merkkijonot ja muut tarvittavat tiedot Soluling-projektitiedostoon (.ntp).</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175349Z">Soluling ukládá vyjmuté řetězce a další potřebné údaje do souboru projektu Soluling (.ntp).</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="ItemTasks" created="20200102T060958Z">
@@ -72780,6 +72781,11 @@ Chcete jej přesto lokalizovat?</lang>
       </node>
       <node class="TWindowsStringNode" name="JclResources" excluded="1"/>
       <node class="TWindowsStringNode" name="JobsControl" created="20211119T123929Z">
+        <row id="SLogout" si="23385">
+          <value>Click here to log out</value>
+          <lang id="fi" rw="0" ex="1" time="20251106T165303Z" fuzzy="99.5">Kirjaudu ulos napsauttamalla tästä</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175351Z">Kliknutím sem se odhlásíte</lang>
+        </row>
         <row id="SLogoutHint" si="23386">
           <value>You need to log in to view your translation jobs.</value>
           <lang id="fi" rw="0" ex="1" time="20251106T165302Z">Sinun on kirjauduttava sisään nähdäksesi käännöstyösi.</lang>
@@ -72835,11 +72841,6 @@ Chcete jej přesto lokalizovat?</lang>
           <lang id="fi" rw="0" ex="1" time="20251106T165301Z" fuzzy="99.5">Sinun on kirjauduttava sisään nähdäksesi käännöstyösi.</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175351Z">Chcete- li zobrazit své překladatelské úlohy musíte se přihlásit.</lang>
         </row>
-        <row id="SLogout" si="23385">
-          <value>Click here to log out</value>
-          <lang id="fi" rw="0" ex="1" time="20251106T165303Z" fuzzy="99.5">Kirjaudu ulos napsauttamalla tästä</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175351Z">Kliknutím sem se odhlásíte</lang>
-        </row>
       </node>
       <node class="TWindowsStringNode" name="JsonOptionsFra" created="20200102T060958Z">
         <row id="SJsonOptions" si="19685">
@@ -72861,6 +72862,11 @@ Chcete jej přesto lokalizovat?</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="JsonResourceSource" created="20200102T060958Z">
+        <row id="SI18NextDescription" si="22879" created="20210110T151349Z">
+          <value>i18next resource file</value>
+          <lang id="fi" rw="0" ex="1" time="20251106T165347Z" fuzzy="99.5">i18next-resurssitiedosto</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175351Z">Soubor se zdroji i18next</lang>
+        </row>
         <row id="Si18nextJsonFile" si="15876">
           <value>i18next JSON files</value>
           <lang id="fi" rw="0" ex="1" time="20251106T165349Z" fuzzy="99.5">i18next JSON-tiedostot</lang>
@@ -72914,11 +72920,6 @@ Chcete jej přesto lokalizovat?</lang>
           <lang id="fi" rw="0" ex="1" time="20251106T165358Z" fuzzy="99.5">Ngx-kääntää JSON-tiedostoja</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175351Z">Soubory Ngx translate JSON</lang>
         </row>
-        <row id="SI18NextDescription" si="22879" created="20210110T151349Z">
-          <value>i18next resource file</value>
-          <lang id="fi" rw="0" ex="1" time="20251106T165347Z" fuzzy="99.5">i18next-resurssitiedosto</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175351Z">Soubor se zdroji i18next</lang>
-        </row>
       </node>
       <node class="TWindowsStringNode" name="JsonSelectionNode" created="20200102T060958Z">
         <row id="SLocalize" si="19425">
@@ -72952,6 +72953,11 @@ Chcete jej přesto lokalizovat?</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="KeyMachineTranslatorDlg" created="20200102T060958Z">
+        <row id="SClickTest" si="16059">
+          <value>Enter key and click Test account button to get languages</value>
+          <lang id="fi" rw="0" ex="1" time="20251106T171946Z" fuzzy="99.5">Syötä avain ja napsauta Testaa tili -painiketta saadaksesi kielet</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175351Z">Zadejte klíč a klikněte na tlačítko Testovat účet abyste získali jazyky</lang>
+        </row>
         <row id="SConfirmTest" changed="20250106T095608Z" si="16060" created="20250106T095608Z" codep="1">
           <value>Test will use %d characters from your account.
 Do you want to continue?</value>
@@ -72975,11 +72981,6 @@ Are you sure that you want to close without testing first?</value>
 Oletko varma, että haluat sulkea sen testaamatta ensin?</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T193229Z">Ještě jste svůj účet nevyzkoušeli.
 Opravdu ho chcete uzavřít bez vyzkoušení?</lang>
-        </row>
-        <row id="SClickTest" si="16059">
-          <value>Enter key and click Test account button to get languages</value>
-          <lang id="fi" rw="0" ex="1" time="20251106T171946Z" fuzzy="99.5">Syötä avain ja napsauta Testaa tili -painiketta saadaksesi kielet</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175351Z">Zadejte klíč a klikněte na tlačítko Testovat účet abyste získali jazyky</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="LanguageIdEditFra" created="20200102T060958Z">
@@ -73554,6 +73555,11 @@ Stále chcete přidat sloupec pro %2:s?</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="LicenseOptionsFra" created="20200102T060958Z">
+        <row id="SEvaluationEnded" changed="20250106T095608Z" si="16878" scannedcomment="0: Date as string" created="20250106T095608Z" codep="1">
+          <value>Your evaluation period ended on %s</value>
+          <lang id="fi" rw="0" ex="1" time="20251107T040130Z" fuzzy="99.5">Kokeilujaksosi päättyi %s</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175357Z">Vaše zkušební období skončilo dne %s</lang>
+        </row>
         <row id="SSubsciptionEnds" changed="20250106T095608Z" si="16879" scannedcomment="0: Date as string" created="20250106T095608Z" codep="1">
           <value>You have free updates and support until your subscription ends on %s</value>
           <lang id="fi" rw="0" ex="1" time="20251107T041641Z" fuzzy="99.5">Saat ilmaisia päivityksiä ja tukea tilauksesi päättymiseen asti %s</lang>
@@ -73608,6 +73614,12 @@ Stále chcete přidat sloupec pro %2:s?</lang>
           <value>Your Basic Translator edition successfully registered.</value>
           <lang id="fi" rw="0" ex="1" time="20251107T041922Z" fuzzy="99.5">Basic Translator -versiosi rekisteröityminen onnistui.</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175358Z">Vaše edice Basic Translator byla úspěšně zaregistrována.</lang>
+        </row>
+        <row id="SEvaluate" changed="20220109T152819Z" si="16893">
+          <value>&amp;Evaluate</value>
+          <prev>If you want to start an evaluation period, select the edition and click Evaluate.</prev>
+          <lang id="fi" rw="0" ex="1" time="20251107T041832Z">&amp;Kokeile</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175239Z">&amp;Hodnotit</lang>
         </row>
         <row id="SExtendEvaluation" si="16894">
           <value>Extend &amp;evaluation</value>
@@ -73690,21 +73702,10 @@ Neobsahuje kontrolu pravopisu, překladovou paměť, strojový překlad, import 
           <lang id="fi" rw="0" ex="1" time="20251107T040120Z" fuzzy="99.5">Kokeilujakso päättyy %s</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175357Z">Zkušební období končí dne %s</lang>
         </row>
-        <row id="SEvaluationEnded" changed="20250106T095608Z" si="16878" scannedcomment="0: Date as string" created="20250106T095608Z" codep="1">
-          <value>Your evaluation period ended on %s</value>
-          <lang id="fi" rw="0" ex="1" time="20251107T040130Z" fuzzy="99.5">Kokeilujaksosi päättyi %s</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175357Z">Vaše zkušební období skončilo dne %s</lang>
-        </row>
         <row id="SExpiredEvaluation" si="23959" created="20221013T165528Z">
           <value>Your evaluation has expired</value>
           <lang id="fi" rw="0" ex="1" time="20251107T040447Z" fuzzy="99.5">Kokeilusi on vanhentunut</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175358Z">Vaše zkoušení vypršelo</lang>
-        </row>
-        <row id="SEvaluate" changed="20220109T152819Z" si="16893">
-          <value>&amp;Evaluate</value>
-          <prev>If you want to start an evaluation period, select the edition and click Evaluate.</prev>
-          <lang id="fi" rw="0" ex="1" time="20251107T041832Z">&amp;Kokeile</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175239Z">&amp;Hodnotit</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="LicenseTypes" created="20200102T060958Z">
@@ -73873,6 +73874,11 @@ Chcete pokračovat?</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="MachineTranslatorsFra" created="20200102T060958Z">
+        <row id="SDefaultFileName" si="16856">
+          <value>MachineTranslators</value>
+          <lang id="fi" rw="0" ex="1" time="20251107T042954Z" fuzzy="99.5">Konekäännösohjelmat</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175402Z">Strojové překladače</lang>
+        </row>
         <row id="SDisabled" si="16857">
           <value>Disabled</value>
           <lang id="fi" rw="0" ex="1" time="20251107T042956Z" fuzzy="99.5">Liikuntarajoitteinen</lang>
@@ -73892,11 +73898,6 @@ Chcete pokračovat?</lang>
           <value>Machine Translators File</value>
           <lang id="fi" rw="0" ex="1" time="20251107T043006Z" fuzzy="99.5">Konekäännöstiedosto</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175402Z">Soubor strojových překladačů</lang>
-        </row>
-        <row id="SDefaultFileName" si="16856">
-          <value>MachineTranslators</value>
-          <lang id="fi" rw="0" ex="1" time="20251107T042954Z" fuzzy="99.5">Konekäännösohjelmat</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175402Z">Strojové překladače</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="MagentoSource" created="20210110T150954Z">
@@ -73919,6 +73920,11 @@ Chcete pokračovat?</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="MainFrm" created="20200102T060958Z">
+        <row id="SDebugSourceCodeOriginalHint" si="16097">
+          <value>Show original data of the selected item as source code.</value>
+          <lang id="fi" rw="0" ex="1" time="20251107T044431Z" fuzzy="99.5">Näytä valitun kohteen alkuperäiset tiedot lähdekoodina.</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175402Z">Zobrazit původní data vybrané položky jako zdrojový kód.</lang>
+        </row>
         <row id="SDebugSourceCodeLocalizedHint" si="16098">
           <value>Show localized data of the selected item as source code.</value>
           <lang id="fi" rw="0" ex="1" time="20251107T044432Z" fuzzy="99.5">Näytä valitun kohteen lokalisoidut tiedot lähdekoodina.</lang>
@@ -74013,6 +74019,11 @@ Chcete jej znovu načíst?</lang>
           <lang id="fi" rw="0" ex="1" time="20261003T125103Z">Tiedosto "%s" ei ole Multilizer 5 tai 6 -projektitiedosto.</lang>
           <lang id="cs" st="3" invalidated="1" rw="0" ex="1" time="20260511T175402Z">soubor „%s“ není projektový soubor aplikace Multilizer 6.</lang>
         </row>
+        <row id="SDataMakeConsistent" si="16115">
+          <value>Make translations consistent</value>
+          <lang id="fi" rw="0" ex="1" time="20251108T113616Z" fuzzy="99.5">Tee käännöksistä johdonmukaisia</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175402Z">Zajistit konzistentnost překladů</lang>
+        </row>
         <row id="SDataMakeConsistentHint" si="16116">
           <value>Merge translations in one or more projects consistent.</value>
           <lang id="fi" rw="0" ex="1" time="20251108T113618Z" fuzzy="99.5">Yhdistä yhden tai useamman projektin käännökset johdonmukaisesti.</lang>
@@ -74086,10 +74097,10 @@ Chcete jej znovu načíst?</lang>
           <lang id="fi" rw="0" ex="1" time="20251107T044429Z" fuzzy="99.5">Vertaa valitun kohteen alkuperäisiä ja lokalisoituja tietoja heksadesimaalivedoksena.</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175402Z">Zobrazit původní i lokalizovaná data vybrané položky jako hexadecimální výpis.</lang>
         </row>
-        <row id="SDebugSourceCodeOriginalHint" si="16097">
-          <value>Show original data of the selected item as source code.</value>
-          <lang id="fi" rw="0" ex="1" time="20251107T044431Z" fuzzy="99.5">Näytä valitun kohteen alkuperäiset tiedot lähdekoodina.</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175402Z">Zobrazit původní data vybrané položky jako zdrojový kód.</lang>
+        <row id="STranslationPlayMediaHint" si="16153">
+          <value>Play the selected audio/video-media.</value>
+          <lang id="fi" rw="0" ex="1" time="20251108T113639Z" fuzzy="99.5">Toista valittu ääni-/videotiedosto.</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175403Z">Přehrát vybrané audio/video médium.</lang>
         </row>
         <row id="STranslationFix" si="24274" created="20221115T235310Z">
           <value>Fix</value>
@@ -74166,10 +74177,10 @@ Chcete jej znovu načíst?</lang>
           <lang id="fi" rw="0" ex="1" time="20251108T113613Z" fuzzy="99.5">Yhdistä lähteet toisesta projektitiedostosta.</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175402Z">Sloučit zdroje z jiného projektového souboru.</lang>
         </row>
-        <row id="SDataMakeConsistent" si="16115">
-          <value>Make translations consistent</value>
-          <lang id="fi" rw="0" ex="1" time="20251108T113616Z" fuzzy="99.5">Tee käännöksistä johdonmukaisia</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175402Z">Zajistit konzistentnost překladů</lang>
+        <row id="STranslationNextUncompletedHint" si="25038" created="20241008T041721Z">
+          <value>Move to the next uncompleted translation.</value>
+          <lang id="fi" rw="0" ex="1" time="20251108T113702Z" fuzzy="99.5">Siirry seuraavaan keskeneräiseen käännökseen.</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175403Z">Přesun na další nedokončený překlad.</lang>
         </row>
         <row id="STranslationPropertiesDots" si="16173">
           <value>Translation Properties...</value>
@@ -74246,10 +74257,10 @@ Chcete jej znovu načíst?</lang>
           <lang id="fi" rw="0" ex="1" time="20251108T113638Z" fuzzy="99.5">Vapauta linkki käännöstiedostoon.</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175403Z">Uvolnit odkaz na soubor s překladem.</lang>
         </row>
-        <row id="STranslationPlayMediaHint" si="16153">
-          <value>Play the selected audio/video-media.</value>
-          <lang id="fi" rw="0" ex="1" time="20251108T113639Z" fuzzy="99.5">Toista valittu ääni-/videotiedosto.</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175403Z">Přehrát vybrané audio/video médium.</lang>
+        <row id="SRowMaxCharactersDotsHint" si="16165">
+          <value>Set maximum width in characters of a translation.</value>
+          <lang id="fi" rw="0" ex="1" time="20251108T113808Z" fuzzy="99.5">Aseta käännöksen enimmäisleveys merkkeinä.</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175403Z">Nastavit maximální šířku překladu ve znacích.</lang>
         </row>
         <row id="SRowMaxPixelsDotsHint" si="16166">
           <value>Set maximum width in pixels of a translation.</value>
@@ -74328,10 +74339,10 @@ Chcete jej znovu načíst?</lang>
           <lang id="fi" rw="0" ex="1" time="20251108T113700Z" fuzzy="99.5">Siirry seuraavaan keskeneräiseen</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175403Z">Přesun na další nekompletní</lang>
         </row>
-        <row id="STranslationNextUncompletedHint" si="25038" created="20241008T041721Z">
-          <value>Move to the next uncompleted translation.</value>
-          <lang id="fi" rw="0" ex="1" time="20251108T113702Z" fuzzy="99.5">Siirry seuraavaan keskeneräiseen käännökseen.</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175403Z">Přesun na další nedokončený překlad.</lang>
+        <row id="SItemCustomFontHint" si="16183">
+          <value>Edit the custom font of the selected node.</value>
+          <lang id="fi" rw="0" ex="1" time="20251108T113829Z" fuzzy="99.5">Muokkaa valitun solmun mukautettua fonttia.</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175403Z">Upravit vlastní písmo vybrané vazby.</lang>
         </row>
         <row id="SItemStatisticsReport" si="16184">
           <value>Statistics Report</value>
@@ -74408,10 +74419,10 @@ Chcete jej znovu načíst?</lang>
           <lang id="fi" rw="0" ex="1" time="20251108T113757Z" fuzzy="99.5">Merkitse valitut rivit.</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175403Z">Označení vybraných řádků.</lang>
         </row>
-        <row id="SRowMaxCharactersDotsHint" si="16165">
-          <value>Set maximum width in characters of a translation.</value>
-          <lang id="fi" rw="0" ex="1" time="20251108T113808Z" fuzzy="99.5">Aseta käännöksen enimmäisleveys merkkeinä.</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175403Z">Nastavit maximální šířku překladu ve znacích.</lang>
+        <row id="SSourceRunOriginalHint" si="16199">
+          <value>Run original application.</value>
+          <lang id="fi" rw="0" ex="1" time="20251108T113905Z" fuzzy="99.5">Suorita alkuperäinen sovellus.</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175403Z">Spustit originální aplikaci.</lang>
         </row>
         <row id="SSourceRunLocalized" si="16200">
           <value>Run Localized</value>
@@ -74488,10 +74499,10 @@ Chcete jej znovu načíst?</lang>
           <lang id="fi" rw="0" ex="1" time="20251108T113828Z" fuzzy="99.5">Muokkaa valitun solmun kommenttia.</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175403Z">Upravit komentář vybrané vazby.</lang>
         </row>
-        <row id="SItemCustomFontHint" si="16183">
-          <value>Edit the custom font of the selected node.</value>
-          <lang id="fi" rw="0" ex="1" time="20251108T113829Z" fuzzy="99.5">Muokkaa valitun solmun mukautettua fonttia.</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175403Z">Upravit vlastní písmo vybrané vazby.</lang>
+        <row id="SProjectAddFileSourceHint" si="16219">
+          <value>Add new file source into project.</value>
+          <lang id="fi" rw="0" ex="1" time="20251108T113923Z" fuzzy="99.5">Lisää uusi tiedostolähde projektiin.</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T202445Z">Přidat nový zdrojový soubor do projektu.</lang>
         </row>
         <row id="SProjectAddDatabaseSource" si="16220">
           <value>Add Database Source...</value>
@@ -74570,10 +74581,10 @@ Chcete jej znovu načíst?</lang>
           <lang id="fi" rw="0" ex="1" time="20251108T113904Z" fuzzy="99.5">Suorita alkuperäinen</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175403Z">Spustit originál</lang>
         </row>
-        <row id="SSourceRunOriginalHint" si="16199">
-          <value>Run original application.</value>
-          <lang id="fi" rw="0" ex="1" time="20251108T113905Z" fuzzy="99.5">Suorita alkuperäinen sovellus.</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175403Z">Spustit originální aplikaci.</lang>
+        <row id="SProjectClearChangedStatus" changed="20221106T160906Z" si="16210">
+          <value>Clear Value Changed Status</value>
+          <lang id="fi" rw="0" ex="1" time="20251104T141232Z">Tyhjennä arvon muuttunut tila</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175403Z">Vymazat stav změněné hodnoty</lang>
         </row>
         <row id="SProjectClearChangedStatusHint" changed="20221106T160906Z" si="16211">
           <value>Clear value changed status.</value>
@@ -74650,10 +74661,10 @@ Chcete jej znovu načíst?</lang>
           <lang id="fi" rw="0" ex="1" time="20251108T113921Z" fuzzy="99.5">Lisää tiedostolähde...</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T202440Z">Přidat zdrojový soubor...</lang>
         </row>
-        <row id="SProjectAddFileSourceHint" si="16219">
-          <value>Add new file source into project.</value>
-          <lang id="fi" rw="0" ex="1" time="20251108T113923Z" fuzzy="99.5">Lisää uusi tiedostolähde projektiin.</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T202445Z">Přidat nový zdrojový soubor do projektu.</lang>
+        <row id="SProjectPropertiesHint" si="16226">
+          <value>Edit project options.</value>
+          <lang id="fi" rw="0" ex="1" time="20251108T114259Z">Muokkaa projektin asetuksia.</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175403Z">Upravit možnosti projektu.</lang>
         </row>
         <row id="SProjectScanHint" si="16227">
           <value>Scan source files.</value>
@@ -74730,10 +74741,10 @@ Chcete jej znovu načíst?</lang>
           <lang id="fi" rw="0" ex="1" time="20251108T113940Z" fuzzy="99.5">Tyhjennä uusi tila.</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175403Z">Vymazat nový stav.</lang>
         </row>
-        <row id="SProjectClearChangedStatus" changed="20221106T160906Z" si="16210">
-          <value>Clear Value Changed Status</value>
-          <lang id="fi" rw="0" ex="1" time="20251104T141232Z">Tyhjennä arvon muuttunut tila</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175403Z">Vymazat stav změněné hodnoty</lang>
+        <row id="SFilterTimeHint" si="16249">
+          <value>Edit time filters.</value>
+          <lang id="fi" rw="0" ex="1" time="20251108T114242Z" fuzzy="99.5">Muokkaa aikasuodattimia.</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175404Z">Upravit časové filtry.</lang>
         </row>
         <row id="SFilterCompositeFormatStringHint" si="23945" created="20221013T165528Z">
           <value>Edit composite format string filters.</value>
@@ -74811,10 +74822,10 @@ Chcete jej znovu načíst?</lang>
           <lang id="fi" rw="0" time="20260705T134433Z" fuzzy="99.5">Tuo käännöksiä pilvestä.</lang>
           <lang id="cs" st="4" rw="0" time="20260825T125616Z">Importovat překlady z cloudu.</lang>
         </row>
-        <row id="SProjectPropertiesHint" si="16226">
-          <value>Edit project options.</value>
-          <lang id="fi" rw="0" ex="1" time="20251108T114259Z">Muokkaa projektin asetuksia.</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175403Z">Upravit možnosti projektu.</lang>
+        <row id="SValidationTranslationsLiveSettingsHint" si="16265">
+          <value>Edit translated real-time validation settings.</value>
+          <lang id="fi" rw="0" ex="1" time="20251108T114259Z">Muokkaa käännettyjä reaaliaikaisen vahvistuksen asetuksia.</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175404Z">Upravte nastavení ověřování v reálném čase.</lang>
         </row>
         <row id="SValidationFixHint" si="16266">
           <value>Fix the selected validation violation.</value>
@@ -74891,10 +74902,10 @@ Chcete jej znovu načíst?</lang>
           <lang id="fi" rw="0" ex="1" time="20251108T113948Z" fuzzy="99.5">Muokkaa tekstisuodattimia.</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175404Z">Upravit textové filtry.</lang>
         </row>
-        <row id="SFilterTimeHint" si="16249">
-          <value>Edit time filters.</value>
-          <lang id="fi" rw="0" ex="1" time="20251108T114242Z" fuzzy="99.5">Muokkaa aikasuodattimia.</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175404Z">Upravit časové filtry.</lang>
+        <row id="SSelectAllHint" si="16282">
+          <value>Select all cells in the grid.</value>
+          <lang id="fi" rw="0" ex="1" time="20251108T114259Z">Valitse kaikki ruudukon solut.</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175404Z">Vybrat všechny buňky v mřížce.</lang>
         </row>
         <row id="SViewWorkspaceGridHint" si="16283">
           <value>Show only grid.</value>
@@ -74973,10 +74984,10 @@ Chcete jej znovu načíst?</lang>
           <lang id="fi" rw="0" ex="1" time="20251108T114259Z">Muokkaa käännettyjen erävalidointien asetuksia.</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175404Z">Upravit nastavení ověřování přeložených dávek.</lang>
         </row>
-        <row id="SValidationTranslationsLiveSettingsHint" si="16265">
-          <value>Edit translated real-time validation settings.</value>
-          <lang id="fi" rw="0" ex="1" time="20251108T114259Z">Muokkaa käännettyjä reaaliaikaisen vahvistuksen asetuksia.</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175404Z">Upravte nastavení ověřování v reálném čase.</lang>
+        <row id="SEditCopyHint" si="16300">
+          <value>Copy the selection and put it on the Clipboard.</value>
+          <lang id="fi" rw="0" ex="1" time="20251108T114259Z">Kopioi valinta ja lisää se leikepöydälle.</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175404Z">Kopírovat výběr a vložit do schránky.</lang>
         </row>
         <row id="SEditPasteHint" si="16301">
           <value>Paste the contents of the Clipboard.</value>
@@ -75053,10 +75064,10 @@ Chcete jej znovu načíst?</lang>
           <lang id="fi" rw="0" ex="1" time="20251108T114259Z">Valitse rivi ruudukosta.</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175404Z">Výběr řádku v mřížce.</lang>
         </row>
-        <row id="SSelectAllHint" si="16282">
-          <value>Select all cells in the grid.</value>
-          <lang id="fi" rw="0" ex="1" time="20251108T114259Z">Valitse kaikki ruudukon solut.</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175404Z">Vybrat všechny buňky v mřížce.</lang>
+        <row id="SFileHelpHint" si="16316">
+          <value>Get help using Soluling.</value>
+          <lang id="fi" rw="0" ex="1" time="20251108T114300Z">Hanki apua Solulingin käyttöön.</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175404Z">Získat nápovědu k používání Soluling.</lang>
         </row>
         <row id="SFileImageSampleViewer" si="16317">
           <value>Image Sample Viewer</value>
@@ -75133,10 +75144,10 @@ Chcete jej znovu načíst?</lang>
           <lang id="fi" rw="0" ex="1" time="20251108T114259Z">Leikkaa valinta ruudukosta ja lisää se leikepöydälle.</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175404Z">Vyjmout výběr z mřížky a vložit do schránky.</lang>
         </row>
-        <row id="SEditCopyHint" si="16300">
-          <value>Copy the selection and put it on the Clipboard.</value>
-          <lang id="fi" rw="0" ex="1" time="20251108T114259Z">Kopioi valinta ja lisää se leikepöydälle.</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175404Z">Kopírovat výběr a vložit do schránky.</lang>
+        <row id="SSelectLastVisitedNodeHint" si="24234" created="20221108T224322Z">
+          <value>Select the last visited node in the project tree.</value>
+          <lang id="fi" rw="0" ex="1" time="20251108T114300Z">Valitse projektipuusta viimeksi vierailtu solmu.</lang>
+          <lang id="cs" st="4" rw="0" ex="1" time="20260914T130527Z">Vyberte poslední navštívenou vazbu ve struktuře projektu.</lang>
         </row>
         <row id="SSelectPreviousNode" si="24235" created="20221108T224322Z">
           <value>Select previous node</value>
@@ -75213,10 +75224,10 @@ Chcete jej znovu načíst?</lang>
           <lang id="fi" rw="0" ex="1" time="20251108T114300Z">Soluling-apu</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175404Z">Nápověda Solulingu</lang>
         </row>
-        <row id="SFileHelpHint" si="16316">
-          <value>Get help using Soluling.</value>
-          <lang id="fi" rw="0" ex="1" time="20251108T114300Z">Hanki apua Solulingin käyttöön.</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175404Z">Získat nápovědu k používání Soluling.</lang>
+        <row id="SFilterTranslationOrigin" si="16322">
+          <value>Translation Origins</value>
+          <lang id="fi" rw="0" ex="1" time="20251106T052930Z">Käännösten alkuperä</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175342Z">Filtrování podle původu překladu</lang>
         </row>
         <row id="SFilterTranslationOriginHint" si="16323">
           <value>Filter by translation origins.</value>
@@ -75294,10 +75305,10 @@ Chcete jej znovu načíst?</lang>
           <lang id="fi" rw="0" ex="1" time="20251108T114300Z">Valitse viimeksi vierailtu solmu</lang>
           <lang id="cs" st="4" rw="0" ex="1" time="20260720T131902Z">Vybrat naposledy navštívenou vazbu</lang>
         </row>
-        <row id="SSelectLastVisitedNodeHint" si="24234" created="20221108T224322Z">
-          <value>Select the last visited node in the project tree.</value>
-          <lang id="fi" rw="0" ex="1" time="20251108T114300Z">Valitse projektipuusta viimeksi vierailtu solmu.</lang>
-          <lang id="cs" st="4" rw="0" ex="1" time="20260914T130527Z">Vyberte poslední navštívenou vazbu ve struktuře projektu.</lang>
+        <row id="SRowStatusHint" si="16338">
+          <value>Set the row status of the selected row.</value>
+          <lang id="fi" rw="0" ex="1" time="20251108T114300Z">Aseta valitun rivin tila.</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175404Z">Nastavení stavu řádku vybraného řádku.</lang>
         </row>
         <row id="STranslationStatus" si="16339">
           <value>Status</value>
@@ -75374,10 +75385,10 @@ Chcete jej znovu načíst?</lang>
           <lang id="fi" rw="0" ex="1" time="20251105T154926Z" fuzzy="99.5">Suodata käännösten tarkistustilojen mukaan.</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175404Z">Originál překladu.</lang>
         </row>
-        <row id="SFilterTranslationOrigin" si="16322">
-          <value>Translation Origins</value>
-          <lang id="fi" rw="0" ex="1" time="20251106T052930Z">Käännösten alkuperä</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175342Z">Filtrování podle původu překladu</lang>
+        <row id="SImportExportTranslate" si="26006" created="20250110T090535Z">
+          <value>Import, Export and Translate</value>
+          <lang id="fi" rw="0" ex="1" time="20251108T114300Z">Tuo, vie ja käännä</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175404Z">Import, export a překlad</lang>
         </row>
         <row id="SPseudoTranslations" si="16355">
           <value>Pseudo Translations</value>
@@ -75454,10 +75465,10 @@ Chcete jej znovu načíst?</lang>
           <lang id="fi" rw="0" ex="1" time="20221108T212533Z">Tila</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175255Z">Stav</lang>
         </row>
-        <row id="SRowStatusHint" si="16338">
-          <value>Set the row status of the selected row.</value>
-          <lang id="fi" rw="0" ex="1" time="20251108T114300Z">Aseta valitun rivin tila.</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175404Z">Nastavení stavu řádku vybraného řádku.</lang>
+        <row id="SSourceOptions" si="16371">
+          <value>Source Options</value>
+          <lang id="fi" rw="0" ex="1" time="20251108T114301Z">Lähdeasetukset</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175405Z">Možnosti zdroje</lang>
         </row>
         <row id="SNodeOptions" si="16372">
           <value>Node Options</value>
@@ -75534,10 +75545,10 @@ Chcete jej znovu načíst?</lang>
           <lang id="fi" rw="0" ex="1" time="20230317T204056Z">Ruudukkosuodatin</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175404Z">Filtr mřížky</lang>
         </row>
-        <row id="SImportExportTranslate" si="26006" created="20250110T090535Z">
-          <value>Import, Export and Translate</value>
-          <lang id="fi" rw="0" ex="1" time="20251108T114300Z">Tuo, vie ja käännä</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175404Z">Import, export a překlad</lang>
+        <row id="SCouldNotSaveFile" changed="20250106T095608Z" si="22882" scannedcomment="0: file name" created="20250106T095608Z" codep="1">
+          <value>Could not save "%s" file. Try to save to a different location.</value>
+          <lang id="fi" rw="0" ex="1" time="20251108T114301Z">Tiedostoa "%s" ei voitu tallentaa. Yritä tallentaa eri sijaintiin.</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175405Z">Nelze uložit soubor „%s“. Zkuste uložit na jiné místo.</lang>
         </row>
         <row id="SFileNotFound" si="42842" created="20261005T152933Z" st="0" codep="1">
           <value>File "%s" does not exist.</value>
@@ -75622,11 +75633,6 @@ Až budete hotovi, klikněte na tlačítko „Nahrát do cloudu“, abyste přel
           <lang id="fi" rw="0" ex="1" time="20251108T114301Z">Projektivaihtoehdot</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175405Z">Možnosti projektu</lang>
         </row>
-        <row id="SSourceOptions" si="16371">
-          <value>Source Options</value>
-          <lang id="fi" rw="0" ex="1" time="20251108T114301Z">Lähdeasetukset</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175405Z">Možnosti zdroje</lang>
-        </row>
         <row id="SExcludeByOriginal" si="16395">
           <value>Exclude by Original...</value>
           <lang id="fi" rw="0" ex="1" time="20251108T114301Z">Sulje pois alkuperäisen mukaan...</lang>
@@ -75671,11 +75677,6 @@ Až budete hotovi, klikněte na tlačítko „Nahrát do cloudu“, abyste přel
           <value>Restore row to uneditable</value>
           <lang id="fi" rw="0" ex="1" time="20251108T114301Z">Palauta rivi muokattavaksi kelpaamattomaksi</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175404Z">Obnovit řádky na neupravitelné</lang>
-        </row>
-        <row id="SCouldNotSaveFile" changed="20250106T095608Z" si="22882" scannedcomment="0: file name" created="20250106T095608Z" codep="1">
-          <value>Could not save "%s" file. Try to save to a different location.</value>
-          <lang id="fi" rw="0" ex="1" time="20251108T114301Z">Tiedostoa "%s" ei voitu tallentaa. Yritä tallentaa eri sijaintiin.</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175405Z">Nelze uložit soubor „%s“. Zkuste uložit na jiné místo.</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="MainRibbon" created="20200102T060958Z">
@@ -80862,6 +80863,11 @@ Zapněte připojení k internetu a restartujte počítač nebo dokončete aktiva
         </row>
       </node>
       <node class="TWindowsStringNode" name="NtMultiLanguage" created="20200102T060958Z">
+        <row id="SUnknownCodePage" si="15900">
+          <value>Unknown code page</value>
+          <lang id="fi" rw="0" ex="1" time="20251108T144712Z" fuzzy="99.5">Tuntematon koodisivu</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175422Z">Stránka s neznámým kódem</lang>
+        </row>
         <row id="SCouldNotInitializeConverter" si="15898">
           <value>Could not initialize converter</value>
           <lang id="fi" rw="0" ex="1" time="20251108T144710Z" fuzzy="99.5">Muuntimen alustaminen epäonnistui</lang>
@@ -80871,11 +80877,6 @@ Zapněte připojení k internetu a restartujte počítač nebo dokončete aktiva
           <value>Could not convert the string</value>
           <lang id="fi" rw="0" ex="1" time="20251108T144711Z" fuzzy="99.5">Merkkijonoa ei voitu muuntaa</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175422Z">Nepodařilo se převést řetězec</lang>
-        </row>
-        <row id="SUnknownCodePage" si="15900">
-          <value>Unknown code page</value>
-          <lang id="fi" rw="0" ex="1" time="20251108T144712Z" fuzzy="99.5">Tuntematon koodisivu</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175422Z">Stránka s neznámým kódem</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="NtPasswordDlg" created="20200102T060958Z">
@@ -82678,6 +82679,11 @@ Otevřete soubor v aplikaci Excel a uložte jej znovu jako XLS pro Excel 97-XP n
       </node>
       <node class="TWindowsStringNode" name="OOLEStorage" excluded="1"/>
       <node class="TWindowsStringNode" name="OpenCloudProjectDlg" created="20260702T080154Z" st="0">
+        <row id="SNotStarted" si="42772" st="0">
+          <value>Not started</value>
+          <lang id="fi" rw="0" time="20260705T134502Z" fuzzy="99.5">Ei aloitettu</lang>
+          <lang id="cs" st="4" rw="0" time="20260825T125704Z">Nespuštěno</lang>
+        </row>
         <row id="SLogOut" si="42773" st="0">
           <value>Log &amp;out</value>
           <lang id="fi" rw="0" time="20260705T134503Z" fuzzy="100">Kirjaudu ul&amp;os</lang>
@@ -82692,11 +82698,6 @@ Otevřete soubor v aplikaci Excel a uložte jej znovu jako XLS pro Excel 97-XP n
           <value>Started</value>
           <lang id="fi" rw="0" time="20260705T134500Z" fuzzy="99.5">Aloitettu</lang>
           <lang id="cs" st="4" rw="0" time="20260825T125704Z">Spuštěno</lang>
-        </row>
-        <row id="SNotStarted" si="42772" st="0">
-          <value>Not started</value>
-          <lang id="fi" rw="0" time="20260705T134502Z" fuzzy="99.5">Ei aloitettu</lang>
-          <lang id="cs" st="4" rw="0" time="20260825T125704Z">Nespuštěno</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="OpenOfficeDictionaryDlg" created="20200102T060958Z">
@@ -82738,6 +82739,16 @@ Otevřete soubor v aplikaci Excel a uložte jej znovu jako XLS pro Excel 97-XP n
         </row>
       </node>
       <node class="TWindowsStringNode" name="OptionsTree" created="20200102T060958Z">
+        <row id="SViewsHint" si="16764">
+          <value>Views.</value>
+          <lang id="fi" rw="0" ex="1" time="20251109T115358Z">Näkymät.</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175427Z">Zobrazit.</lang>
+        </row>
+        <row id="STreeHint" si="16780">
+          <value>Tree.</value>
+          <lang id="fi" rw="0" ex="1" time="20251109T115358Z">Puu.</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175427Z">Struktura.</lang>
+        </row>
         <row id="STreeDisplay" si="16781">
           <value>Display</value>
           <lang id="fi" rw="0" ex="1" time="20251109T115359Z">Näyttö</lang>
@@ -82813,10 +82824,10 @@ Otevřete soubor v aplikaci Excel a uložte jej znovu jako XLS pro Excel 97-XP n
           <lang id="fi" rw="0" ex="1" time="20251109T115358Z">Näyttökerrat</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175427Z">Zobrazit</lang>
         </row>
-        <row id="SViewsHint" si="16764">
-          <value>Views.</value>
-          <lang id="fi" rw="0" ex="1" time="20251109T115358Z">Näkymät.</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175427Z">Zobrazit.</lang>
+        <row id="STranslation" si="16796">
+          <value>Translation</value>
+          <lang id="fi" rw="0" ex="1" time="20230317T135313Z">Käännös</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175255Z">Překlady</lang>
         </row>
         <row id="STranslationHint" si="16797">
           <value>Local translation services that help you to translate your project.</value>
@@ -82893,10 +82904,10 @@ Otevřete soubor v aplikaci Excel a uložte jej znovu jako XLS pro Excel 97-XP n
           <lang id="fi" rw="0" ex="1" time="20251109T115358Z">Puu</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175427Z">Struktura</lang>
         </row>
-        <row id="STreeHint" si="16780">
-          <value>Tree.</value>
-          <lang id="fi" rw="0" ex="1" time="20251109T115358Z">Puu.</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175427Z">Struktura.</lang>
+        <row id="SExcludedOriginalsHint" si="16812">
+          <value>Excluded originals.</value>
+          <lang id="fi" rw="0" ex="1" time="20251105T052549Z" fuzzy="99.5">Poissuljetut alkuperäiset.</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175428Z">Vyloučené originály.</lang>
         </row>
         <row id="SSegmentationHint" si="16813">
           <value>Segmentation.</value>
@@ -82973,10 +82984,10 @@ Otevřete soubor v aplikaci Excel a uložte jej znovu jako XLS pro Excel 97-XP n
           <lang id="fi" rw="0" ex="1" time="20251109T115359Z">Tekstin määritelmät.</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175427Z">Definice textu.</lang>
         </row>
-        <row id="STranslation" si="16796">
-          <value>Translation</value>
-          <lang id="fi" rw="0" ex="1" time="20230317T135313Z">Käännös</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175255Z">Překlady</lang>
+        <row id="SMessagesHint" si="23395" created="20211119T123929Z">
+          <value>Messages</value>
+          <lang id="fi" rw="0" ex="1" time="20251109T115359Z">Viestit</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175428Z">Zprávy</lang>
         </row>
         <row id="SOutputMessages" si="16831">
           <value>Output messages</value>
@@ -83053,11 +83064,6 @@ Otevřete soubor v aplikaci Excel a uložte jej znovu jako XLS pro Excel 97-XP n
           <lang id="fi" rw="0" ex="1" time="20251105T051550Z">Poissuljetut alkuperäiset</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175428Z">Vyloučené originály</lang>
         </row>
-        <row id="SExcludedOriginalsHint" si="16812">
-          <value>Excluded originals.</value>
-          <lang id="fi" rw="0" ex="1" time="20251105T052549Z" fuzzy="99.5">Poissuljetut alkuperäiset.</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175428Z">Vyloučené originály.</lang>
-        </row>
         <row id="SPlatforms" si="16826">
           <value>Platforms</value>
           <lang id="fi" rw="0" ex="1" time="20251109T115359Z">Alustat</lang>
@@ -83104,11 +83110,6 @@ Otevřete soubor v aplikaci Excel a uložte jej znovu jako XLS pro Excel 97-XP n
           <lang id="cs" rw="0" ex="1" time="20260511T175428Z">Dokončit offline instalaci tohoto nebo jiného počítače.</lang>
         </row>
         <row id="SMessages" si="23394" created="20211119T123929Z">
-          <value>Messages</value>
-          <lang id="fi" rw="0" ex="1" time="20251109T115359Z">Viestit</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175428Z">Zprávy</lang>
-        </row>
-        <row id="SMessagesHint" si="23395" created="20211119T123929Z">
           <value>Messages</value>
           <lang id="fi" rw="0" ex="1" time="20251109T115359Z">Viestit</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175428Z">Zprávy</lang>
@@ -83896,15 +83897,15 @@ mutta ovat eri prosessori-, käyttöjärjestelmä- tai käännösmäärityksiä 
         </row>
       </node>
       <node class="TWindowsStringNode" name="PowerPointSource" created="20200102T060958Z">
-        <row id="SDescription" si="15866">
-          <value>PowerPoint file</value>
-          <lang id="fi" rw="0" ex="1" time="20251109T164943Z" fuzzy="99.5">PowerPoint-tiedosto</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175431Z">Soubor PowerPoint</lang>
-        </row>
         <row id="SPptxFiles" si="15867">
           <value>PowerPoint files</value>
           <lang id="fi" rw="0" ex="1" time="20251109T164945Z" fuzzy="99.5">PowerPoint-tiedostot</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175431Z">Soubory aplikace PowerPoint</lang>
+        </row>
+        <row id="SDescription" si="15866">
+          <value>PowerPoint file</value>
+          <lang id="fi" rw="0" ex="1" time="20251109T164943Z" fuzzy="99.5">PowerPoint-tiedosto</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175431Z">Soubor PowerPoint</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="ProgressFra" created="20200102T060958Z">
@@ -83986,6 +83987,11 @@ mutta ovat eri prosessori-, käyttöjärjestelmä- tai käännösmäärityksiä 
         </row>
       </node>
       <node class="TWindowsStringNode" name="Project" created="20200102T060958Z">
+        <row id="SUnusedNodePlural" changed="20250106T095608Z" si="16521" created="20250106T095608Z" codep="1">
+          <value>%d unused nodes</value>
+          <lang id="fi" rw="0" ex="1" time="20251109T165411Z" fuzzy="99.5">%d käyttämätöntä solmua</lang>
+          <lang id="cs" st="4" rw="0" ex="1" time="20260928T141255Z">%d nepoužívaných vazeb</lang>
+        </row>
         <row id="SChangedNodeData" changed="20250106T095608Z" si="16522" created="20250106T095608Z" codep="1">
           <value>Raw data of node %s has been changed</value>
           <lang id="fi" rw="0" ex="1" time="20251109T165412Z" fuzzy="99.5">Solmun %s raakadataa on muutettu</lang>
@@ -84077,6 +84083,11 @@ mutta ovat eri prosessori-, käyttöjärjestelmä- tai käännösmäärityksiä 
           <lang id="fi" rw="0" ex="1" time="20251109T165357Z" fuzzy="99.5">Linkitettyä käännöstiedostoa ei ole olemassa</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175432Z">Propojený překladový soubor neexistuje</lang>
         </row>
+        <row id="SRemoveUnusedItem" si="39280" created="20251119T125640Z" codep="1">
+          <value>Removing unused item "%s" that has no translations</value>
+          <lang id="fi" rw="0" ex="1" time="20251119T133010Z" fuzzy="99.5">Poistetaan käyttämätöntä kohdetta "%s", jolla ei ole käännöksiä</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175432Z">Odstraňování nepoužívané položky „%s“ která nemá žádné překlady</lang>
+        </row>
         <row id="SClearAndRemoveAll" si="16539">
           <value>Clear all statuses and removing unused items</value>
           <lang id="fi" rw="0" ex="1" time="20251109T165445Z" fuzzy="99.5">Tyhjennä kaikki tilat ja poista käyttämättömät tuotteet</lang>
@@ -84164,10 +84175,10 @@ Chcete projekt přesto uložit?</lang>
           <lang id="fi" rw="0" ex="1" time="20251109T165410Z" fuzzy="99.5">%d muutettua solmua</lang>
           <lang id="cs" st="4" rw="0" ex="1" time="20260928T141215Z">%d změněných vazeb</lang>
         </row>
-        <row id="SUnusedNodePlural" changed="20250106T095608Z" si="16521" created="20250106T095608Z" codep="1">
-          <value>%d unused nodes</value>
-          <lang id="fi" rw="0" ex="1" time="20251109T165411Z" fuzzy="99.5">%d käyttämätöntä solmua</lang>
-          <lang id="cs" st="4" rw="0" ex="1" time="20260928T141255Z">%d nepoužívaných vazeb</lang>
+        <row id="SAddSqlDatabaseSourceDots" si="16559">
+          <value>Add SQL Database Source...</value>
+          <lang id="fi" rw="0" ex="1" time="20251109T165531Z" fuzzy="99.5">Lisää SQL-tietokantalähde...</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T202243Z">Přidat zdrojovou databázi SQL...</lang>
         </row>
         <row id="SAddNoSqlDatabaseSourceDots" si="16528">
           <value>Add NoSQL Database Source...</value>
@@ -84244,10 +84255,10 @@ Chcete projekt přesto uložit?</lang>
           <lang id="fi" rw="0" ex="1" time="20251109T165444Z" fuzzy="99.5">Tarkista käännetyt rivit, jotka haluat poistaa</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175432Z">Zkontrolujte přeložené řádky které chcete odstranit</lang>
         </row>
-        <row id="SRemoveUnusedItem" si="39280" created="20251119T125640Z" codep="1">
-          <value>Removing unused item "%s" that has no translations</value>
-          <lang id="fi" rw="0" ex="1" time="20251119T133010Z" fuzzy="99.5">Poistetaan käyttämätöntä kohdetta "%s", jolla ei ole käännöksiä</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175432Z">Odstraňování nepoužívané položky „%s“ která nemá žádné překlady</lang>
+        <row id="SBuildSourceAll" si="39356" created="20260302T160526Z">
+          <value>Build All</value>
+          <lang id="fi" rw="0" ex="1" time="20261113T052737Z" fuzzy="99.5">Koosta kaikki</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175432Z">Vytvořit vše</lang>
         </row>
         <row id="SRemoveSource" changed="20240504T141930Z" si="16551" created="20220109T153525Z">
           <value>Remove Source</value>
@@ -84325,10 +84336,10 @@ Chcete projekt přesto uložit?</lang>
           <lang id="fi" rw="0" ex="1" time="20251109T165517Z" fuzzy="99.5">Lisää hakemistolähde...</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T202231Z">Přidat zdrojovou složku...</lang>
         </row>
-        <row id="SAddSqlDatabaseSourceDots" si="16559">
-          <value>Add SQL Database Source...</value>
-          <lang id="fi" rw="0" ex="1" time="20251109T165531Z" fuzzy="99.5">Lisää SQL-tietokantalähde...</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T202243Z">Přidat zdrojovou databázi SQL...</lang>
+        <row id="SComponentRulesExistsImageHint" si="16570">
+          <value>Component rules exits</value>
+          <lang id="fi" rw="0" ex="1" time="20251109T165714Z" fuzzy="99.5">Komponenttisäännöt poistuvat</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175433Z">Pravidla složky se ukončí</lang>
         </row>
         <row id="SComponentRulesAvailableImageHint" si="16571">
           <value>Component rules can be set</value>
@@ -84406,10 +84417,10 @@ Chcete projekt přesto uložit?</lang>
           <lang id="fi" rw="0" ex="1" time="20261113T053115Z">Koosta %s</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175432Z">Sestavení %s</lang>
         </row>
-        <row id="SBuildSourceAll" si="39356" created="20260302T160526Z">
-          <value>Build All</value>
-          <lang id="fi" rw="0" ex="1" time="20261113T052737Z" fuzzy="99.5">Koosta kaikki</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175432Z">Vytvořit vše</lang>
+        <row id="SModifiedImageHint" si="16590">
+          <value>Properties have been overloaded from default</value>
+          <lang id="fi" rw="0" ex="1" time="20251109T165730Z" fuzzy="99.5">Ominaisuudet on ylikuormitettu oletusarvoisesti</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175434Z">Vlastnosti byly přetíženy oproti výchozímu nastavení</lang>
         </row>
         <row id="SResizedFormImageHint" si="16591">
           <value>Form has been resized</value>
@@ -84486,10 +84497,10 @@ Chcete projekt přesto uložit?</lang>
           <lang id="fi" rw="0" ex="1" time="20251109T110036Z" fuzzy="99.5">Projektin lähdetiedostoa "%s" ei ole olemassa. Lähteen lukeminen jätetään huomiotta</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175433Z">Zdrojový soubor projektu „%s“ neexistuje. Čtení zdroje bylo ignorováno</lang>
         </row>
-        <row id="SComponentRulesExistsImageHint" si="16570">
-          <value>Component rules exits</value>
-          <lang id="fi" rw="0" ex="1" time="20251109T165714Z" fuzzy="99.5">Komponenttisäännöt poistuvat</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175433Z">Pravidla složky se ukončí</lang>
+        <row id="SRestoreAll" si="16576">
+          <value>Restore All</value>
+          <lang id="fi" rw="0" ex="1" time="20251109T110455Z">Palauta kaikki</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175424Z">Obnovit vše</lang>
         </row>
         <row id="SRestoreAllLanguages" si="24996" created="20240817T154009Z">
           <value>Restore All In All Other Languages</value>
@@ -84566,10 +84577,10 @@ Chcete projekt přesto uložit?</lang>
           <lang id="fi" rw="0" ex="1" time="20251109T165729Z" fuzzy="99.5">Solmu on merkitty</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175434Z">Vazba byla označena</lang>
         </row>
-        <row id="SModifiedImageHint" si="16590">
-          <value>Properties have been overloaded from default</value>
-          <lang id="fi" rw="0" ex="1" time="20251109T165730Z" fuzzy="99.5">Ominaisuudet on ylikuormitettu oletusarvoisesti</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175434Z">Vlastnosti byly přetíženy oproti výchozímu nastavení</lang>
+        <row id="SEditTranslationComment" si="16594">
+          <value>Edit Translation Comment</value>
+          <lang id="fi" rw="0" ex="1" time="20251109T165812Z" fuzzy="99.5">Muokkaa käännöskommenttia</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175434Z">Upravit komentář k překladu</lang>
         </row>
         <row id="SInsertTranslationComment" si="16595">
           <value>Insert Translation Comment</value>
@@ -84646,10 +84657,10 @@ Chcete projekt přesto uložit?</lang>
           <lang id="fi" rw="0" ex="1" time="20230405T004004Z">Palauta</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175306Z">Obnovit</lang>
         </row>
-        <row id="SRestoreAll" si="16576">
-          <value>Restore All</value>
-          <lang id="fi" rw="0" ex="1" time="20251109T110455Z">Palauta kaikki</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175424Z">Obnovit vše</lang>
+        <row id="SFontStyle" si="16610">
+          <value>Font style</value>
+          <lang id="fi" rw="0" ex="1" time="20251109T165840Z" fuzzy="99.5">Fonttityyli</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175434Z">Dvojité slovo</lang>
         </row>
         <row id="SBasePattern" si="23951" created="20221013T165528Z">
           <value>base pattern</value>
@@ -84726,10 +84737,10 @@ Chcete projekt přesto uložit?</lang>
           <lang id="fi" rw="0" ex="1" time="20230319T232144Z">Kirjasinkoko</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175320Z">Velikost písma</lang>
         </row>
-        <row id="SEditTranslationComment" si="16594">
-          <value>Edit Translation Comment</value>
-          <lang id="fi" rw="0" ex="1" time="20251109T165812Z" fuzzy="99.5">Muokkaa käännöskommenttia</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175434Z">Upravit komentář k překladu</lang>
+        <row id="SDoubleWord" si="16628">
+          <value>Double word</value>
+          <lang id="fi" rw="0" ex="1" time="20251109T165857Z" fuzzy="99.5">Kaksinkertainen sana</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175434Z">Dvojité slovo</lang>
         </row>
         <row id="SCurrency" si="16629">
           <value>Currency</value>
@@ -84806,11 +84817,6 @@ Chcete projekt přesto uložit?</lang>
           <lang id="fi" rw="0" ex="1" time="20251109T165838Z" fuzzy="99.5">Sarja</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175434Z">Slovo</lang>
         </row>
-        <row id="SFontStyle" si="16610">
-          <value>Font style</value>
-          <lang id="fi" rw="0" ex="1" time="20251109T165840Z" fuzzy="99.5">Fonttityyli</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175434Z">Dvojité slovo</lang>
-        </row>
         <row id="SApplicationProjectFile" si="16649">
           <value>Soluling project file</value>
           <lang id="fi" rw="0" ex="1" time="20251109T143615Z">Soluling-projektitiedosto</lang>
@@ -84875,11 +84881,6 @@ Chcete projekt přesto uložit?</lang>
           <value>Word</value>
           <lang id="fi" rw="0" ex="1" time="20230318T151941Z">Sana</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175453Z">Slovo</lang>
-        </row>
-        <row id="SDoubleWord" si="16628">
-          <value>Double word</value>
-          <lang id="fi" rw="0" ex="1" time="20251109T165857Z" fuzzy="99.5">Kaksinkertainen sana</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175434Z">Dvojité slovo</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="ProjectConfigurationFra" created="20200102T060958Z">
@@ -84997,6 +84998,11 @@ Chcete projekt přesto uložit?</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="ProjectConverterDlg" created="20200102T060958Z">
+        <row id="SClose" si="16407">
+          <value>&amp;Close</value>
+          <lang id="fi" rw="0" ex="1" time="20221108T185053Z">&amp;Sulje</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175238Z">&amp;Zavřít</lang>
+        </row>
         <row id="SNotSupported" changed="20250106T095608Z" si="16408" created="20250106T095608Z" codep="1">
           <value>%0:s (%1:s) cannot be converted</value>
           <lang id="fi" rw="0" ex="1" time="20251109T170601Z" fuzzy="99.5">%0:s (%1:s) ei voida muuntaa</lang>
@@ -85116,11 +85122,6 @@ Chcete projekt přesto uložit?</lang>
           <lang id="fi" rw="0" ex="1" time="20251109T170600Z" fuzzy="99.5">Luetaan seuraavaa %s projektitiedostoa</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175434Z">Čtení následujícího souboru projektu %s</lang>
         </row>
-        <row id="SClose" si="16407">
-          <value>&amp;Close</value>
-          <lang id="fi" rw="0" ex="1" time="20221108T185053Z">&amp;Sulje</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175238Z">&amp;Zavřít</lang>
-        </row>
       </node>
       <node class="TWindowsStringNode" name="ProjectCopySettingsFra" created="20250422T110952Z">
         <row id="SCaption" si="26031">
@@ -85130,6 +85131,10 @@ Chcete projekt přesto uložit?</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="ProjectDuplicatesFra" created="20200102T060958Z">
+        <row id="SDifferentContextTranslate" si="42952" created="20261118T074801Z" st="0">
+          <value>Translate them like any other duplicate</value>
+          <lang id="fi" time="20261118T173634Z">Käännä ne kuten muutkin kaksoiskappaleet</lang>
+        </row>
         <row id="SDifferentContextMachineTranslate" si="42964" created="20261118T170743Z" st="0">
           <value>Machine translate them with their own comment and length limit</value>
           <lang id="fi" time="20261118T173634Z">Käännä ne koneellisesti niiden omien kommenttien ja merkkimäärärajoitusten mukaisesti</lang>
@@ -85146,10 +85151,6 @@ Chcete projekt přesto uložit?</lang>
         <row id="SDifferentContextSkip" si="42954" created="20261118T074801Z" st="0">
           <value>Skip: do not translate them and do not show them</value>
           <lang id="fi" time="20261118T173634Z">Ohita: älä käännä niitä äläkä näytä niitä</lang>
-        </row>
-        <row id="SDifferentContextTranslate" si="42952" created="20261118T074801Z" st="0">
-          <value>Translate them like any other duplicate</value>
-          <lang id="fi" time="20261118T173634Z">Käännä ne kuten muutkin kaksoiskappaleet</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="ProjectGeneralFra" created="20200102T060958Z">
@@ -85268,6 +85269,11 @@ Opravdu chcete pokračovat?</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="ProjectOptionsFra" created="20230215T154151Z">
+        <row id="SExistingValuesWillBeLost" si="42833" created="20260812T061539Z" st="0">
+          <value>If you uncheck this the existing values will be lost!</value>
+          <lang id="fi" rw="0" time="20260824T135503Z" fuzzy="99.5">Jos poistat tämän valinnan, nykyiset arvot menetetään!</lang>
+          <lang id="cs" st="4" rw="0" time="20260825T125704Z">Pokud tuto možnost odškrtnete, stávající hodnoty budou ztraceny!</lang>
+        </row>
         <row id="SCaption" si="24354">
           <value>Options</value>
           <lang id="fi" rw="0" ex="1" time="20230318T160145Z">Asetukset</lang>
@@ -85277,11 +85283,6 @@ Opravdu chcete pokračovat?</lang>
           <value>If you uncheck this the existing times will be lost!</value>
           <lang id="fi" rw="0" ex="1" time="20251109T171529Z" fuzzy="99.5">Jos poistat tämän valinnan, nykyiset ajat menetetään!</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175436Z">Pokud toto odznačíte stávající časy se ztratí!</lang>
-        </row>
-        <row id="SExistingValuesWillBeLost" si="42833" created="20260812T061539Z" st="0">
-          <value>If you uncheck this the existing values will be lost!</value>
-          <lang id="fi" rw="0" time="20260824T135503Z" fuzzy="99.5">Jos poistat tämän valinnan, nykyiset arvot menetetään!</lang>
-          <lang id="cs" st="4" rw="0" time="20260825T125704Z">Pokud tuto možnost odškrtnete, stávající hodnoty budou ztraceny!</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="ProjectReviewFra" created="20200102T060958Z">
@@ -85318,6 +85319,11 @@ Opravdu chcete pokračovat?</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="ProjectsControl" created="20200102T060958Z">
+        <row id="SNA" si="16481">
+          <value>N/A</value>
+          <lang id="fi" rw="0" ex="1" time="20251107T042928Z">Ei saatavilla</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175430Z">Ne na vše</lang>
+        </row>
         <row id="SToday" si="16482">
           <value>Today</value>
           <lang id="fi" rw="0" ex="1" time="20251109T171927Z" fuzzy="99.5">Tänään</lang>
@@ -85383,11 +85389,6 @@ Chcete pokračovat?</lang>
           <value>Last modified: %s</value>
           <lang id="fi" rw="0" ex="1" time="20251109T171925Z" fuzzy="99.5">Viimeksi muokattu: %s</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175436Z">Poslední změna: %s</lang>
-        </row>
-        <row id="SNA" si="16481">
-          <value>N/A</value>
-          <lang id="fi" rw="0" ex="1" time="20251107T042928Z">Ei saatavilla</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175430Z">Ne na vše</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="ProjectSummaryFra" created="20200102T060958Z">
@@ -85737,6 +85738,11 @@ Chcete pokračovat?</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="RadStudioGroupSourceFra" created="20210110T151349Z">
+        <row id="SAnalyzing" si="22880">
+          <value>Analyzing file</value>
+          <lang id="fi" rw="0" ex="1" time="20251110T041719Z" fuzzy="99.5">Tiedoston analysointi</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175510Z">Analýza souboru</lang>
+        </row>
         <row id="SConfigurationChange" si="22881">
           <value>You are about to change the main configuration.
 This will change the source file of every file belonging to the group file, and
@@ -85750,11 +85756,6 @@ Haluatko varmasti muuttaa asetuksia?</lang>
 Tím se změní zdrojový soubor všech souborů patřících do skupiny soubor a
 může dojít ke ztrátě některých stávajících překladů.
 Opravdu chcete změnit konfiguraci?</lang>
-        </row>
-        <row id="SAnalyzing" si="22880">
-          <value>Analyzing file</value>
-          <lang id="fi" rw="0" ex="1" time="20251110T041719Z" fuzzy="99.5">Tiedoston analysointi</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175510Z">Analýza souboru</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="RailsSource" created="20200102T060958Z">
@@ -85811,18 +85812,23 @@ Opravdu chcete změnit konfiguraci?</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="ReactIntlSource" created="20221013T165528Z">
-        <row id="SReactIntlDescription" si="23930">
-          <value>React-Intl resource file</value>
-          <lang id="fi" rw="0" ex="1" time="20251110T041837Z" fuzzy="99.5">React-Intl-resurssitiedosto</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175440Z">Soubor zdrojů React Intl</lang>
-        </row>
         <row id="SReactIntlJsonFile" si="23931">
           <value>React-Intl JSON files</value>
           <lang id="fi" rw="0" ex="1" time="20251110T041841Z" fuzzy="99.5">React-Intl JSON -tiedostot</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175440Z">Soubory React Intl JSON</lang>
         </row>
+        <row id="SReactIntlDescription" si="23930">
+          <value>React-Intl resource file</value>
+          <lang id="fi" rw="0" ex="1" time="20251110T041837Z" fuzzy="99.5">React-Intl-resurssitiedosto</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175440Z">Soubor zdrojů React Intl</lang>
+        </row>
       </node>
       <node class="TWindowsStringNode" name="RegisterOfflineInstallationFra" created="20221013T165528Z">
+        <row id="SCouldNotActivate" changed="20250106T095608Z" si="23967" created="20250106T095608Z" codep="1">
+          <value>Could not activate: %s</value>
+          <lang id="fi" rw="0" ex="1" time="20251110T041857Z" fuzzy="99.5">Aktivointi epäonnistui: %s</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175440Z">Nelze aktivovat: %s</lang>
+        </row>
         <row id="SCaption" si="23963">
           <value>Select Soluling settings file</value>
           <lang id="fi" rw="0" ex="1" time="20251110T041858Z" fuzzy="99.5">Valitse Soluling-asetusten tiedosto</lang>
@@ -85842,11 +85848,6 @@ Opravdu chcete změnit konfiguraci?</lang>
           <value>The serial number successfully activated and the the settings file updated. Overwrite the settings file in the machine with this updated file.</value>
           <lang id="fi" rw="0" ex="1" time="20251110T041855Z" fuzzy="99.5">Sarjanumero aktivoitui onnistuneesti ja asetustiedosto päivitetty. Korvaa laitteen asetustiedosto tällä päivitetyllä tiedostolla.</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T195427Z">Sériové číslo bylo úspěšně aktivováno a soubor nastavení aktualizován. Nahraďte soubor nastavení v zařízení tímto aktualizovaným souborem.</lang>
-        </row>
-        <row id="SCouldNotActivate" changed="20250106T095608Z" si="23967" created="20250106T095608Z" codep="1">
-          <value>Could not activate: %s</value>
-          <lang id="fi" rw="0" ex="1" time="20251110T041857Z" fuzzy="99.5">Aktivointi epäonnistui: %s</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175440Z">Nelze aktivovat: %s</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="RegisterSerialNumberFra" created="20200102T060958Z">
@@ -86097,6 +86098,11 @@ Opravdu chcete změnit konfiguraci?</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="ReportDlg" created="20210310T050825Z">
+        <row id="SAllSupportedFiles" si="22952">
+          <value>All supported files</value>
+          <lang id="fi" rw="0" ex="1" time="20251108T134456Z">Kaikki tuetut tiedostot</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175417Z">Všechny podporované soubory</lang>
+        </row>
         <row id="SHtmlFiles" si="22953">
           <value>HTML files</value>
           <lang id="fi" rw="0" ex="1" time="20251106T134102Z">HTML-tiedostot</lang>
@@ -86126,11 +86132,6 @@ Opravdu chcete změnit konfiguraci?</lang>
           <value>All files</value>
           <lang id="fi" rw="0" ex="1" time="20251108T134453Z">Kaikki tiedostot</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175536Z">Všechny soubory</lang>
-        </row>
-        <row id="SAllSupportedFiles" si="22952">
-          <value>All supported files</value>
-          <lang id="fi" rw="0" ex="1" time="20251108T134456Z">Kaikki tuetut tiedostot</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175417Z">Všechny podporované soubory</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="ReportFrm" created="20200102T060958Z">
@@ -86580,6 +86581,11 @@ Opravdu chcete změnit konfiguraci?</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="SamplesControl" created="20200102T060958Z">
+        <row id="SSqlDatabase" si="16479">
+          <value>SQL Database</value>
+          <lang id="fi" rw="0" ex="1" time="20251110T043404Z" fuzzy="99.5">SQL-tietokanta</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175448Z">Databáze SQL</lang>
+        </row>
         <row id="SDataFilee" si="16448">
           <value>Data file</value>
           <lang id="fi" rw="0" ex="1" time="20251110T043408Z" fuzzy="99.5">Datatiedosto</lang>
@@ -86669,11 +86675,6 @@ Opravdu chcete změnit konfiguraci?</lang>
           <value>Mobile application</value>
           <lang id="fi" rw="0" ex="1" time="20251110T043402Z" fuzzy="99.5">Mobiilisovellus</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175442Z">Mobilní aplikace</lang>
-        </row>
-        <row id="SSqlDatabase" si="16479">
-          <value>SQL Database</value>
-          <lang id="fi" rw="0" ex="1" time="20251110T043404Z" fuzzy="99.5">SQL-tietokanta</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175448Z">Databáze SQL</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="SatelliteAssemblyOptionsConfigurationFra" created="20200102T060958Z">
@@ -87055,6 +87056,11 @@ Pokud byl název vazby v aktuálním projektu změněn, vyberte cílovou vazbu z
         </row>
       </node>
       <node class="TWindowsStringNode" name="SelectionOptions" created="20200102T060958Z">
+        <row id="SJson" si="19689">
+          <value>JSON</value>
+          <lang id="fi" rw="0" ex="1" time="20251106T165331Z">JSON</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175453Z">JSON</lang>
+        </row>
         <row id="SJsonOptionsHint" si="19690">
           <value>JSON options.</value>
           <lang id="fi" rw="0" ex="1" time="20251110T044724Z" fuzzy="99.5">JSON-asetukset.</lang>
@@ -87084,11 +87090,6 @@ Pokud byl název vazby v aktuálním projektu změněn, vyberte cílovou vazbu z
           <value>INI options.</value>
           <lang id="fi" rw="0" ex="1" time="20251110T044721Z" fuzzy="99">INI-asetukset.</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175445Z">Možnosti INI.</lang>
-        </row>
-        <row id="SJson" si="19689">
-          <value>JSON</value>
-          <lang id="fi" rw="0" ex="1" time="20251106T165331Z">JSON</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175453Z">JSON</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="SelectionSourceFra" created="20200102T060958Z">
@@ -87290,6 +87291,10 @@ Přeinstalujte Soluling z adresy www.soluling.com.</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="SoluPickLink" created="20261121T072453Z" st="0">
+        <row id="SBuildHintText" si="42976" st="0">
+          <value>The application was built with hidden IDs. Start SoluPick, run the application in a target language, and Ctrl+click a text: the string opens here.</value>
+          <lang id="fi" rw="0" time="20261121T075240Z">Sovellus on rakennettu piilotetuilla tunnisteilla. Käynnistä SoluPick, suorita sovellus kohdekielellä ja napsauta tekstiä Ctrl-näppäin painettuna: merkkijono avautuu tähän.</lang>
+        </row>
         <row id="SBuildHintStart" si="42977" st="0">
           <value>&amp;Start SoluPick</value>
           <lang id="fi" rw="0" time="20261121T075240Z">&amp;Käynnistä SoluPick</lang>
@@ -87330,10 +87335,6 @@ Přeinstalujte Soluling z adresy www.soluling.com.</lang>
         <row id="SBuildHintTitle" si="42975" st="0">
           <value>Translate in the running application</value>
           <lang id="fi" rw="0" time="20261121T075240Z">Käännä käynnissä olevassa sovelluksessa</lang>
-        </row>
-        <row id="SBuildHintText" si="42976" st="0">
-          <value>The application was built with hidden IDs. Start SoluPick, run the application in a target language, and Ctrl+click a text: the string opens here.</value>
-          <lang id="fi" rw="0" time="20261121T075240Z">Sovellus on rakennettu piilotetuilla tunnisteilla. Käynnistä SoluPick, suorita sovellus kohdekielellä ja napsauta tekstiä Ctrl-näppäin painettuna: merkkijono avautuu tähän.</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="SourceBindingsFra" created="20200102T060958Z">
@@ -87402,6 +87403,11 @@ Chcete pokračovat?</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="SpellingFra" created="20200102T060958Z">
+        <row id="SNoSupport" changed="20250106T095608Z" si="16841" created="20250106T095608Z" codep="1">
+          <value>The current spell checking configuration does not support %s</value>
+          <lang id="fi" rw="0" ex="1" time="20221108T130536Z" fuzzy="99.5">Nykyinen oikeinkirjoituksen määritys ei tue %s:a</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175446Z">Aktuální nastavení kontroly pravopisu nepodporuje %s</lang>
+        </row>
         <row id="SMultilingualCloudDictionary" si="16835">
           <value>Multilingual cloud dictionary</value>
           <lang id="fi" rw="0" ex="1" time="20251110T150656Z" fuzzy="99.5">Monikielinen pilvisanakirja</lang>
@@ -87431,11 +87437,6 @@ Chcete pokračovat?</lang>
           <value>"%s" is not a valid dictionary file.</value>
           <lang id="fi" rw="0" ex="1" time="20251110T150702Z" fuzzy="99.5">"%s" ei ole kelvollinen sanakirjatiedosto.</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175446Z">„%s“ není platný soubor slovníku.</lang>
-        </row>
-        <row id="SNoSupport" changed="20250106T095608Z" si="16841" created="20250106T095608Z" codep="1">
-          <value>The current spell checking configuration does not support %s</value>
-          <lang id="fi" rw="0" ex="1" time="20221108T130536Z" fuzzy="99.5">Nykyinen oikeinkirjoituksen määritys ei tue %s:a</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175446Z">Aktuální nastavení kontroly pravopisu nepodporuje %s</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="SpellTasks" created="20200102T060958Z">
@@ -87497,15 +87498,15 @@ Obnovte databázi ze zálohy nebo vytvořte novou překladovou paměť a importu
         </row>
       </node>
       <node class="TWindowsStringNode" name="SqlDatabaseFra" created="20200102T060958Z">
-        <row id="SInvalidDatabase" si="18163">
-          <value>Invalid database</value>
-          <lang id="fi" rw="0" ex="1" time="20251110T150750Z" fuzzy="99.5">Virheellinen tietokanta</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175447Z">Neplatná databáze</lang>
-        </row>
         <row id="SShouldCreate" changed="20250106T095608Z" si="18162" created="20250106T095608Z" codep="1">
           <value>"%s" database file does not exist. Should create it?</value>
           <lang id="fi" rw="0" ex="1" time="20251110T150747Z" fuzzy="99.5">Tietokantatiedostoa "%s" ei ole olemassa. Pitäisikö se luoda?</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175446Z">databázový soubor „%s“ neexistuje. Chcete jej vytvořit?</lang>
+        </row>
+        <row id="SInvalidDatabase" si="18163">
+          <value>Invalid database</value>
+          <lang id="fi" rw="0" ex="1" time="20251110T150750Z" fuzzy="99.5">Virheellinen tietokanta</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175447Z">Neplatná databáze</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="SqlDatabaseItemsSourceFra" created="20200102T060958Z">
@@ -87893,6 +87894,11 @@ Souhlasíte s tím, že vám nemůžeme poskytnout podporu, pokud verze vašeho 
         </row>
       </node>
       <node class="TWindowsStringNode" name="StartView" created="20200102T060958Z">
+        <row id="SByFeatures" si="16416">
+          <value>By features</value>
+          <lang id="fi" rw="0" ex="1" time="20251110T161343Z" fuzzy="99.5">Ominaisuuksien mukaan</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175452Z">Podle funkcí</lang>
+        </row>
         <row id="SShowAllSamples" si="16417">
           <value>Show all samples</value>
           <lang id="fi" rw="0" ex="1" time="20230324T000616Z" fuzzy="99.5">Näytä kaikki esimerkit</lang>
@@ -87942,6 +87948,12 @@ Souhlasíte s tím, že vám nemůžeme poskytnout podporu, pokud verze vašeho 
           <value>Properties...</value>
           <lang id="fi" rw="0" ex="1" time="20230319T183023Z">Ominaisuudet...</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175319Z">Vlastnosti...</lang>
+        </row>
+        <row id="SOpenCloud" changed="20260702T080154Z" si="16463" st="2">
+          <value>Open project from cloud</value>
+          <prev>Select job from cloud</prev>
+          <lang id="fi" rw="0" time="20260705T134526Z" fuzzy="99.5">Avaa projekti pilvestä</lang>
+          <lang id="cs" st="3" invalidated="1" rw="0" ex="1" time="20260511T175452Z">Vybrat úlohu z cloudu</lang>
         </row>
         <row id="SOpenSample" si="16432">
           <value>Open sample project</value>
@@ -88018,11 +88030,6 @@ Souhlasíte s tím, že vám nemůžeme poskytnout podporu, pokud verze vašeho 
           <lang id="fi" rw="0" ex="1" time="20251110T161341Z" fuzzy="99.5">Alustojen mukaan</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175452Z">Podle platforem</lang>
         </row>
-        <row id="SByFeatures" si="16416">
-          <value>By features</value>
-          <lang id="fi" rw="0" ex="1" time="20251110T161343Z" fuzzy="99.5">Ominaisuuksien mukaan</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175452Z">Podle funkcí</lang>
-        </row>
         <row id="SNewFile" si="16454">
           <value>New from File or Files</value>
           <lang id="fi" rw="0" ex="1" time="20251110T161404Z" fuzzy="99.5">Uusi tiedostosta tai tiedostoista</lang>
@@ -88069,14 +88076,13 @@ Souhlasíte s tím, že vám nemůžeme poskytnout podporu, pokud verze vašeho 
           <lang id="fi" rw="0" ex="1" time="20251110T161347Z" fuzzy="100">Avaa projekti</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175452Z">Otevřít projekt</lang>
         </row>
-        <row id="SOpenCloud" changed="20260702T080154Z" si="16463" st="2">
-          <value>Open project from cloud</value>
-          <prev>Select job from cloud</prev>
-          <lang id="fi" rw="0" time="20260705T134526Z" fuzzy="99.5">Avaa projekti pilvestä</lang>
-          <lang id="cs" st="3" invalidated="1" rw="0" ex="1" time="20260511T175452Z">Vybrat úlohu z cloudu</lang>
-        </row>
       </node>
       <node class="TWindowsStringNode" name="StartViewOptions" created="20200102T060958Z">
+        <row id="SSport" si="17007">
+          <value>Sport samples</value>
+          <lang id="fi" rw="0" ex="1" time="20230324T000954Z" fuzzy="99.5">Urheilu-esimerkit</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175453Z">Sportovní ukázky</lang>
+        </row>
         <row id="SDriving" si="16976">
           <value>Driving samples</value>
           <lang id="fi" rw="0" ex="1" time="20230324T001005Z">Ajoaika-esimerkit</lang>
@@ -88116,6 +88122,11 @@ Souhlasíte s tím, že vám nemůžeme poskytnout podporu, pokud verze vašeho 
           <value>Input method (IME) samples</value>
           <lang id="fi" rw="0" ex="1" time="20230324T000930Z" fuzzy="99.5">Syöttötavan (IME) esimerkit</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175453Z">Vzorky vstupní metody (IME)</lang>
+        </row>
+        <row id="SText" si="16993">
+          <value>Text file</value>
+          <lang id="fi" rw="0" ex="1" time="20251111T145200Z" fuzzy="100">Tekstitiedosto</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175338Z">Textový soubor</lang>
         </row>
         <row id="STmx" si="16994">
           <value>TMX</value>
@@ -88192,10 +88203,10 @@ Souhlasíte s tím, že vám nemůžeme poskytnout podporu, pokud verze vašeho 
           <lang id="fi" rw="0" ex="1" time="20230324T000940Z" fuzzy="99.5">Yksinkertaiset esimerkit</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175453Z">Jednoduché ukázky</lang>
         </row>
-        <row id="SSport" si="17007">
-          <value>Sport samples</value>
-          <lang id="fi" rw="0" ex="1" time="20230324T000954Z" fuzzy="99.5">Urheilu-esimerkit</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175453Z">Sportovní ukázky</lang>
+        <row id="SPO" si="17011">
+          <value>PO and GetText</value>
+          <lang id="fi" rw="0" ex="1" time="20251111T145234Z" fuzzy="99.5">PO ja GetText</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175453Z">PO a GetText</lang>
         </row>
         <row id="SPostgreSQL" si="17012">
           <value>PostgreSQL</value>
@@ -88272,10 +88283,10 @@ Souhlasíte s tím, že vám nemůžeme poskytnout podporu, pokud verze vašeho 
           <lang id="fi" rw="0" ex="1">SVG</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175453Z">SVG</lang>
         </row>
-        <row id="SText" si="16993">
-          <value>Text file</value>
-          <lang id="fi" rw="0" ex="1" time="20251111T145200Z" fuzzy="100">Tekstitiedosto</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175338Z">Textový soubor</lang>
+        <row id="SInterBase" si="17031">
+          <value>InterBase</value>
+          <lang id="fi" rw="0" ex="1">InterBase</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175453Z">InterBase</lang>
         </row>
         <row id="SiOS" si="17032">
           <value>iOS</value>
@@ -88352,10 +88363,10 @@ Souhlasíte s tím, že vám nemůžeme poskytnout podporu, pokud verze vašeho 
           <lang id="fi" rw="0" ex="1" time="20251104T145143Z">PHP</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175319Z">PHP</lang>
         </row>
-        <row id="SPO" si="17011">
-          <value>PO and GetText</value>
-          <lang id="fi" rw="0" ex="1" time="20251111T145234Z" fuzzy="99.5">PO ja GetText</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175453Z">PO a GetText</lang>
+        <row id="SBSON" si="17052">
+          <value>BSON</value>
+          <lang id="fi" rw="0" ex="1">BSON</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175453Z">BSON</lang>
         </row>
         <row id="SCBuilderVcl" si="23405" created="20211119T123929Z">
           <value>C++Builder VCL</value>
@@ -88435,11 +88446,6 @@ Souhlasíte s tím, že vám nemůžeme poskytnout podporu, pokud verze vašeho 
           <lang id="fi" rw="0" ex="1">INI file</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175453Z">Soubor INI</lang>
         </row>
-        <row id="SInterBase" si="17031">
-          <value>InterBase</value>
-          <lang id="fi" rw="0" ex="1">InterBase</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175453Z">InterBase</lang>
-        </row>
         <row id="SControls" si="17041">
           <value>Open and create projects</value>
           <lang id="fi" rw="0" ex="1" time="20251111T145334Z" fuzzy="99.5">Avaa ja luo projekteja</lang>
@@ -88494,11 +88500,6 @@ Souhlasíte s tím, že vám nemůžeme poskytnout podporu, pokud verze vašeho 
           <value>Blazor</value>
           <lang id="fi" rw="0" ex="1">Blazor</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175453Z">Blazor</lang>
-        </row>
-        <row id="SBSON" si="17052">
-          <value>BSON</value>
-          <lang id="fi" rw="0" ex="1">BSON</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175453Z">BSON</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="Statistics" created="20200102T060958Z">
@@ -88574,6 +88575,11 @@ Souhlasíte s tím, že vám nemůžeme poskytnout podporu, pokud verze vašeho 
         </row>
       </node>
       <node class="TWindowsStringNode" name="StatisticsReport" created="20200102T060958Z">
+        <row id="SLanguage" si="16671">
+          <value>Language</value>
+          <lang id="fi" rw="0" ex="1" time="20221107T005621Z">Kieli</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175241Z">Jazyk</lang>
+        </row>
         <row id="SFrom" changed="20250106T095608Z" si="22957" created="20250106T095608Z" codep="1">
           <value>Starting from %s</value>
           <lang id="fi" rw="0" ex="1" time="20251111T145545Z" fuzzy="99.5">Alkaen %s:stä</lang>
@@ -88689,11 +88695,6 @@ Souhlasíte s tím, že vám nemůžeme poskytnout podporu, pokud verze vašeho 
           <value>Summary</value>
           <lang id="fi" rw="0" ex="1" time="20251109T171954Z">Yhteenveto</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175453Z">Souhrn</lang>
-        </row>
-        <row id="SLanguage" si="16671">
-          <value>Language</value>
-          <lang id="fi" rw="0" ex="1" time="20221107T005621Z">Kieli</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175241Z">Jazyk</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="StoryboardSource" created="20200102T060958Z">
@@ -89233,6 +89234,11 @@ Souhlasíte s tím, že vám nemůžeme poskytnout podporu, pokud verze vašeho 
         </row>
       </node>
       <node class="TWindowsStringNode" name="SystemInformationDlg" created="20200102T060958Z">
+        <row id="SCodePage" changed="20250106T095608Z" si="16393" created="20250106T095608Z" codep="1">
+          <value>Code page: %0:d, %1:s</value>
+          <lang id="fi" rw="0" ex="1" time="20251111T151938Z" fuzzy="99.5">Koodisivu: %0:d, %1:s</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175456Z">Kódová stránka: %0:d, %1:s</lang>
+        </row>
         <row id="SOsName" si="39286" created="20251119T164340Z" codep="1">
           <value>%0:s (Build %1:d)</value>
           <lang id="fi" rw="0" ex="1" time="20251119T165756Z" fuzzy="99.5">%0:s (Koontiversio %1:d)</lang>
@@ -89287,11 +89293,6 @@ Souhlasíte s tím, že vám nemůžeme poskytnout podporu, pokud verze vašeho 
           <value>User locale</value>
           <lang id="fi" rw="0" ex="1" time="20251111T151937Z" fuzzy="99.5">Käyttäjän kieliasetus</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175455Z">Uživatelská lokalizace</lang>
-        </row>
-        <row id="SCodePage" changed="20250106T095608Z" si="16393" created="20250106T095608Z" codep="1">
-          <value>Code page: %0:d, %1:s</value>
-          <lang id="fi" rw="0" ex="1" time="20251111T151938Z" fuzzy="99.5">Koodisivu: %0:d, %1:s</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175456Z">Kódová stránka: %0:d, %1:s</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="SystemLanguageDlg" created="20200102T060958Z">
@@ -89586,6 +89587,16 @@ Souhlasíte s tím, že vám nemůžeme poskytnout podporu, pokud verze vašeho 
         </row>
       </node>
       <node class="TWindowsStringNode" name="TermSectionDlg" created="20221013T165528Z">
+        <row id="SNoLanguageSelected" si="23982">
+          <value>You have to select a language</value>
+          <lang id="fi" rw="0" ex="1" time="20251111T152235Z" fuzzy="99.5">Sinun on valittava kieli</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175457Z">Musíte vybrat jazyk</lang>
+        </row>
+        <row id="SInformativeMessage" si="23997">
+          <value>Informative message</value>
+          <lang id="fi" rw="0" ex="1" time="20251111T152246Z" fuzzy="99.5">Informatiivinen viesti</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175457Z">Informativní zpráva</lang>
+        </row>
         <row id="SInteractiveMessage" si="23998">
           <value>Interactive message</value>
           <lang id="fi" rw="0" ex="1" time="20251111T152247Z" fuzzy="99.5">Interaktiivinen viesti</lang>
@@ -89661,10 +89672,10 @@ Souhlasíte s tím, že vám nemůžeme poskytnout podporu, pokud verze vašeho 
           <lang id="fi" rw="0" ex="1" time="20251111T152234Z" fuzzy="99.5">Sinun on syötettävä arvo</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175457Z">Musíte zadat hodnotu</lang>
         </row>
-        <row id="SNoLanguageSelected" si="23982">
-          <value>You have to select a language</value>
-          <lang id="fi" rw="0" ex="1" time="20251111T152235Z" fuzzy="99.5">Sinun on valittava kieli</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175457Z">Musíte vybrat jazyk</lang>
+        <row id="STranscribedForm" si="24013">
+          <value>Transcribed form</value>
+          <lang id="fi" rw="0" ex="1" time="20251111T152306Z" fuzzy="99.5">Transkriptoitu muoto</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175457Z">Transkribovaná forma</lang>
         </row>
         <row id="STransliteratedForm" si="24014">
           <value>Transliterated form</value>
@@ -89741,10 +89752,10 @@ Souhlasíte s tím, že vám nemůžeme poskytnout podporu, pokud verze vašeho 
           <lang id="fi" rw="0" ex="1" time="20251111T152244Z" fuzzy="99.5">Ryhmäruutu</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175457Z">Skupinové pole</lang>
         </row>
-        <row id="SInformativeMessage" si="23997">
-          <value>Informative message</value>
-          <lang id="fi" rw="0" ex="1" time="20251111T152246Z" fuzzy="99.5">Informatiivinen viesti</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175457Z">Informativní zpráva</lang>
+        <row id="SAdverb" si="24025">
+          <value>Adverb</value>
+          <lang id="fi" rw="0" ex="1" time="20251111T152346Z" fuzzy="99.5">Adverbi</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175457Z">Příslovce</lang>
         </row>
         <row id="SProperNoun" si="24026">
           <value>Proper noun</value>
@@ -89821,11 +89832,6 @@ Souhlasíte s tím, že vám nemůžeme poskytnout podporu, pokud verze vašeho 
           <lang id="fi" rw="0" ex="1" time="20251111T152305Z" fuzzy="99.5">Fraseologinen yksikkö</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175457Z">Frazeologická jednotka</lang>
         </row>
-        <row id="STranscribedForm" si="24013">
-          <value>Transcribed form</value>
-          <lang id="fi" rw="0" ex="1" time="20251111T152306Z" fuzzy="99.5">Transkriptoitu muoto</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175457Z">Transkribovaná forma</lang>
-        </row>
         <row id="SMasculine" si="24018">
           <value>Masculine</value>
           <lang id="fi" rw="0" ex="1" time="20251111T152403Z" fuzzy="99.5">Maskuliini</lang>
@@ -89860,11 +89866,6 @@ Souhlasíte s tím, že vám nemůžeme poskytnout podporu, pokud verze vašeho 
           <value>Adjective</value>
           <lang id="fi" rw="0" ex="1" time="20251111T152345Z" fuzzy="99.5">Adjektiivi</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175457Z">Přídavné jméno</lang>
-        </row>
-        <row id="SAdverb" si="24025">
-          <value>Adverb</value>
-          <lang id="fi" rw="0" ex="1" time="20251111T152346Z" fuzzy="99.5">Adverbi</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175457Z">Příslovce</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="TestMachineTranslator" created="20200102T060958Z">
@@ -90213,6 +90214,11 @@ Přidejte pravidlo za položku %0:d nebo před položku %1:d.</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="TranslateDuplicatesTasks" created="20200102T060958Z">
+        <row id="SDuplicateRowsTranslated" changed="20250106T095608Z" si="16646" created="20250106T095608Z" codep="1">
+          <value>%d duplicate rows translated.</value>
+          <lang id="fi" rw="0" ex="1" time="20251111T152807Z" fuzzy="99.5">%d riviä käännetty päällekkäin.</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175459Z">%d duplicitních řádků přeloženo.</lang>
+        </row>
         <row id="SDuplicateRowsSkipped" changed="20250106T095608Z" si="16647" created="20250106T095608Z" codep="1">
           <value>%d duplicate rows skipped.</value>
           <lang id="fi" rw="0" ex="1" time="20251111T152810Z" fuzzy="99.5">%d päällekkäiset rivit ohitettu.</lang>
@@ -90232,11 +90238,6 @@ Přidejte pravidlo za položku %0:d nebo před položku %1:d.</lang>
           <value>Translate duplicates</value>
           <lang id="fi" rw="0" ex="1" time="20251111T152806Z" fuzzy="100">Käännä kaksoiskappaleet</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175459Z">Přeložit duplicity</lang>
-        </row>
-        <row id="SDuplicateRowsTranslated" changed="20250106T095608Z" si="16646" created="20250106T095608Z" codep="1">
-          <value>%d duplicate rows translated.</value>
-          <lang id="fi" rw="0" ex="1" time="20251111T152807Z" fuzzy="99.5">%d riviä käännetty päällekkäin.</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175459Z">%d duplicitních řádků přeloženo.</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="TranslateTasks" created="20200102T060958Z">
@@ -90479,6 +90480,11 @@ Modul bude deaktivován.</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="TranslationMemoriesFra" created="20200102T060958Z">
+        <row id="SMyMemory" si="16821">
+          <value>Add a MyMemory translation memory...</value>
+          <lang id="fi" rw="0" ex="1" time="20251111T154532Z" fuzzy="99.5">Lisää MyMemory-käännösmuisti...</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175500Z">Přidat překladovou paměť MyMemory...</lang>
+        </row>
         <row id="SFile" si="16822">
           <value>Add a new translation file...</value>
           <lang id="fi" rw="0" ex="1" time="20251111T154533Z" fuzzy="99.5">Lisää uusi käännöstiedosto...</lang>
@@ -90508,11 +90514,6 @@ Modul bude deaktivován.</lang>
           <value>Add a new database translation memory...</value>
           <lang id="fi" rw="0" ex="1" time="20251111T154531Z" fuzzy="99.5">Lisää uusi käännösmuisti tietokantaan...</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175500Z">Přidat novou překladovou paměť databáze...</lang>
-        </row>
-        <row id="SMyMemory" si="16821">
-          <value>Add a MyMemory translation memory...</value>
-          <lang id="fi" rw="0" ex="1" time="20251111T154532Z" fuzzy="99.5">Lisää MyMemory-käännösmuisti...</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175500Z">Přidat překladovou paměť MyMemory...</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="TranslationMemory" created="20200102T060958Z">
@@ -91201,6 +91202,11 @@ Opravdu ji chcete použít?</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="UiAutomationPropertiesFra" created="20200102T060958Z">
+        <row id="SUseDirectory" si="18243">
+          <value>You must select a project or screenshot root directory</value>
+          <lang id="fi" rw="0" ex="1" time="20251111T163930Z" fuzzy="99.5">Sinun on valittava projekti tai kuvakaappauksen juurihakemisto</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175504Z">Musíte vybrat kořenovou složku projektu nebo snímku obrazovky</lang>
+        </row>
         <row id="SLanguageDoNotMatch" changed="20250106T095608Z" si="18242" created="20250106T095608Z" codep="1">
           <value>Language (%s) does not match the required language (%s)</value>
           <lang id="fi" rw="0" ex="1" time="20251111T163931Z" fuzzy="99.5">Kieli (%s) ei vastaa vaadittua kieltä (%s)</lang>
@@ -91251,11 +91257,6 @@ Opravdu ji chcete použít?</lang>
           <value>Not a metadata file or a run directory</value>
           <lang id="fi" rw="0" ex="1" time="20251111T163930Z" fuzzy="99.5">Ei metatietotiedosto tai suoritushakemisto</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175504Z">Není soubor s metadaty nebo spuštěná složka</lang>
-        </row>
-        <row id="SUseDirectory" si="18243">
-          <value>You must select a project or screenshot root directory</value>
-          <lang id="fi" rw="0" ex="1" time="20251111T163930Z" fuzzy="99.5">Sinun on valittava projekti tai kuvakaappauksen juurihakemisto</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175504Z">Musíte vybrat kořenovou složku projektu nebo snímku obrazovky</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="UiClasses" created="20200102T060958Z">
@@ -93516,6 +93517,11 @@ Opravdu nechcete použít úplné identifikátory?</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="XmlImportFra" created="20200102T060958Z">
+        <row id="SEscapeSample" si="16085">
+          <value>Line one\r\nLine two</value>
+          <lang id="fi" rw="0" ex="1" time="20251111T173534Z" fuzzy="99.5">Rivi yksi\r\nRivi kaksi</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T175516Z">První řádek\r\druhý řádek</lang>
+        </row>
         <row id="SNoEscapeSample" si="16086">
           <value>Line one
 Line two</value>
@@ -93523,11 +93529,6 @@ Line two</value>
 Rivi kaksi</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175516Z">Řádek jedna
 Řádek dva</lang>
-        </row>
-        <row id="SEscapeSample" si="16085">
-          <value>Line one\r\nLine two</value>
-          <lang id="fi" rw="0" ex="1" time="20251111T173534Z" fuzzy="99.5">Rivi yksi\r\nRivi kaksi</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T175516Z">První řádek\r\druhý řádek</lang>
         </row>
       </node>
       <node class="TWindowsStringNode" name="XmlOptionsFra" created="20200102T060958Z">
@@ -104209,8 +104210,8 @@ Haluatko poistaa sen?</lang>
     </dictionary>
   </dictionaries>
   <cloudsettings username="jaska" password="AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAj388S7G0JEa51P9eAlsyVQAAAAACAAAAAAAQZgAAAAEA
-ACAAAAAlVDDbio//NsNzq52468dtnDUWAOtYSbLxKoC4wi+pdwAAAAAOgAAAAAIAACAAAAB6dcq6
-ji2R76uHT3qXr+6raoIhRPiX1mZUu94RELB+vRAAAABzrz2QCSMNfgiIEu7Z68giQAAAAGApOYmL
-JSrDYaKORNkQnK+c+VJo/xiniU243tqcXwdRKYaOiGbxHZpMtWC42KpSTzE9SWbPN1ep0JY21/62
-oC8=" account="1"/>
+ACAAAAAOgbw042zY3iz5sHspmApR7OdoIIGHJLknDtrbMiXpSQAAAAAOgAAAAAIAACAAAAAerFKF
+W8tVG2tsbFMes+kDKL//22S7HoF6JPXuoySs5RAAAADbSzLA96SaJcIA5tDv9fbJQAAAALaK02Ug
+nBCaFzN949+gvV/Pl3CTtTkZXefhg/Ieyey5lV1DkK9pz6LNUwjxNvOFfrpZASkuD4/GnZZFAAjh
+HBE=" account="1"/>
 </project>

@@ -17,7 +17,7 @@
 // Soluling's JavaScript libraries.
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { loadOtaFile, OtaOptions, withParents } from '@soluling/ota';
+import { guardMessages, loadOtaFile, OtaOptions, parseJson, withParents } from '@soluling/ota';
 
 // The published languages, for the application's language list, so that an application needs only
 // this package
@@ -27,9 +27,20 @@ export type { OtaOptions } from '@soluling/ota';
 // The messages of a language, by id, as React Intl's IntlProvider takes them
 export type Messages = Record<string, string>;
 
-// The options of loadOtaMessages and useOtaMessages: those of @soluling/ota. By default the
-// published .json files are used.
-export type OtaMessagesOptions = OtaOptions;
+// The options of loadOtaMessages and useOtaMessages: those of @soluling/ota, and the application's
+// original messages. By default the published .json files are used.
+export interface OtaMessagesOptions extends OtaOptions
+{
+  // The original messages of this version of the application, such as the en.json of formatjs
+  // extract ({ "id": { "defaultMessage": "..." } }) or { "id": "text" }. With them, a published
+  // translation is used only when its original text is the same, so that a text changed in a later
+  // version but kept in the same id doesn't get the translation of the new text. Default none: the
+  // published translations are used as they are
+  original?: Record<string, unknown> | null;
+
+  // Compare the original texts when original is given. Default true
+  guard?: boolean;
+}
 
 // The messages of a published file. A runtime file is { "id": "text" }; a value that is an object,
 // as in an extracted file, gives its defaultMessage or message.
@@ -93,15 +104,23 @@ export async function loadOtaMessages(
   if (!guid || !language)
     return own;
 
+  let appOriginal = ((options?.guard !== false) && options?.original) || null;
+
   let file = await loadOtaFile(guid, withParents([language]), {
     fileFilter: fileName => fileName.toLowerCase().endsWith('.json'),
     ...(options || {}),
+    originals: !!appOriginal,
   });
 
   let published = file ? parseMessages(file.data) : null;
 
   if (!published)
     return own;
+
+  // The translations of this version's texts: an id whose original text changed keeps the
+  // application's own message
+  if (appOriginal)
+    published = guardMessages(published, parseJson(file!.original), appOriginal);
 
   return { ...(own || {}), ...published };
 }

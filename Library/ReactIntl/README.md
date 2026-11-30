@@ -65,6 +65,17 @@ import { getOtaLanguages } from '@soluling/react-intl';
 const published = await getOtaLanguages('<project GUID>', { fileFilter: fileName => fileName.endsWith('.json') });
 ```
 
+## Several versions of the application
+
+When the developers change the text of an id but keep the id, such as *Save* to *Save and close*, Soluling Cloud's translation is for the new text, and a version of the application built before the change still has *Save*. Give the hook the application's original messages, such as the extracted `en.json`, and it uses a published translation only when its original text is the same, and the application's own message for the others:
+
+```jsx
+import en from './translations/en.json';    // extracted with formatjs extract
+
+const { messages, ready } = useOtaMessages(guid, language, own[language], { original: en });
+```
+
+A fix made in Soluling Cloud reaches all the versions whose text it is. Soluling Cloud publishes the originals when it builds the project; until then the published translations are used as they are.
 ## Options
 
 The last parameter of `useOtaMessages` and `loadOtaMessages`:
@@ -73,6 +84,8 @@ The last parameter of `useOtaMessages` and `loadOtaMessages`:
 | --- | --- | --- |
 | `fileFilter` | the `.json` files | Which published files are the application's: `(fileName) => boolean` |
 | `timeout` | `3000` | Milliseconds to wait for the first download |
+| `original` | none | The application's original messages, to compare the original texts with |
+| `guard` | `true` | Compare the original texts when `original` is given |
 | `checkInterval` | a day | Milliseconds between the background checks for newer files; 0 checks on every load |
 | `cache` | `true` | Save the files in the browser (localStorage) |
 | `cdnUrl` | `https://www.soluling.com/artifacts` | The published files on Soluling's CDN, where the manifest is read first |

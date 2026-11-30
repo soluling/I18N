@@ -54,6 +54,11 @@ const published = await getOtaLanguages('<project GUID>', { fileFilter: fileName
 
 After the first read, the list comes from the browser at once and is read again in the background once a day. Don't limit i18next to the built-in languages with `supportedLngs`, or it won't load a language added later.
 
+## Several versions of the application
+
+When the developers change the text of a key but keep the key, such as *Save* to *Save and close*, Soluling Cloud's translation is for the new text, and a version of the application built before the change still has *Save*. The backend compares the original texts: it uses a published translation only when its original text is the same as in the application's own file of the original language (`originalLanguage`, by default i18next's `fallbackLng`), and the application's own translation for the others. A fix made in Soluling Cloud reaches all the versions whose text it is. Plurals (`hours_one`, `hours_few`) are compared with all their original forms.
+
+It needs nothing from you: the backend reads the original file with `loadPath`, and Soluling Cloud publishes the originals when it builds the project. Until then the published translations are used as they are. Set `guard: false` to use them always.
 ## Options
 
 | Option | Default | |
@@ -62,6 +67,8 @@ After the first read, the list comes from the browser at once and is read again 
 | `loadPath` | `/locales/{{lng}}/{{ns}}.json` | The application's own files. Null for none |
 | `namespaceFilter` | the namespace's file | Which published files are the namespace's: `(fileName, namespace) => boolean` |
 | `timeout` | `3000` | Milliseconds to wait for the first download |
+| `guard` | `true` | Use a published translation only when its original text is the same as in this version of the application |
+| `originalLanguage` | i18next's `fallbackLng` | The language of the application's original texts |
 | `checkInterval` | a day | Milliseconds between the background checks for newer files; 0 checks on every load |
 | `cache` | `true` | Save the files in the browser (localStorage) |
 | `cdnUrl` | `https://www.soluling.com/artifacts` | The published files on Soluling's CDN, where the manifest is read first |
