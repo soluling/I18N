@@ -1,0 +1,37 @@
+{
+  "@@locale": "en",
+  "appTitle": "Driving Time Calculator",
+  "@appTitle": {
+    "description": "The title of the application"
+  },
+  "drivingTime": "Driving Time",
+  "distance": "Driving distance",
+  "distanceHint": "Distance in kilometers",
+  "speed": "Driving speed",
+  "speedHint": "Speed in kilometers per hour",
+  "calculate": "Calculate",
+  "result": "Driving time is {hours, plural, one{{hours} hour} other{{hours} hours}} {minutes, plural, one{{minutes} minute} other{{minutes} minutes}}",
+  "@result": {
+    "description": "The calculated driving time",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "resultMinutes": "Driving time is {minutes, plural, one{{minutes} minute} other{{minutes} minutes}}",
+  "@resultMinutes": {
+    "description": "The calculated driving time when it is less than an hour",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "language": "Language",
+  "checkTranslations": "Check for new translations",
+  "translationsChecked": "The newest translations are in use"
+}

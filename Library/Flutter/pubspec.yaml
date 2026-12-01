@@ -1,0 +1,31 @@
+name: soluling_ota
+description: Over-the-air translations from Soluling Cloud for Flutter apps that use Flutter's own localization (ARB files and flutter gen-l10n). A translation fix or a new language reaches the users without a new release.
+version: 1.0.0
+homepage: https://www.soluling.com/Documentation/OTA
+repository: https://github.com/soluling/I18N/tree/master/Library/Flutter
+topics:
+  - localization
+  - internationalization
+  - l10n
+  - i18n
+  - translation
+
+environment:
+  sdk: ^3.6.0
+  flutter: ">=3.27.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.2.0
+  intl: ">=0.19.0 <0.21.0"
+  path_provider: ^2.1.0
+  yaml: ^3.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+executables:
+  generate: generate

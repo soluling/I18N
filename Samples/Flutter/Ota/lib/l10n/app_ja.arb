@@ -1,0 +1,37 @@
+{
+  "@@locale": "ja",
+  "appTitle": "運転時間計算機",
+  "@appTitle": {
+    "description": "The title of the application"
+  },
+  "drivingTime": "運転時間",
+  "distance": "走行距離",
+  "distanceHint": "距離 (キロメートル)",
+  "speed": "速度",
+  "speedHint": "速度 (キロメートル毎時)",
+  "calculate": "計算",
+  "result": "運転時間は {hours, plural, other{{hours} 時間}} {minutes, plural, other{{minutes} 分}} です",
+  "@result": {
+    "description": "The calculated driving time",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "resultMinutes": "運転時間は {minutes, plural, other{{minutes} 分}} です",
+  "@resultMinutes": {
+    "description": "The calculated driving time when it is less than an hour",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "language": "言語",
+  "checkTranslations": "新しい翻訳を確認",
+  "translationsChecked": "最新の翻訳を使用しています"
+}

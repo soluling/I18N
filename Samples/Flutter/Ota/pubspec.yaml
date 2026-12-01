@@ -1,0 +1,29 @@
+name: driving_ota
+description: "The Driving sample with over-the-air translation updates from Soluling Cloud."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+  material_ui: ^1.1.0
+  soluling_ota:
+    path: ../../../Library/Flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  http: any
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  # flutter gen-l10n generates AppLocalizations from lib/l10n/*.arb (see l10n.yaml)
+  generate: true

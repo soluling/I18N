@@ -1,0 +1,129 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<project id="D0FA0809-25FC-43FE-91B5-9DB1A8536382" created="20261130T084622Z" lastmodified="20261130T084622Z" version="1.0.1124" stringid="13">
+  <lang id="fi"/>
+  <lang id="de"/>
+  <lang id="ja"/>
+  <node class="TFlutterSource" name="lib\l10n\app_en.arb" fullpath="D:\NT\Deploy\Samples\Flutter\Ota\lib\l10n\app_en.arb" original="en" lastmodified="20261130T084622Z" encoding="utf-8" useescaping="0">
+    <row id="@@locale" si="1">
+      <value>en</value>
+      <lang id="fi" st="4" or="4" rw="0" time="20261130T084622Z">fi</lang>
+      <lang id="de" st="4" or="4" rw="0" time="20261130T084622Z">de</lang>
+      <lang id="ja" st="4" or="4" rw="0" time="20261130T084622Z">ja</lang>
+    </row>
+    <row id="appTitle" si="2" scannedcomment="The title of the application">
+      <value>Driving Time Calculator</value>
+      <lang id="fi" st="4" or="4" rw="0" time="20261130T084622Z">Ajoaikalaskin</lang>
+      <lang id="de" st="4" or="4" rw="0" time="20261130T084622Z">Fahrzeitrechner</lang>
+      <lang id="ja" st="4" or="4" rw="0" time="20261130T084622Z">運転時間計算機</lang>
+    </row>
+    <row id="drivingTime" si="3">
+      <value>Driving Time</value>
+      <lang id="fi" st="4" or="4" rw="0" time="20261130T084622Z">Ajoaika</lang>
+      <lang id="de" st="4" or="4" rw="0" time="20261130T084622Z">Fahrzeit</lang>
+      <lang id="ja" st="4" or="4" rw="0" time="20261130T084622Z">運転時間</lang>
+    </row>
+    <row id="distance" si="4">
+      <value>Driving distance</value>
+      <lang id="fi" st="4" or="4" rw="0" time="20261130T084622Z">Ajomatka</lang>
+      <lang id="de" st="4" or="4" rw="0" time="20261130T084622Z">Fahrstrecke</lang>
+      <lang id="ja" st="4" or="4" rw="0" time="20261130T084622Z">走行距離</lang>
+    </row>
+    <row id="distanceHint" si="5">
+      <value>Distance in kilometers</value>
+      <lang id="fi" st="4" or="4" rw="0" time="20261130T084622Z">Etäisyys kilometreinä</lang>
+      <lang id="de" st="4" or="4" rw="0" time="20261130T084622Z">Entfernung in Kilometern</lang>
+      <lang id="ja" st="4" or="4" rw="0" time="20261130T084622Z">距離 (キロメートル)</lang>
+    </row>
+    <row id="speed" si="6">
+      <value>Driving speed</value>
+      <lang id="fi" st="4" or="4" rw="0" time="20261130T084622Z">Ajonopeus</lang>
+      <lang id="de" st="4" or="4" rw="0" time="20261130T084622Z">Geschwindigkeit</lang>
+      <lang id="ja" st="4" or="4" rw="0" time="20261130T084622Z">速度</lang>
+    </row>
+    <row id="speedHint" si="7">
+      <value>Speed in kilometers per hour</value>
+      <lang id="fi" st="4" or="4" rw="0" time="20261130T084622Z">Nopeus kilometreinä tunnissa</lang>
+      <lang id="de" st="4" or="4" rw="0" time="20261130T084622Z">Geschwindigkeit in Kilometern pro Stunde</lang>
+      <lang id="ja" st="4" or="4" rw="0" time="20261130T084622Z">速度 (キロメートル毎時)</lang>
+    </row>
+    <row id="calculate" si="8">
+      <value>Calculate</value>
+      <lang id="fi" st="4" or="4" rw="0" time="20261130T084622Z">Laske</lang>
+      <lang id="de" st="4" or="4" rw="0" time="20261130T084622Z">Berechnen</lang>
+      <lang id="ja" st="4" or="4" rw="0" time="20261130T084622Z">計算</lang>
+    </row>
+    <row id="result" si="9" scannedcomment="The calculated driving time" codep="1">
+      <value startpattern="1">Driving time is {0} {1}</value>
+      <pattern plural="pfOne" index="0">{hours} hour</pattern>
+      <pattern plural="pfOther" index="0">{hours} hours</pattern>
+      <pattern plural="pfOne" index="1">{minutes} minute</pattern>
+      <pattern plural="pfOther" index="1">{minutes} minutes</pattern>
+      <lang id="fi" st="4" or="4" rw="0" time="20261130T084622Z">Ajoaika on {hours, plural, one{{hours} tunti} other{{hours} tuntia}} {minutes, plural, one{{minutes} minuutti} other{{minutes} minuuttia}}</lang>
+      <lang id="de" st="4" or="4" rw="0" time="20261130T084622Z">Die Fahrzeit beträgt {hours, plural, one{{hours} Stunde} other{{hours} Stunden}} {minutes, plural, one{{minutes} Minute} other{{minutes} Minuten}}</lang>
+      <lang id="ja" st="4" or="4" rw="0" time="20261130T084622Z">運転時間は {hours, plural, other{{hours} 時間}} {minutes, plural, other{{minutes} 分}} です</lang>
+    </row>
+    <row id="resultMinutes" si="10" scannedcomment="The calculated driving time when it is less than an hour" codep="1">
+      <value startpattern="1">Driving time is {0}</value>
+      <pattern plural="pfOne">{minutes} minute</pattern>
+      <pattern plural="pfOther">{minutes} minutes</pattern>
+      <lang id="fi" st="4" or="4" rw="0" time="20261130T084622Z">Ajoaika on {minutes, plural, one{{minutes} minuutti} other{{minutes} minuuttia}}</lang>
+      <lang id="de" st="4" or="4" rw="0" time="20261130T084622Z">Die Fahrzeit beträgt {minutes, plural, one{{minutes} Minute} other{{minutes} Minuten}}</lang>
+      <lang id="ja" st="4" or="4" rw="0" time="20261130T084622Z">運転時間は {minutes, plural, other{{minutes} 分}} です</lang>
+    </row>
+    <row id="language" si="11">
+      <value>Language</value>
+      <lang id="fi" st="4" or="4" rw="0" time="20261130T084622Z">Kieli</lang>
+      <lang id="de" st="4" or="4" rw="0" time="20261130T084622Z">Sprache</lang>
+      <lang id="ja" st="4" or="4" rw="0" time="20261130T084622Z">言語</lang>
+    </row>
+    <row id="checkTranslations" si="12">
+      <value>Check for new translations</value>
+      <lang id="fi" st="4" or="4" rw="0" time="20261130T084622Z">Tarkista uudet käännökset</lang>
+      <lang id="de" st="4" or="4" rw="0" time="20261130T084622Z">Nach neuen Übersetzungen suchen</lang>
+      <lang id="ja" st="4" or="4" rw="0" time="20261130T084622Z">新しい翻訳を確認</lang>
+    </row>
+    <row id="translationsChecked" si="13">
+      <value>The newest translations are in use</value>
+      <lang id="fi" st="4" or="4" rw="0" time="20261130T084622Z">Uusimmat käännökset ovat käytössä</lang>
+      <lang id="de" st="4" or="4" rw="0" time="20261130T084622Z">Die neuesten Übersetzungen werden verwendet</lang>
+      <lang id="ja" st="4" or="4" rw="0" time="20261130T084622Z">最新の翻訳を使用しています</lang>
+    </row>
+    <data>
+      ewogICJAQGxvY2FsZSI6ICJlbiIsCiAgImFwcFRpdGxlIjogIkRyaXZpbmcgVGltZSBDYWxjdWxhdG9yIiwKICAiQGFwcFRpdGxl
+      IjogewogICAgImRlc2NyaXB0aW9uIjogIlRoZSB0aXRsZSBvZiB0aGUgYXBwbGljYXRpb24iCiAgfSwKICAiZHJpdmluZ1RpbWUi
+      OiAiRHJpdmluZyBUaW1lIiwKICAiZGlzdGFuY2UiOiAiRHJpdmluZyBkaXN0YW5jZSIsCiAgImRpc3RhbmNlSGludCI6ICJEaXN0
+      YW5jZSBpbiBraWxvbWV0ZXJzIiwKICAic3BlZWQiOiAiRHJpdmluZyBzcGVlZCIsCiAgInNwZWVkSGludCI6ICJTcGVlZCBpbiBr
+      aWxvbWV0ZXJzIHBlciBob3VyIiwKICAiY2FsY3VsYXRlIjogIkNhbGN1bGF0ZSIsCiAgInJlc3VsdCI6ICJEcml2aW5nIHRpbWUg
+      aXMge2hvdXJzLCBwbHVyYWwsIG9uZXt7aG91cnN9IGhvdXJ9IG90aGVye3tob3Vyc30gaG91cnN9fSB7bWludXRlcywgcGx1cmFs
+      LCBvbmV7e21pbnV0ZXN9IG1pbnV0ZX0gb3RoZXJ7e21pbnV0ZXN9IG1pbnV0ZXN9fSIsCiAgIkByZXN1bHQiOiB7CiAgICAiZGVz
+      Y3JpcHRpb24iOiAiVGhlIGNhbGN1bGF0ZWQgZHJpdmluZyB0aW1lIiwKICAgICJwbGFjZWhvbGRlcnMiOiB7CiAgICAgICJob3Vy
+      cyI6IHsKICAgICAgICAidHlwZSI6ICJpbnQiCiAgICAgIH0sCiAgICAgICJtaW51dGVzIjogewogICAgICAgICJ0eXBlIjogImlu
+      dCIKICAgICAgfQogICAgfQogIH0sCiAgInJlc3VsdE1pbnV0ZXMiOiAiRHJpdmluZyB0aW1lIGlzIHttaW51dGVzLCBwbHVyYWws
+      IG9uZXt7bWludXRlc30gbWludXRlfSBvdGhlcnt7bWludXRlc30gbWludXRlc319IiwKICAiQHJlc3VsdE1pbnV0ZXMiOiB7CiAg
+      ICAiZGVzY3JpcHRpb24iOiAiVGhlIGNhbGN1bGF0ZWQgZHJpdmluZyB0aW1lIHdoZW4gaXQgaXMgbGVzcyB0aGFuIGFuIGhvdXIi
+      LAogICAgInBsYWNlaG9sZGVycyI6IHsKICAgICAgIm1pbnV0ZXMiOiB7CiAgICAgICAgInR5cGUiOiAiaW50IgogICAgICB9CiAg
+      ICB9CiAgfSwKICAibGFuZ3VhZ2UiOiAiTGFuZ3VhZ2UiLAogICJjaGVja1RyYW5zbGF0aW9ucyI6ICJDaGVjayBmb3IgbmV3IHRy
+      YW5zbGF0aW9ucyIsCiAgInRyYW5zbGF0aW9uc0NoZWNrZWQiOiAiVGhlIG5ld2VzdCB0cmFuc2xhdGlvbnMgYXJlIGluIHVzZSIK
+      fQo=
+    </data>
+  </node>
+  <terminology>
+    <shared>
+      <item name="Local" type="TSqliteTermbase"/>
+    </shared>
+  </terminology>
+  <tm>
+    <shared>
+      <item name="Local" type="TSqliteTranslationMemory"/>
+      <item name="Shadow translation memory" type="TCacheTranslationMemory"/>
+    </shared>
+  </tm>
+  <mt>
+    <shared>
+      <item name="Azure" type="TMicrosoftTranslator"/>
+      <item name="Claude" type="TClaudeTranslator"/>
+      <item name="DeepL" type="TDeepLTranslator"/>
+      <item name="Google" type="TGoogleTranslate"/>
+    </shared>
+  </mt>
+</project>
