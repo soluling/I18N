@@ -89,6 +89,7 @@ The last parameter of `loadOtaMessages`, `refreshOtaMessages`, and `getOtaLangua
 | `guard` | `true` | Compare the original texts when `original` is given |
 | `cdnUrl` | `https://www.soluling.com/artifacts` | The published files on Soluling's CDN, where the manifest is read first |
 | `apiUrl` | `https://www.soluling.com/api` | Soluling's API, for the manifest when the CDN doesn't have it |
+| `channel` | none | `'staging'`: read the project's staging channel for in-context editing, the files of the in-context editor's **Update page**. Every request then reads the newest build. Only in a staging deployment. See [@soluling/ota](https://www.npmjs.com/package/@soluling/ota#the-staging-channel-of-in-context-editing) |
 
 Each server process keeps its own copy, so with several instances, each one checks on its own, and they can differ for up to `revalidate` seconds.
 

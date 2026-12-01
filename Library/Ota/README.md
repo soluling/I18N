@@ -43,6 +43,24 @@ After the first visit, `loadOtaFile` returns the file saved in the browser at on
 | `cdnUrl` | `https://www.soluling.com/artifacts` | The published files on Soluling's CDN, where the manifest is read first |
 | `apiUrl` | `https://www.soluling.com/api` | Soluling's API, for the manifest when the CDN doesn't have it |
 | `originals` | `false` | Also load the original file that the published file was built from, as `file.original`. See below. |
+| `channel` | none | `'staging'` reads the project's staging channel for in-context editing. See below. |
+
+## The staging channel of in-context editing
+
+A staging deployment of the application, where reviewers translate on the page with Soluling's [in-context editing](https://www.soluling.com/Documentation/InContextWeb), can read the project's staging channel instead of the published files. When a reviewer clicks **Update page** in the in-context editor, Soluling Cloud builds the files with the hidden ids of in-context editing and publishes them to the staging channel. The page then reloads, and the application shows the new translations itself, including the ones the editor can't show on the page, such as plurals and texts with placeholders.
+
+```js
+const file = await loadOtaFile('<project GUID>', ['fi'], { channel: environment.staging ? 'staging' : undefined });
+```
+
+With `channel: 'staging'`:
+
+- The manifest is read from the API only (`artifacts/{projectGuid}/staging/manifest`), never from the CDN, so a new build is seen at once.
+- Every load waits for the manifest and uses the newest files. The published files are used at once and checked in the background instead.
+- The files are saved in the browser under their own keys, apart from the published ones.
+- The page gets `window.solulingStaging` and a `soluling-staging` event, which show the in-context editor's **Update page** button.
+
+The project's staging channel must be on (Manage Project, *Staging channel*). The API serves the staging manifest only to the project's in-context editing sites and `localhost`. Never use the staging channel in production.
 
 ## Several versions of the application
 
@@ -71,6 +89,7 @@ Soluling Cloud publishes the originals of the i18next, React Intl, Vue I18n, and
 
 | Version | |
 | --- | --- |
+| 1.4 | The `channel: 'staging'` option: the staging channel of in-context editing, for the in-context editor's Update page. |
 | 1.3 | The `originals` option and `guardMessages`: a translation of a text that has changed since this version of the application is not used. |
 | 1.2 | `readManifest` reads the manifest again with `refresh`, for servers, where a process lives longer than a page; `getPublishedLanguages`. |
 | 1.1 | The i18next backend moved to its own package, [@soluling/i18next](https://www.npmjs.com/package/@soluling/i18next). |

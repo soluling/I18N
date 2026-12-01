@@ -6,6 +6,7 @@ import
   getCookie,
   getOtaLanguages as getPublishedLanguages,
   loadOtaFile,
+  OtaChannel,
   OtaOptions as CoreOtaOptions,
   setCookie,
   SOLULING_API_URL,
@@ -266,6 +267,7 @@ export interface OtaOptions extends TranslateOptions
   fileFilter?: (fileName: string) => boolean; // Which published files are the application's, when the project has others too. Default: the files of the format (.json or .arb)
   cache?: boolean;                            // Save the translations in the browser (localStorage). Default true
   checkInterval?: number;                     // Milliseconds between the background checks for newer translations. Default a day; 0 checks on every load
+  channel?: OtaChannel | null;                // 'staging': the project's staging channel for in-context editing, with the hidden ids - the in-context editor's Update page. Only in a staging build. Default null
 }
 
 // The options of @soluling/ota: the files of the format, unless fileFilter chooses them

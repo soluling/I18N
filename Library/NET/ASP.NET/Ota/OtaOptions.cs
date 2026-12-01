@@ -59,17 +59,43 @@ namespace Soluling.AspNet
     /// <summary>The HTTP client to use. Default: one of its own. For tests and proxies.</summary>
     public HttpClient HttpClient { get; set; }
 
+    /// <summary>The value of <see cref="Channel"/> for the staging channel of in-context editing.</summary>
+    public const string STAGING_CHANNEL = "staging";
+
+    /// <summary>
+    /// "staging": read the project's staging channel for in-context editing instead of the published
+    /// files - the files of the in-context editor's Update page, with the hidden ids of in-context
+    /// editing. Then every page request first checks the staging manifest (at most every
+    /// <see cref="StagingCheckInterval"/>) and waits for a changed file, so a reviewer's reload after
+    /// Update page shows the new translations. The manifest is read from the API only, and the files
+    /// are kept apart from the published ones. Only in a staging deployment, never in production.
+    /// Default null: the published files.
+    /// </summary>
+    public string Channel { get; set; }
+
+    /// <summary>
+    /// With the staging channel, the shortest time between two checks of the staging manifest: page
+    /// requests within it use the translations of the last check. Default 2 seconds, which is one
+    /// check per page load.
+    /// </summary>
+    public TimeSpan StagingCheckInterval { get; set; } = TimeSpan.FromSeconds(2);
+
+    internal bool IsStaging => string.Equals(Channel, STAGING_CHANNEL, StringComparison.OrdinalIgnoreCase);
+
     internal string GetCacheDir()
     {
       if (CacheDir != null)
-        return CacheDir;
+        return IsStaging && (CacheDir != "") ? Path.Combine(CacheDir, STAGING_CHANNEL) : CacheDir;
 
       var root = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
 
       if (string.IsNullOrEmpty(root))
         root = Path.GetTempPath();
 
-      return Path.Combine(root, "Soluling", "Ota", ProjectGuid ?? "");
+      var dir = Path.Combine(root, "Soluling", "Ota", ProjectGuid ?? "");
+
+      // The staging channel's files apart from the published ones
+      return IsStaging ? Path.Combine(dir, STAGING_CHANNEL) : dir;
     }
   }
 }

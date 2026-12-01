@@ -74,6 +74,7 @@ The last parameter of `installOta` and `loadOtaMessages`:
 | `cache` | `true` | Save the files in the browser (localStorage) |
 | `cdnUrl` | `https://www.soluling.com/artifacts` | The published files on Soluling's CDN, where the manifest is read first |
 | `apiUrl` | `https://www.soluling.com/api` | Soluling's API, for the manifest when the CDN doesn't have it |
+| `channel` | none | `'staging'`: read the project's staging channel for in-context editing, the files of the in-context editor's **Update page**, instead of the published files. Only in a staging build. See [@soluling/ota](https://www.npmjs.com/package/@soluling/ota#the-staging-channel-of-in-context-editing) |
 
 It needs Vue 3 and Vue I18n 9 or later, in either mode (`legacy: false` or the legacy API). The manifest, the browser cache, and the checks are in [@soluling/ota](https://www.npmjs.com/package/@soluling/ota), the over-the-air core of Soluling's JavaScript libraries, which npm installs with this package. Vue is a peer dependency: the package uses the Vue of the application.
 

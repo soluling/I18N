@@ -39,6 +39,47 @@ export interface OtaOptions extends LanguageOptions
   checkInterval?: number;                     // Milliseconds between the background checks for newer files. Default a day; 0 checks on every load
   refresh?: boolean;                          // Download now, even if a file is saved, such as for a "Check for new translations" command. The saved file when the download fails. Default false
   originals?: boolean;                        // Also load the original file that the published file was built from (OtaFile.original), to compare the original texts with guardMessages. Default false
+  channel?: OtaChannel | null;                // 'staging': read the project's staging channel for in-context editing instead of the published files. Only in a staging build of the application. Default null
+}
+
+// The staging channel of in-context editing: the files of the in-context editor's Update page, with
+// the hidden ids of in-context editing, which Soluling Cloud publishes apart from the normal files
+// when the project has its staging channel on. A staging build of the application reads it so that
+// a reviewer sees the new translations, rendered by the application, after the page reloads:
+//
+// - the manifest is read from the API only (artifacts/{projectGuid}/staging/manifest), never from
+//   the CDN, so the newest build is seen at once
+// - every load waits for the manifest and uses the newest files, instead of using the saved ones and
+//   checking in the background
+// - the files are saved under their own keys, so the staging and the normal files never mix
+// - the page gets window.solulingStaging = { project }, and a soluling-staging event, which tell
+//   Soluling's in-context editing script to show its Update page button
+//
+// The API serves the staging manifest only to the project's in-context editing sites and localhost.
+// Never use it in production.
+export type OtaChannel = 'staging';
+
+function isStaging(options: OtaOptions | null | undefined): boolean
+{
+  return options?.channel === 'staging';
+}
+
+// The project in the keys of the saved files: staging:<guid> for the staging channel
+function getStoreId(projectGuid: string, options: OtaOptions | null | undefined): string
+{
+  return isStaging(options) ? `staging:${projectGuid}` : projectGuid;
+}
+
+// Tells Soluling's in-context editing script (incontext.js) that the page reads the staging channel
+function markStaging(projectGuid: string)
+{
+  if (typeof window === 'undefined')
+    return;
+
+  (window as unknown as { solulingStaging?: { project: string } }).solulingStaging = { project: projectGuid };
+
+  if ((typeof window.dispatchEvent === 'function') && (typeof CustomEvent === 'function'))
+    window.dispatchEvent(new CustomEvent('soluling-staging', { detail: { project: projectGuid } }));
 }
 
 // One published file in the project's manifest (GET artifacts/{projectGuid}/manifest)
@@ -184,6 +225,9 @@ export function withParents(languages: string[]): string[]
 
 // Translations change a few times a year: a check on every page load would only cost
 const DEFAULT_CHECK_INTERVAL = 24 * 60 * 60 * 1000;
+
+// Milliseconds the staging channel waits for its files: the page was reloaded to show them
+const STAGING_TIMEOUT = 10000;
 
 // The storage of the browser, or null where there is none (server rendering) or it is blocked
 function getStorage(): Storage | null
@@ -363,7 +407,8 @@ export function readOriginals(projectGuid: string, options: OtaOptions | null, t
 {
   options = options || {};
 
-  let key = projectGuid.toLowerCase();
+  let staging = isStaging(options);
+  let key = getStoreId(projectGuid, options).toLowerCase();
 
   if (options.refresh)
     delete originalsRequests[key];
@@ -379,7 +424,18 @@ export function readOriginals(projectGuid: string, options: OtaOptions | null, t
   let controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
   let timer = (controller && (timeout > 0)) ? setTimeout(() => controller!.abort(), timeout) : null;
 
-  let request = fetch(`${cdnUrl}/${projectGuid}/originals.json`, controller ? { signal: controller.signal } : undefined)
+  // The staging channel's list changes with every Update page: never from a cache
+  let init: RequestInit = {};
+
+  if (controller)
+    init.signal = controller.signal;
+
+  if (staging)
+    init.cache = 'no-store';
+
+  let url = staging ? `${cdnUrl}/${projectGuid}/staging/originals.json` : `${cdnUrl}/${projectGuid}/originals.json`;
+
+  let request = fetch(url, init)
     .then(response =>
     {
       if (response.status === 404)
@@ -396,8 +452,9 @@ export function readOriginals(projectGuid: string, options: OtaOptions | null, t
     })
     .then(items =>
     {
-      // Failed: a later call on this page tries again
-      if (!items)
+      // Failed: a later call on this page tries again. The staging channel's list is kept only while
+      // it is read, as its manifest is.
+      if (!items || staging)
         delete originalsRequests[key];
 
       return items;
@@ -444,7 +501,12 @@ export function readManifest(projectGuid: string, options: OtaOptions | null, ti
 {
   options = options || {};
 
-  let key = projectGuid.toLowerCase();
+  let staging = isStaging(options);
+  let store = getStoreId(projectGuid, options);
+  let key = store.toLowerCase();
+
+  if (staging)
+    markStaging(projectGuid);
 
   if (options.refresh)
     delete manifestRequests[key];
@@ -454,11 +516,16 @@ export function readManifest(projectGuid: string, options: OtaOptions | null, ti
 
   let apiUrl = (options.apiUrl || SOLULING_API_URL).replace(/\/+$/, '');
   let cdnUrl = getCdnUrl(options);
-  let manifest = cdnUrl ? fetchText(`${cdnUrl}/${projectGuid}/manifest.json`, timeout) : Promise.resolve<string | null>(null);
   let cache = options.cache !== false;
   let languageOptions = options;
 
-  let request = manifest.then(text => text || fetchText(`${apiUrl}/artifacts/${projectGuid}/manifest`, timeout)).then(text =>
+  // The staging channel's manifest is in the API only: the newest build at once, for the allowed sites
+  let read = staging ?
+    fetchText(`${apiUrl}/artifacts/${projectGuid}/staging/manifest`, timeout) :
+    (cdnUrl ? fetchText(`${cdnUrl}/${projectGuid}/manifest.json`, timeout) : Promise.resolve<string | null>(null))
+      .then(text => text || fetchText(`${apiUrl}/artifacts/${projectGuid}/manifest`, timeout));
+
+  let request = read.then(text =>
   {
     let items: ManifestItem[] | null;
 
@@ -479,7 +546,12 @@ export function readManifest(projectGuid: string, options: OtaOptions | null, ti
     }
 
     if (cache)
-      writeCachedLanguages(projectGuid, getPublishedLanguages(items, languageOptions));
+      writeCachedLanguages(store, getPublishedLanguages(items, languageOptions));
+
+    // The staging channel changes with every Update page: kept only while it is read, so a server,
+    // whose process outlives a page load, also sees the next build
+    if (staging)
+      delete manifestRequests[key];
 
     return items;
   });
@@ -500,6 +572,7 @@ function downloadFile(
   let format = options.format || 'json';
   let filter = getFileFilter(options);
   let cache = options.cache !== false;
+  let store = getStoreId(projectGuid, options);
 
   return readManifest(projectGuid, options, timeout).then(items =>
   {
@@ -513,12 +586,12 @@ function downloadFile(
       if (!item)
         continue;
 
-      let cached = cache ? readCache(projectGuid, id, options.cacheName) : null;
+      let cached = cache ? readCache(store, id, options.cacheName) : null;
       let saved = cached && (cached.hash === item.hash) && (cached.format === format) ? cached : null;
 
       if (saved && !options.originals)
       {
-        saveChecked(projectGuid);
+        saveChecked(store);
         return { id, data: saved.data };
       }
 
@@ -547,19 +620,38 @@ function downloadFile(
           else if (cached && (cached.hash === found.hash))
             value.original = cached.original;
 
-          writeCache(projectGuid, id, options.cacheName, value);
+          writeCache(store, id, options.cacheName, value);
         }
 
-        saveChecked(projectGuid);
+        saveChecked(store);
 
         return options.originals ? { id, data, original: originalFile ? originalFile.data : null } : { id, data };
       });
     }
 
     // Nothing of the candidate languages published: checked all the same
-    saveChecked(projectGuid);
+    saveChecked(store);
     return null;
   });
+}
+
+// The file saved in the browser for the first candidate that has one, without any check, or null
+function readSavedFile(store: string, candidates: string[], options: OtaOptions): OtaFile | null
+{
+  if (options.cache === false)
+    return null;
+
+  let format = options.format || 'json';
+
+  for (let id of candidates)
+  {
+    let cached = readCache(store, id, options.cacheName);
+
+    if (cached && (cached.format === format))
+      return options.originals ? { id, data: cached.data, original: cached.original ? cached.original.data : null } : { id, data: cached.data };
+  }
+
+  return null;
 }
 
 // The published file of the first candidate language that has one: the file saved in the browser
@@ -574,16 +666,28 @@ export function loadOtaFile(
 {
   let opts: OtaOptions = options || {};
   let format = opts.format || 'json';
-  let timeout = (opts.timeout != null) ? opts.timeout : 3000;
+  let staging = isStaging(opts);
+  let store = getStoreId(projectGuid, opts);
+
+  // The staging channel waits longer: the page has just been reloaded to show a new build
+  let timeout = (opts.timeout != null) ? opts.timeout : (staging ? STAGING_TIMEOUT : 3000);
+
+  // The staging channel: the newest build on every load, so the reload after Update page shows it.
+  // The saved file only when the download fails.
+  if (staging && !opts.refresh)
+    return downloadFile(projectGuid, candidates, opts, timeout).catch(() => null).then(file =>
+      file || readSavedFile(store, candidates, opts));
 
   // Check now: read the manifest again and download a newer file, or use the saved one
   if (opts.refresh)
   {
-    delete manifestRequests[projectGuid.toLowerCase()];
-    delete originalsRequests[projectGuid.toLowerCase()];
+    delete manifestRequests[store.toLowerCase()];
+    delete originalsRequests[store.toLowerCase()];
 
     return downloadFile(projectGuid, candidates, opts, timeout).catch(() => null).then(file =>
-      file || loadOtaFile(projectGuid, candidates, { ...opts, refresh: false, checkInterval: DEFAULT_CHECK_INTERVAL }));
+      file || (staging ?
+        readSavedFile(store, candidates, opts) :
+        loadOtaFile(projectGuid, candidates, { ...opts, refresh: false, checkInterval: DEFAULT_CHECK_INTERVAL })));
   }
 
   // Saved before: use it now, and check for a newer one for the next load
@@ -591,7 +695,7 @@ export function loadOtaFile(
   {
     for (let id of candidates)
     {
-      let cached = readCache(projectGuid, id, opts.cacheName);
+      let cached = readCache(store, id, opts.cacheName);
 
       if (cached && (cached.format === format))
       {
@@ -601,7 +705,7 @@ export function loadOtaFile(
         // the background at once: until then it is not guarded
         let needsOriginal = !!opts.originals && (cached.original === undefined);
 
-        if (needsOriginal || !checkedRecently(projectGuid, interval))
+        if (needsOriginal || !checkedRecently(store, interval))
           downloadFile(projectGuid, candidates, opts, 0).catch(() => null);
 
         if (opts.originals)
@@ -627,9 +731,16 @@ export function getOtaLanguages(
   options?: OtaOptions | null): Promise<string[]>
 {
   let opts: OtaOptions = options || {};
-  let timeout = (opts.timeout != null) ? opts.timeout : 3000;
+  let staging = isStaging(opts);
+  let timeout = (opts.timeout != null) ? opts.timeout : (staging ? STAGING_TIMEOUT : 3000);
   let interval = (opts.checkInterval != null) ? opts.checkInterval : DEFAULT_CHECK_INTERVAL;
-  let cached = (opts.cache !== false) ? readCachedLanguages(projectGuid) : null;
+  let cached = (opts.cache !== false) ? readCachedLanguages(getStoreId(projectGuid, opts)) : null;
+
+  // The staging channel: the languages of the newest build, the saved list only when the read fails
+  if (staging)
+    return readManifest(projectGuid, opts, timeout)
+      .then(items => items ? getPublishedLanguages(items, opts) : (cached ? cached.languages : []))
+      .catch(() => (cached ? cached.languages : []));
 
   if (cached)
   {

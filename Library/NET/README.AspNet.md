@@ -28,6 +28,12 @@ A language added in Soluling Cloud after the deployment can be selected too: `Us
 app.UseRequestLocalization(options.AddSolulingOtaLanguages(app.Services));
 ```
 
+In a staging deployment where reviewers translate on the page with Soluling's [in-context editing](https://www.soluling.com/Documentation/InContextWeb#update), read the project's staging channel instead: the files of the in-context editor's **Update page**, with the hidden ids of in-context editing. Every page request then checks the staging manifest first, at most every 2 seconds (`StagingCheckInterval`), so the reviewer's reload shows the new translations. Add `data-staging="true"` to the in-context editing script tag, so that it shows the Update page button. Never set it in production:
+
+```csharp
+builder.Services.AddSolulingOta(projectGuid, options => options.Channel = "staging");
+```
+
 See the [ASP.NET Core guide](https://www.soluling.com/Guides/AspNetCore#ota) and the [Razor Pages OTA sample](https://github.com/soluling/I18N/tree/master/Samples/ASP.NET/Core/RazorPages/Ota).
 
 ## Request localization with the deployed languages

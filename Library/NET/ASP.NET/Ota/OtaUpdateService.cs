@@ -75,6 +75,42 @@ namespace Soluling.AspNet
     // One check at a time: the timer and a webhook call can come together
     private readonly SemaphoreSlim updating = new(1, 1);
 
+    // The staging channel: when a page request last checked the staging manifest (ticks)
+    private long lastStagingCheck;
+
+    /// <summary>
+    /// With the staging channel, checks the staging manifest before a page request, unless a check
+    /// was started less than <see cref="OtaOptions.StagingCheckInterval"/> ago, and waits for it, so the
+    /// page shows the newest staging build. Does nothing without the staging channel. A failed check
+    /// is logged, and the request uses the translations there are. Called by the middleware that
+    /// <see cref="OtaServiceCollectionExtension.AddSolulingOta"/> adds.
+    /// </summary>
+    public async Task CheckStagingAsync(CancellationToken cancellationToken = default)
+    {
+      if (!options.IsStaging || string.IsNullOrEmpty(options.ProjectGuid))
+        return;
+
+      var now = DateTime.UtcNow.Ticks;
+      var last = Interlocked.Read(ref lastStagingCheck);
+
+      // Within the interval, or another request just started a check
+      if ((now - last < options.StagingCheckInterval.Ticks) || (Interlocked.CompareExchange(ref lastStagingCheck, now, last) != last))
+        return;
+
+      try
+      {
+        await UpdateAsync(true, cancellationToken);
+      }
+      catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+      {
+        throw;
+      }
+      catch (Exception ex)
+      {
+        logger.LogWarning(ex, "Soluling OTA: could not check the staging channel");
+      }
+    }
+
     /// <summary>
     /// Checks once: downloads the changed files and updates the store. Returns whether the
     /// translations changed. Called by the timer, and by the webhook endpoint
@@ -111,6 +147,19 @@ namespace Soluling.AspNet
     // when neither answered.
     private async Task<string> GetManifestAsync(HttpClient client, bool fromApi, CancellationToken cancellationToken)
     {
+      // The staging channel's manifest is in the API only
+      if (options.IsStaging)
+      {
+        var url = $"{(options.ApiUrl ?? OtaOptions.DEFAULT_API_URL).TrimEnd('/')}/artifacts/{options.ProjectGuid}/staging/manifest";
+        using var stagingResponse = await client.GetAsync(url, cancellationToken);
+
+        if (stagingResponse.IsSuccessStatusCode)
+          return await stagingResponse.Content.ReadAsStringAsync(cancellationToken);
+
+        logger.LogWarning("Soluling OTA: the staging manifest of project {Project} answered {Status}", options.ProjectGuid, (int)stagingResponse.StatusCode);
+        return null;
+      }
+
       if (!fromApi && !string.IsNullOrEmpty(options.CdnUrl))
       {
         using var response = await client.GetAsync($"{options.CdnUrl.TrimEnd('/')}/{options.ProjectGuid}/manifest.json", cancellationToken);

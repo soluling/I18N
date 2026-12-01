@@ -154,6 +154,7 @@ All the [TranslateOptions](#translateoptions), and:
 | `fileFilter` | the files of `format` | Which published files are the application's, when the project has other files too: `(fileName: string) => boolean` |
 | `cdnUrl` | `SOLULING_CDN_URL` | The published files on Soluling's CDN, where the manifest is read first |
 | `apiUrl` | `SOLULING_API_URL` | Soluling's API, for the manifest when the CDN doesn't have it yet |
+| `channel` | none | `'staging'`: read the project's staging channel for in-context editing, the files of the in-context editor's **Update page**, instead of the published files. Only in a staging build. See [@soluling/ota](https://www.npmjs.com/package/@soluling/ota#the-staging-channel-of-in-context-editing) |
 
 ### getOtaLanguages
 

@@ -24,6 +24,8 @@ namespace Soluling.AspNet
     /// builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
     /// builder.Services.AddSolulingOta("1b6e2f0a-4c2d-4e9a-9f1a-example-guid");
     /// </code>
+    /// In a staging deployment for in-context editing, set <see cref="OtaOptions.Channel"/> to
+    /// "staging": the application then reads the staging channel, and checks it before every page.
     /// </summary>
     /// <param name="services">The application's services.</param>
     /// <param name="projectGuid">The GUID of the project in Soluling Cloud, shown on its Manage page.</param>
@@ -53,6 +55,9 @@ namespace Soluling.AspNet
       // One instance: the hosted service's timer and the webhook endpoint (MapSolulingOta) share it
       services.AddSingleton<OtaUpdateService>();
       services.AddHostedService(provider => provider.GetRequiredService<OtaUpdateService>());
+
+      // The staging channel's check before each page request; nothing without it
+      services.AddTransient<Microsoft.AspNetCore.Hosting.IStartupFilter, OtaStagingStartupFilter>();
 
       return services;
     }

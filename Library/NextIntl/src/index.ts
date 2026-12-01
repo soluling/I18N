@@ -78,6 +78,19 @@ function getKey(projectGuid: string, locale: string): string
   return `${projectGuid.toLowerCase()}:${locale.toLowerCase()}`;
 }
 
+// The staging channel of in-context editing (channel: 'staging'): every request reads the newest
+// build, so a reviewer's reload after Update page shows it - nothing is kept in memory for it
+function isStaging(options?: OtaServerOptions | null): boolean
+{
+  return options?.channel === 'staging';
+}
+
+// The key of the memory: the staging channel apart from the published files
+function getStoreGuid(projectGuid: string, options?: OtaServerOptions | null): string
+{
+  return isStaging(options) ? `staging:${projectGuid}` : projectGuid;
+}
+
 function getRevalidate(options?: OtaServerOptions | null): number
 {
   return ((options?.revalidate != null) ? options.revalidate : DEFAULT_REVALIDATE) * 1000;
@@ -140,7 +153,7 @@ async function fetchMessages(projectGuid: string, locale: string, options: OtaSe
 // messages there were.
 function check(projectGuid: string, locale: string, options: OtaServerOptions | null | undefined, refresh: boolean): Promise<void>
 {
-  let key = getKey(projectGuid, locale);
+  let key = getKey(getStoreGuid(projectGuid, options), locale);
   let entry = entries.get(key);
 
   if (entry?.pending)
@@ -188,10 +201,15 @@ export async function loadOtaMessages(
   if (!guid || !locale)
     return ownMessages || {};
 
-  let key = getKey(guid, locale);
+  let key = getKey(getStoreGuid(guid, options), locale);
   let entry = entries.get(key);
 
-  if (!entry || (!entry.time && entry.pending))
+  if (isStaging(options))
+  {
+    // The staging channel: the newest build on every request
+    await check(guid, locale, options, true);
+  }
+  else if (!entry || (!entry.time && entry.pending))
   {
     // Not loaded yet: wait for it
     await check(guid, locale, options, false);
@@ -230,12 +248,13 @@ export async function refreshOtaMessages(
   if (!guid)
     return;
 
-  let prefix = `${guid.toLowerCase()}:`;
+  let store = getStoreGuid(guid, options).toLowerCase();
+  let prefix = `${store}:`;
   let locales = locale ? [locale] : [...entries.keys()].filter(key => key.startsWith(prefix)).map(key => key.substring(prefix.length));
 
   await Promise.all(locales.map(id => check(guid, id, options, true)));
 
-  languageEntries.delete(guid.toLowerCase());
+  languageEntries.delete(store);
 }
 
 /**
@@ -251,7 +270,7 @@ export async function getOtaLanguages(projectGuid: string, options?: OtaServerOp
   if (!guid)
     return [];
 
-  let key = guid.toLowerCase();
+  let key = getStoreGuid(guid, options).toLowerCase();
   let entry = languageEntries.get(key);
 
   let read = (refresh: boolean) =>
@@ -272,7 +291,9 @@ export async function getOtaLanguages(projectGuid: string, options?: OtaServerOp
     return pending;
   };
 
-  if (!entry || (!entry.time && entry.pending))
+  if (isStaging(options))
+    await read(true);
+  else if (!entry || (!entry.time && entry.pending))
     await (entry?.pending ?? read(false));
   else if (!entry.pending && (Date.now() - entry.time >= getRevalidate(options)))
     read(true).catch(() => undefined);
