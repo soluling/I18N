@@ -37,6 +37,14 @@ export function bootstrap()
       provideZonelessChangeDetection(),
 
       LocaleService,
+
+      // LOCALE_ID is normally just the language of the loaded translations:
+      //   { provide: LOCALE_ID, deps: [LocaleService], useFactory: (service: LocaleService) => service.localeId }
+      // That is enough when every language the application can load has its locale data in the
+      // application. Over the air, it can load a language added after this release, which has none,
+      // and Angular would fail. So we use getLocaleId to get a locale that is guaranteed to have locale
+      // data: the loaded language when its locale data is registered, and otherwise the original
+      // language.
       { provide: LOCALE_ID, deps: [LocaleService], useFactory: getLocaleId },
     ]
   }).catch(error => console.error(error));

@@ -4,8 +4,10 @@ set MSBUILD=C:\Program Files\Microsoft Visual Studio\18\Insiders\MSBuild\Current
 rem https://docs.microsoft.com/en-us/nuget/schema/target-frameworks#supported-frameworks
 
 rem Build the assemblies and their XML documentation (Soluling.xml and the others), which the
-rem package ships next to each assembly for IntelliSense
-"%MSBUILD%" NET.sln /t:Rebuild /p:Configuration=Release
+rem package ships next to each assembly for IntelliSense. /restore first: the .NET Framework targets
+rem (net20 to net47) get their reference assemblies from the Microsoft.NETFramework.ReferenceAssemblies
+rem package, so a machine without those developer packs - they can't be downloaded any more - builds too
+"%MSBUILD%" NET.sln /restore /t:Rebuild /p:Configuration=Release
 if errorlevel 1 (
   echo BUILD FAILED
   exit /b 1

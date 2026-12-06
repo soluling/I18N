@@ -210,6 +210,7 @@ function getLocaleId(service: LocaleService): string
 
 // providers
 LocaleService,
+// getLocaleId, not the loaded language as such: a locale that is guaranteed to have locale data
 { provide: LOCALE_ID, deps: [LocaleService], useFactory: getLocaleId },
 ```
 
