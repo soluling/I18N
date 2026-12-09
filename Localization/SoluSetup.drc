@@ -8,21 +8,24 @@
   resources were bound to the produced executable.
 */
 
-#define MainFrm_SCodeCaption 63488
-#define MainFrm_SNoInternet 63489
-#define MainFrm_SCancel 63490
-#define MainFrm_SNext 63491
-#define MainFrm_SNo 63492
-#define MainFrm_SYes 63493
-#define MainFrm_SVersion 63494
-#define MainFrm_SDataDirectory 63495
-#define MainFrm_SUpdate 63496
-#define MainFrm_SModify 63497
-#define MainFrm_SNew 63498
-#define MainFrm_SDefaultLanguage 63499
-#define MainFrm_SNewerVersionExists 63500
-#define MainFrm_SThisSetupIsMostRecent 63501
-#define MainFrm_SCouldNotCheckVersion 63502
+#define MainFrm_SThisSetupIsMostRecent 63472
+#define MainFrm_SCouldNotCheckVersion 63473
+#define MainFrm_SEnterEvaluationExtensionCode 63488
+#define MainFrm_SCodeCaption 63489
+#define MainFrm_SNoInternet 63490
+#define MainFrm_SCancel 63491
+#define MainFrm_SNext 63492
+#define MainFrm_SNo 63493
+#define MainFrm_SYes 63494
+#define MainFrm_SVersion 63495
+#define MainFrm_SDataDirectory 63496
+#define MainFrm_SUpdate 63497
+#define MainFrm_SModify 63498
+#define MainFrm_SNew 63499
+#define MainFrm_SDefaultLanguage 63500
+#define MainFrm_SMachineWideInstallation 63501
+#define MainFrm_SCannotRunAsAdministrator 63502
+#define MainFrm_SNewerVersionExists 63503
 #define MainFrm_SStart3 63504
 #define MainFrm_SDirectory 63505
 #define MainFrm_SUpdateRadio 63506
@@ -31,14 +34,14 @@
 #define MainFrm_SUnknownParameter 63509
 #define MainFrm_SNoFirstAndLastName 63510
 #define MainFrm_SNotAdministrator 63511
-#define MainFrm_SWaiting 63512
-#define MainFrm_SSetupRunning 63513
-#define MainFrm_SNoWriteAccess 63514
-#define MainFrm_SNotEnoughDiskSpace 63515
-#define MainFrm_SRootDir 63516
-#define MainFrm_SEnterEvaluationExtensionReason 63517
-#define MainFrm_SReasonCaption 63518
-#define MainFrm_SEnterEvaluationExtensionCode 63519
+#define MainFrm_SMachineWideNeedsAdministrator 63512
+#define MainFrm_SWaiting 63513
+#define MainFrm_SSetupRunning 63514
+#define MainFrm_SNoWriteAccess 63515
+#define MainFrm_SNotEnoughDiskSpace 63516
+#define MainFrm_SRootDir 63517
+#define MainFrm_SEnterEvaluationExtensionReason 63518
+#define MainFrm_SReasonCaption 63519
 #define MainFrm_SSetupCancelled 63520
 #define MainFrm_SUpdateCannotBeCancelled 63521
 #define MainFrm_STotalSelectedSize 63522
@@ -2057,6 +2060,9 @@
 #define System_SysConst_STooManyOpenFiles 65535
 STRINGTABLE
 BEGIN
+	MainFrm_SThisSetupIsMostRecent,	L"This setup is the most recent setup."
+	MainFrm_SCouldNotCheckVersion,	L"Could not check the version."
+	MainFrm_SEnterEvaluationExtensionCode,	L"Your evaluation has expired. You can extend it by entering an evaluation extension code."
 	MainFrm_SCodeCaption,	L"&You can extend your evaluation period by entering an evaluation extension code:"
 	MainFrm_SNoInternet,	L"You do not have an Internet connection.\r\nWe recommend you turn Internet on. You can install Soluling without an Internet, but unless you install the Basic Translator edition or you have an activation file, you need to activate your Soluling before you can create or open any projects."
 	MainFrm_SCancel,	L"Cancel"
@@ -2069,9 +2075,9 @@ BEGIN
 	MainFrm_SModify,	L"Modifies the existing installation. The user can change the installation options. If a file in the setup is newer than the existing one it will be replaced."
 	MainFrm_SNew,	L"Makes a new installation to a different directory."
 	MainFrm_SDefaultLanguage,	L"Default language"
+	MainFrm_SMachineWideInstallation,	L"Soluling has been installed for all users in %s. Only an administrator can update it.\r\n\r\nYes: Run the setup as an administrator. You need the user name and password of an administrator account.\r\n\r\nNo: Install a separate copy of Soluling for your user account only. You can update it yourself without an administrator.\r\n\r\nCancel: Exit the setup. Ask your administrator to update Soluling."
+	MainFrm_SCannotRunAsAdministrator,	L"Could not run the setup as an administrator: %s"
 	MainFrm_SNewerVersionExists,	L"Soluling %s is available.\r\nYou can download it from the download page that was just opened."
-	MainFrm_SThisSetupIsMostRecent,	L"This setup is the most recent setup."
-	MainFrm_SCouldNotCheckVersion,	L"Could not check the version."
 	MainFrm_SStart3,	L"Click Cancel to quit the Setup and then close any program you have running. Click Next to continue with the Setup program."
 	MainFrm_SDirectory,	L"%s"
 	MainFrm_SUpdateRadio,	L"&Update the existing installation"
@@ -2080,6 +2086,7 @@ BEGIN
 	MainFrm_SUnknownParameter,	L"Unknown parameter: %s"
 	MainFrm_SNoFirstAndLastName,	L"You have to give the first name and the last name of the serial number"
 	MainFrm_SNotAdministrator,	L"Not running as an administrator. Installing for the current user."
+	MainFrm_SMachineWideNeedsAdministrator,	L"Soluling has been installed for all users to %s. Run the setup as an administrator to update it, or give -new to install a separate copy for the current user."
 	MainFrm_SWaiting,	L"Waiting for %s application to close!"
 	MainFrm_SSetupRunning,	L"Another Soluling setup application is already running.\r\nCannot run this setup application."
 	MainFrm_SNoWriteAccess,	L"You do not have a write access for \"%s\" directory"
@@ -2087,7 +2094,6 @@ BEGIN
 	MainFrm_SRootDir,	L"Are you sure that you want to install to the root directory \"%s\"?"
 	MainFrm_SEnterEvaluationExtensionReason,	L"Your evaluation has expired. You can extend it once by telling us a reason."
 	MainFrm_SReasonCaption,	L"&You can extend your evaluation period by telling us the reason:"
-	MainFrm_SEnterEvaluationExtensionCode,	L"Your evaluation has expired. You can extend it by entering an evaluation extension code."
 	MainFrm_SSetupCancelled,	L"Soluling setup was cancelled. The changes made so far have been removed."
 	MainFrm_SUpdateCannotBeCancelled,	L"The update cannot be cancelled while the files are being replaced. Wait until it completes."
 	MainFrm_STotalSelectedSize,	L"Total selected size: %d KB"
@@ -4131,4 +4137,4 @@ END
 /* D:\NT\Desktop\Bin\JPart\InstallationLimitDlg.dfm */
 /* D:\NT\Desktop\Setup\Install\license.res */
 /* D:\NT\Desktop\Setup\Install\SoluSetup.res */
-/* C:\Users\Jaakko\AppData\Local\Temp\dtf76FC.tmp */
+/* C:\Users\Jaakko\AppData\Local\Temp\dtf45F.tmp */

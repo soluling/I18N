@@ -2037,6 +2037,81 @@ function TFormatString.GetText: String;
     end;
   end;
 
+  // Like Format but replaces only %s, %n:s and %%. Other format specifiers are kept as they are.
+  // The values that the pattern does not use are added to the beginning, so no text is lost.
+  function ReplacePlaceholders(const pattern: String; const values: array of String): String;
+  var
+    i, j, index, nextIndex: Integer;
+    used: array of Boolean;
+    numberStr: String;
+  begin
+    Result := '';
+    SetLength(used, Length(values));
+
+    for i := 0 to Length(used) - 1 do
+      used[i] := False;
+
+    nextIndex := 0;
+    i := 1;
+
+    while i <= Length(pattern) do
+    begin
+      if (pattern[i] = '%') and (i < Length(pattern)) then
+      begin
+        if pattern[i + 1] = '%' then
+        begin
+          Result := Result + '%';
+          Inc(i, 2);
+          Continue;
+        end;
+
+        // %s or %n:s
+        j := i + 1;
+        numberStr := '';
+
+        while (j <= Length(pattern)) and (pattern[j] >= '0') and (pattern[j] <= '9') do
+        begin
+          numberStr := numberStr + pattern[j];
+          Inc(j);
+        end;
+
+        if numberStr <> '' then
+        begin
+          if (j < Length(pattern)) and (pattern[j] = ':') and (pattern[j + 1] = 's') then
+          begin
+            index := StrToInt(numberStr);
+            Inc(j, 2);
+          end
+          else
+            index := -1;
+        end
+        else if (j <= Length(pattern)) and (pattern[j] = 's') then
+        begin
+          index := nextIndex;
+          Inc(j);
+        end
+        else
+          index := -1;
+
+        if (index >= 0) and (index < Length(values)) then
+        begin
+          Result := Result + values[index];
+          used[index] := True;
+          nextIndex := index + 1;
+          i := j;
+          Continue;
+        end;
+      end;
+
+      Result := Result + pattern[i];
+      Inc(i);
+    end;
+
+    for i := Length(values) - 1 downto 0 do
+      if not used[i] then
+        Result := values[i] + Result;
+  end;
+
   function Icu: String; //FI:C103
   var
     i, j, p: Integer;
@@ -2117,7 +2192,15 @@ function TFormatString.GetText: String;
         end;
       end;
 
-      Result := SysUtils.Format(thisStartPattern, parameters);
+      // The start pattern is text of the translator. It can contain other format specifiers than
+      // the %s placeholders of the parts, e.g. ' %d 分钟'. Format would raise an exception because
+      // the parameters are strings.
+      try
+        Result := SysUtils.Format(thisStartPattern, parameters);
+      except
+        on EConvertError do
+          Result := ReplacePlaceholders(thisStartPattern, patterns);
+      end;
     end;
   end;
 

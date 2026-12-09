@@ -1,10 +1,10 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<project id="CE4346A2-803E-4198-BC3C-BB340F25B152" created="20160410T141506Z" lastmodified="20261205T152307Z" version="1.0.1124" stringid="43019" cloudid="4">
+<project id="CE4346A2-803E-4198-BC3C-BB340F25B152" created="20160410T141506Z" lastmodified="20261208T174306Z" version="1.0.1125" stringid="43022" cloudid="4">
   <lang id="fi"/>
   <lang id="cs"/>
   <lang id="ja"/>
   <excludedcharacters usechars="1"/>
-  <node class="TDelphiSource" name="Soluling.exe" fullpath="D:\NT\Deploy\Localization\Soluling.exe" original="en" lastmodified="20261205T152307Z" platforms="[ptWin32,ptWin64]" hassignatureread="1" projectfile="..\..\Desktop\Bin\Soluling.dpr" fullprojectfile="D:\NT\Desktop\Bin\Soluling.dpr" resourcestringprefixes="S;Str;Rs;Res;OExportRS" drcscanmode="drcSmart" version="dvXE2">
+  <node class="TDelphiSource" name="Soluling.exe" fullpath="D:\NT\Deploy\Localization\Soluling.exe" original="en" lastmodified="20261208T174306Z" platforms="[ptWin32,ptWin64]" hassignatureread="1" projectfile="..\..\Desktop\Bin\Soluling.dpr" fullprojectfile="D:\NT\Desktop\Bin\Soluling.dpr" resourcestringprefixes="S;Str;Rs;Res;OExportRS" drcscanmode="drcSmart" version="dvXE2">
     <node class="TWindowsBinaryFolder" name="&quot;COLOR&quot;" resname="COLOR" excluded="1"/>
     <node class="TWindowsBinaryFolder" name="&quot;FLAG&quot;" resname="FLAG" excluded="1"/>
     <node class="TWindowsBinaryFolder" name="&quot;SOLULING&quot;" resname="SOLULING" excluded="1"/>
@@ -69098,13 +69098,13 @@ Chcete i nadále používat lokalizaci projektového souboru?</lang>
           <lang id="fi" rw="0" ex="1" time="20251105T041905Z" fuzzy="99.5">Ei taulukoita löytynyt</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175335Z">Nebyly nalezeny žádné listy</lang>
         </row>
-        <row id="SNoSheetsFound" changed="20261205T144429Z" si="17752">
+        <row id="SNoSheetsFound" changed="20261208T174214Z" si="17752">
           <value>No sheets found</value>
           <prev>No sheets found in "%s"</prev>
           <lang id="fi" rw="0" ex="1" time="20261016T155728Z">"%s":stä ei löytynyt tuloksia</lang>
           <lang id="cs" st="4" rw="0" ex="1" time="20261118T070703Z">Nebyly nalezeny žádné listy</lang>
         </row>
-        <row id="SSheetNotFound" changed="20261205T144429Z" si="17751" created="20250106T095608Z" codep="1">
+        <row id="SSheetNotFound" changed="20261208T174214Z" si="17751" created="20250106T095608Z" codep="1">
           <value>"%s" sheet not found</value>
           <prev>"%s" sheet not found in "%s"</prev>
           <lang id="fi" rw="0" ex="1" time="20261016T082837Z" fuzzy="99.5">"%s"-taulukkoa ei löydy</lang>
@@ -93980,7 +93980,7 @@ Rivi kaksi</lang>
       <configuration name="Default" items="[oiLanguage]"/>
     </configurations>
   </node>
-  <node class="TDelphiSource" name="SoluSetup.exe" fullpath="D:\NT\Deploy\Localization\SoluSetup.exe" original="en" lastmodified="20261124T112719Z" hassignatureread="1" projectfile="..\..\Desktop\Setup\Install\SoluSetup.dpr" fullprojectfile="D:\NT\Desktop\Setup\Install\SoluSetup.dpr" drcscanmode="drcSmart" version="dvXE2">
+  <node class="TDelphiSource" name="SoluSetup.exe" fullpath="D:\NT\Deploy\Localization\SoluSetup.exe" original="en" lastmodified="20261207T081747Z" hassignatureread="1" projectfile="..\..\Desktop\Setup\Install\SoluSetup.dpr" fullprojectfile="D:\NT\Desktop\Setup\Install\SoluSetup.dpr" drcscanmode="drcSmart" version="dvXE2">
     <node class="TWindowsBinaryFolder" name="&quot;COLOR&quot;" resname="COLOR" excluded="1"/>
     <node class="TWindowsBinaryFolder" name="&quot;SOLULING&quot;" resname="SOLULING" excluded="1"/>
     <node class="TWindowsBinaryFolder" name="&quot;UNICODEDATA&quot;" resname="UNICODEDATA" excluded="1"/>
@@ -97081,6 +97081,21 @@ Pro ruční registraci, spusťte příkazový řádek jako správce, přejděte 
         </row>
       </node>
       <node class="TWindowsStringNode" name="MainFrm">
+        <row id="SThisSetupIsMostRecent" si="26262">
+          <value>This setup is the most recent setup.</value>
+          <lang id="fi" rw="0" ex="1" time="20251109T153036Z" fuzzy="99.5">Tämä kokoonpano on uusin kokoonpano.</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T182954Z">Toto je nejnovější instalace.</lang>
+        </row>
+        <row id="SCouldNotCheckVersion" si="26263">
+          <value>Could not check the version.</value>
+          <lang id="fi" rw="0" ex="1" time="20251109T153037Z" fuzzy="99.5">Versiota ei voitu tarkistaa.</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T182954Z">Nelze ověřit verzi.</lang>
+        </row>
+        <row id="SEnterEvaluationExtensionCode" si="26248">
+          <value>Your evaluation has expired. You can extend it by entering an evaluation extension code.</value>
+          <lang id="fi" rw="0" ex="1" time="20251109T153102Z" fuzzy="99.5">Arviointisi on vanhentunut. Voit pidentää sitä syöttämällä arviointijakson jatkokoodin.</lang>
+          <lang id="cs" rw="0" ex="1" time="20260511T182904Z">Vaše zkušební verze vypršela. Můžete ji prodloužit zadáním kódu pro prodloužení zkušební verze.</lang>
+        </row>
         <row id="SCodeCaption" si="26249">
           <value>&amp;You can extend your evaluation period by entering an evaluation extension code:</value>
           <lang id="fi" rw="0" ex="1" time="20251109T153103Z" fuzzy="99.5">Voit pidentää arviointijaksoasi syöttämällä arviointijakson pidennyskoodin:</lang>
@@ -97144,6 +97159,26 @@ Doporučujeme vám připojit se k internetu. Program Soluling můžete nainstalo
           <lang id="fi" rw="0" ex="1" time="20251109T153030Z" fuzzy="100">Oletuskieli</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175529Z">Výchozí jazyk</lang>
         </row>
+        <row id="SMachineWideInstallation" si="43020" created="20261207T074247Z" st="0" codep="1">
+          <value>Soluling has been installed for all users in %s. Only an administrator can update it.
+
+Yes: Run the setup as an administrator. You need the user name and password of an administrator account.
+
+No: Install a separate copy of Soluling for your user account only. You can update it yourself without an administrator.
+
+Cancel: Exit the setup. Ask your administrator to update Soluling.</value>
+          <lang id="fi" rw="0" time="20261207T081742Z">Soluling on asennettu kaikille käyttäjille %s. Vain järjestelmänvalvoja voi päivittää sen.
+
+Kyllä: Suorita asennusohjelma järjestelmänvalvojana. Tarvitset järjestelmänvalvojan tilin käyttäjätunnuksen ja salasanan.
+
+Ei: Asenna erillinen Soluling-kopio vain omalle käyttäjätilillesi. Voit päivittää sen itse ilman järjestelmänvalvojaa.
+
+Peruuta: Poistu asennuksesta. Pyydä järjestelmänvalvojaa päivittämään Soluling.</lang>
+        </row>
+        <row id="SCannotRunAsAdministrator" si="43021" created="20261207T074247Z" st="0" codep="1">
+          <value>Could not run the setup as an administrator: %s</value>
+          <lang id="fi" rw="0" time="20261207T081742Z">Asennusta ei voitu suorittaa järjestelmänvalvojana: %s</lang>
+        </row>
         <row id="SNewerVersionExists" si="26261" codep="1">
           <value>Soluling %s is available.
 You can download it from the download page that was just opened.</value>
@@ -97151,16 +97186,6 @@ You can download it from the download page that was just opened.</value>
 Voit ladata sen juuri avatulta lataussivulta.</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T175626Z">Program %s je k dostupný.
 Můžete si jej stáhnout ze stránky pro stahování, která se právě otevřela.</lang>
-        </row>
-        <row id="SThisSetupIsMostRecent" si="26262">
-          <value>This setup is the most recent setup.</value>
-          <lang id="fi" rw="0" ex="1" time="20251109T153036Z" fuzzy="99.5">Tämä kokoonpano on uusin kokoonpano.</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T182954Z">Toto je nejnovější instalace.</lang>
-        </row>
-        <row id="SCouldNotCheckVersion" si="26263">
-          <value>Could not check the version.</value>
-          <lang id="fi" rw="0" ex="1" time="20251109T153037Z" fuzzy="99.5">Versiota ei voitu tarkistaa.</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T182954Z">Nelze ověřit verzi.</lang>
         </row>
         <row id="SStart3" si="26266">
           <value>Click Cancel to quit the Setup and then close any program you have running. Click Next to continue with the Setup program.</value>
@@ -97202,6 +97227,10 @@ Můžete si jej stáhnout ze stránky pro stahování, která se právě otevře
           <lang id="fi" rw="0" time="20261008T191041Z" fuzzy="99.5">Ohjelmaa ei suoriteta järjestelmänvalvojana. Asennus tehdään nykyiselle käyttäjälle.</lang>
           <lang id="cs" st="4" rw="0" time="20261019T150003Z">Není spuštěno jako správce. Instalace probíhá pro aktuálního uživatele.</lang>
         </row>
+        <row id="SMachineWideNeedsAdministrator" si="43022" created="20261207T074247Z" st="0" codep="1">
+          <value>Soluling has been installed for all users to %s. Run the setup as an administrator to update it, or give -new to install a separate copy for the current user.</value>
+          <lang id="fi" rw="0" time="20261207T081742Z">Soluling on asennettu kaikille käyttäjille%s. Suorita asennusohjelma järjestelmänvalvojana päivittääksesi ohjelman, tai käytä komentoa -new asentaaksesi erillisen kopion nykyiselle käyttäjälle.</lang>
+        </row>
         <row id="SWaiting" si="26273" codep="1">
           <value>Waiting for %s application to close!</value>
           <lang id="fi" rw="0" ex="1" time="20251109T153052Z" fuzzy="99.5">Odotetaan sovelluksen %s sulkeutumista!</lang>
@@ -97239,11 +97268,6 @@ Tuto instalační aplikaci nelze spustit.</lang>
           <value>&amp;You can extend your evaluation period by telling us the reason:</value>
           <lang id="fi" rw="0" ex="1" time="20251109T153059Z" fuzzy="99.5">Voit pidentää arviointijaksoasi kertomalla meille syyn:</lang>
           <lang id="cs" rw="0" ex="1" time="20260511T182904Z">&amp;Lhůtu pro zkušební verzi můžete prodloužit, pokud nám sdělíte důvod:</lang>
-        </row>
-        <row id="SEnterEvaluationExtensionCode" si="26248">
-          <value>Your evaluation has expired. You can extend it by entering an evaluation extension code.</value>
-          <lang id="fi" rw="0" ex="1" time="20251109T153102Z" fuzzy="99.5">Arviointisi on vanhentunut. Voit pidentää sitä syöttämällä arviointijakson jatkokoodin.</lang>
-          <lang id="cs" rw="0" ex="1" time="20260511T182904Z">Vaše zkušební verze vypršela. Můžete ji prodloužit zadáním kódu pro prodloužení zkušební verze.</lang>
         </row>
         <row id="SSetupCancelled" si="42918" created="20261030T180236Z" st="0">
           <value>Soluling setup was cancelled. The changes made so far have been removed.</value>
@@ -104400,7 +104424,6 @@ Haluatko poistaa sen?</lang>
   </tm>
   <mt>
     <shared>
-      <item name="Claude" type="TClaudeTranslator"/>
       <item name="DeepL" type="TDeepLTranslator"/>
     </shared>
   </mt>
