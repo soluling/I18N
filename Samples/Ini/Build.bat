@@ -10,3 +10,4 @@ zip Ini Simple\*.ini
 zip Ini Sport\*.ini
 zip Ini String\*.ini
 zip Ini Types\*.ini
+zip Ini Variant\*.ini

@@ -1,0 +1,91 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<project id="FEE2EEF6-7906-4C74-B00D-D1903A7A0075" created="20261212T134140Z" lastmodified="20261212T145938Z" version="1.0.1125" stringid="8">
+  <lang id="de"/>
+  <lang id="de-siemens"/>
+  <lang id="de-soluling"/>
+  <lang id="fi"/>
+  <lang id="fi-siemens"/>
+  <lang id="fi-soluling"/>
+  <lang id="de-acme1"/>
+  <variants>
+    <variant id="siemens" name="Siemens AG"/>
+    <variant id="soluling" name="Soluling Oy"/>
+  </variants>
+  <node class="TIniSource" name="Shop.ini" fullpath="D:\NT\Deploy\Samples\Ini\Variant\Shop.ini" original="en" lastmodified="20261212T145938Z" encoding="windows-1252">
+    <item name="Strings">
+      <row id="AppName" si="1" scannedcomment="Shop Manager texts. Siemens and Soluling (every language) and Acme (German only) have texts of their own.">
+        <value>Shop Manager</value>
+        <lang id="de">Shop-Verwaltung</lang>
+        <lang id="de-siemens">Siemens Shop-Verwaltung</lang>
+        <lang id="de-soluling">Soluling Shop-Verwaltung</lang>
+        <lang id="fi">Kaupanhallinta</lang>
+        <lang id="fi-siemens">Siemens-kaupanhallinta</lang>
+        <lang id="fi-soluling" st="4" rw="0" time="20261212T135901Z">Soluling-kaupanhallinta</lang>
+        <lang id="de-acme1">Acme Ladenverwaltung</lang>
+      </row>
+      <row id="Welcome" si="2">
+        <value>Welcome to Shop Manager</value>
+        <lang id="de">Willkommen bei der Shop-Verwaltung</lang>
+        <lang id="de-siemens">Willkommen bei der Siemens Shop-Verwaltung</lang>
+        <lang id="fi">Tervetuloa kaupanhallintaan</lang>
+        <lang id="fi-siemens">Tervetuloa Siemensin kaupanhallintaan</lang>
+        <lang id="de-acme1">Willkommen bei Acme</lang>
+      </row>
+      <row id="SignIn" si="3">
+        <value>Sign in</value>
+        <lang id="de">Anmelden</lang>
+        <lang id="fi">Kirjaudu sisään</lang>
+      </row>
+      <row id="SignOut" si="4">
+        <value>Sign out</value>
+        <lang id="de">Abmelden</lang>
+        <lang id="fi">Kirjaudu ulos</lang>
+      </row>
+      <row id="Cart" si="5">
+        <value>Shopping cart</value>
+        <lang id="de">Warenkorb</lang>
+        <lang id="fi">Ostoskori</lang>
+        <lang id="de-acme1">Einkaufswagen</lang>
+      </row>
+      <row id="Checkout" si="6">
+        <value>Checkout</value>
+        <lang id="de">Zur Kasse</lang>
+        <lang id="fi">Kassalle</lang>
+        <lang id="de-acme1">Jetzt bestellen</lang>
+      </row>
+      <row id="Support" si="7">
+        <value>Contact support</value>
+        <lang id="de">Support kontaktieren</lang>
+        <lang id="de-siemens">Siemens-Support kontaktieren</lang>
+        <lang id="fi">Ota yhteyttä tukeen</lang>
+        <lang id="fi-siemens">Ota yhteyttä Siemensin tukeen</lang>
+      </row>
+      <row id="Price" si="8">
+        <value>Price</value>
+        <lang id="de">Preis</lang>
+        <lang id="de-soluling">Soluling-Preis</lang>
+        <lang id="fi">Hinta</lang>
+        <lang id="fi-soluling" st="4" rw="0" time="20261212T135909Z">Soluling-hinta</lang>
+      </row>
+    </item>
+  </node>
+  <terminology>
+    <shared>
+      <item name="Local" type="TSqliteTermbase"/>
+    </shared>
+  </terminology>
+  <tm>
+    <shared>
+      <item name="Local" type="TSqliteTranslationMemory"/>
+      <item name="Shadow translation memory" type="TCacheTranslationMemory"/>
+    </shared>
+  </tm>
+  <mt>
+    <shared>
+      <item name="Azure" type="TMicrosoftTranslator"/>
+      <item name="Claude" type="TClaudeTranslator"/>
+      <item name="DeepL" type="TDeepLTranslator"/>
+      <item name="Google" type="TGoogleTranslate"/>
+    </shared>
+  </mt>
+</project>

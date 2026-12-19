@@ -1,0 +1,44 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows7.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Use the cultures of the variant languages below. Without them MSBuild would not recognize
+         fi-siemens as a culture and would put its resources into the main assembly. -->
+    <RespectAlreadyAssignedItemCulture>true</RespectAlreadyAssignedItemCulture>
+    <EnableCustomCulture>true</EnableCustomCulture>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Update="*.fi-siemens.resx" Culture="fi-siemens" WithCulture="true" />
+    <EmbeddedResource Update="*.de-siemens.resx" Culture="de-siemens" WithCulture="true" />
+    <EmbeddedResource Update="*.fi-soluling.resx" Culture="fi-soluling" WithCulture="true" />
+    <EmbeddedResource Update="*.de-soluling.resx" Culture="de-soluling" WithCulture="true" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="Variant.nds" />
+    <None Remove="Variant.ntp" />
+    <None Remove="Variant.ntr" />
+    <None Remove="Variant.~ntp" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Resources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Update="Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+
+</Project>
